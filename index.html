@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>F&B 큐레이션 비서 · UX 5종 프로토타입</title>
+<style>
+  :root {
+    --bg: #F7F7F5; --card: #FFFFFF; --ink: #171717; --sub: #6B7280; --line: #E5E7EB;
+    --accent: #FF5A36; --accent-soft: #FFF0EC; --teal: #0F766E; --teal-soft: #ECFDF5; --navy: #1E293B;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 14px 14px 60px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 4px 14px; }
+  .brand { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+  .brand span.pill { font-size: 11px; font-weight: 700; background: var(--navy); color: #fff; padding: 3px 8px; border-radius: 999px; }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--sub); padding: 9px 13px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all .15s; }
+  .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 4px 12px rgba(15,23,42,.12); }
+  .desc-bar { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; color: var(--sub); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .desc-bar strong { color: var(--ink); }
+  .view { display: none; }
+  .view.active { display: block; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+  .pcard { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; transition: transform .12s, border-color .12s; cursor: pointer; }
+  .pcard:hover, .pcard.hl { border-color: var(--accent); box-shadow: 0 6px 20px rgba(255,90,54,.12); }
+  .pcard-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .pname { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+  .pmeta { font-size: 12px; color: var(--sub); margin-top: 2px; }
+  .prating { background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 12px; padding: 4px 8px; border-radius: 8px; white-space: nowrap; }
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .badge { font-size: 11px; font-weight: 600; padding: 3px 7px; border-radius: 6px; background: #F3F4F6; color: #374151; }
+  .badge.hi { background: var(--teal-soft); color: var(--teal); }
+  .note-box { background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; font-size: 12px; font-weight: 600; padding: 8px 10px; border-radius: 10px; }
+  .pmenu { font-size: 12px; color: var(--sub); border-top: 1px dashed var(--line); padding-top: 7px; }
+  .split { display: grid; grid-template-columns: 1fr 1.15fr; gap: 12px; }
+  @media (max-width: 780px) { .split { grid-template-columns: 1fr; } }
+  .chat-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 340px; }
+  .msg { max-width: 88%; padding: 10px 12px; border-radius: 14px; font-size: 13px; }
+  .msg.user { align-self: flex-end; background: var(--navy); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.bot { align-self: flex-start; background: #F3F4F6; color: var(--ink); border-bottom-left-radius: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .map-box { background: #ECEAE4; border: 1px solid var(--line); border-radius: 16px; position: relative; min-height: 320px; overflow: hidden; }
+  .map-grid { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(0,0,0,.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,.04) 1px, transparent 1px); background-size: 36px 36px; }
+  .pin { position: absolute; transform: translate(-50%, -50%); background: #fff; border: 2px solid var(--navy); color: var(--navy); font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 999px; cursor: pointer; white-space: nowrap; box-shadow: 0 3px 10px rgba(0,0,0,.14); transition: transform .12s; }
+  .pin.active, .pin:hover { background: var(--accent); border-color: #fff; color: #fff; transform: translate(-50%, -50%) scale(1.08); z-index: 5; }
+  .quad-wrap { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+  .quad-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .qbtn { border: 1px solid var(--line); background: #fff; padding: 6px 10px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .qbtn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .quad-board { position: relative; height: 320px; background: #FAFAF9; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .quad-axis-x { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #CBD5E1; }
+  .quad-axis-y { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #CBD5E1; }
+  .qlabel { position: absolute; font-size: 11px; font-weight: 700; color: #64748B; background: rgba(255,255,255,.88); padding: 2px 6px; border-radius: 6px; }
+  .qdot { position: absolute; transform: translate(-50%, -50%); background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  .qdot.sel { background: var(--accent); z-index: 6; transform: translate(-50%, -50%) scale(1.1); }
+  .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 780px) { .course-grid { grid-template-columns: 1fr; } }
+  .step-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .step-head { display: flex; justify-content: space-between; align-items: center; }
+  .step-tag { font-size: 12px; font-weight: 800; color: var(--accent); }
+  .swap-btn { border: 1px solid var(--line); background: #fff; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .swap-btn:hover { border-color: var(--navy); }
+  .walk-line { text-align: center; font-size: 12px; font-weight: 700; color: var(--teal); background: var(--teal-soft); padding: 8px; border-radius: 10px; margin-bottom: 12px; }
+  .vs-wrap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; }
+  @media (max-width: 700px) { .vs-wrap { grid-template-columns: 1fr; } }
+  .vs-card { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 18px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; transition: all .15s; }
+  .vs-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .vs-mid { display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: var(--accent); }
+  .pick-btn { margin-top: auto; background: var(--navy); color: #fff; border: none; border-radius: 10px; padding: 10px; font-weight: 800; font-size: 13px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">🍽️ F&B 큐레이션 비서 <span class="pill">UX 5종 프로토타입</span></div>
+    <div style="font-size:12px;color:var(--sub);">성수 · 한남 · 을지로 실측 데이터 18곳 샘플</div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-v="v1">1️⃣ 대화+지도 스플릿</button>
+    <button class="tab" data-v="v2">2️⃣ 포지셔닝맵 펀넬</button>
+    <button class="tab" data-v="v3">3️⃣ 비서 노트 피드</button>
+    <button class="tab" data-v="v4">4️⃣ 1·2·3차 코스 빌더</button>
+    <button class="tab" data-v="v5">5️⃣ A vs B 토너먼트</button>
+  </div>
+
+  <section class="view active" id="v1">
+    <div class="desc-bar"><div><strong>1️⃣ 대화 + 실시간 지도 스플릿형</strong> · Atlas 방식</div><div>조건 칩이나 지도 핀을 눌러보세요</div></div>
+    <div class="split">
+      <div class="chat-box">
+        <div class="msg user" id="chat-q">오늘 을지로·성수 쪽 분위기 좋은 이자카야나 와인바 추천해줘</div>
+        <div class="msg bot" id="chat-a">캐치테이블 고평점 + 지금 바로 예약 가능한 곳 위주로 추려 지도에 꽂아뒀어요. 핀을 누르면 상세 카드가 열립니다.</div>
+        <div id="v1-card"></div>
+        <div class="chips">
+          <button class="chip" onclick="setChat('을지로')">📍 을지로만</button>
+          <button class="chip" onclick="setChat('성수')">📍 성수만</button>
+          <button class="chip" onclick="setChat('한남')">📍 한남만</button>
+          <button class="chip" onclick="setChat('전체')">🔄 전체 보기</button>
+        </div>
+      </div>
+      <div class="map-box" id="v1-map"><div class="map-grid"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="v2">
+    <div class="desc-bar"><div><strong>2️⃣ 포지셔닝맵 → 사진 카드 2단 펀넬</strong> · METRO 83 + Ambient 방식</div><div>사분면 영역을 먼저 고르고 아래 카드만 비교</div></div>
+    <div class="quad-wrap">
+      <div class="quad-filters" id="qfilters">
+        <button class="qbtn active" data-q="all">전체 보기</button>
+        <button class="qbtn" data-q="gem">✨ 숨은 감도픽 (좌상단)</button>
+        <button class="qbtn" data-q="hot">🔥 검증된 핫플 (우상단)</button>
+        <button class="qbtn" data-q="local">🏠 동네 편한집 (좌하단)</button>
+      </div>
+      <div class="quad-board" id="quad-board">
+        <div class="quad-axis-x"></div><div class="quad-axis-y"></div>
+        <div class="qlabel" style="left:10px;top:10px;">✨ 희소 · 감도 높음</div>
+        <div class="qlabel" style="right:10px;top:10px;">🔥 대중성 + 감도</div>
+        <div class="qlabel" style="left:10px;bottom:10px;">🏠 조용한 로컬</div>
+        <div class="qlabel" style="right:10px;bottom:10px;">👥 대중 인기</div>
+      </div>
+    </div>
+    <div class="grid" id="v2-cards"></div>
+  </section>
+
+  <section class="view" id="v3">
+    <div class="desc-bar"><div><strong>3️⃣ 채팅 없는 '비서 노트' 피드형</strong> · Palytt 방식</div><div>입력 없이 카드 위 노란색 비서 1줄 요약만 보고 결정</div></div>
+    <div class="quad-filters" id="v3-filters">
+      <button class="qbtn active" onclick="filterV3('전체', this)">전체</button>
+      <button class="qbtn" onclick="filterV3('성수', this)">성수</button>
+      <button class="qbtn" onclick="filterV3('을지로', this)">을지로</button>
+      <button class="qbtn" onclick="filterV3('한남', this)">한남</button>
+    </div>
+    <div class="grid" id="v3-cards"></div>
+  </section>
+
+  <section class="view" id="v4">
+    <div class="desc-bar"><div><strong>4️⃣ 1·2·3차 코스 빌더</strong> · Google Trips Canvas + Maiteego 방식</div><div>마음에 안 드는 차수만 <strong>[교체]</strong> 눌러 동선 완성</div></div>
+    <div class="walk-line" id="walk-line">🚶 도보 총 11분 동선 · 1차→2차(4분) → 2차→3차(7분)</div>
+    <div class="course-grid" id="v4-course"></div>
+  </section>
+
+  <section class="view" id="v5">
+    <div class="desc-bar"><div><strong>5️⃣ A vs B 토너먼트 좁히기</strong> · Beli 방식</div><div id="vs-round">Round 1 / 3 · 오늘 끌리는 쪽을 누르세요</div></div>
+    <div id="v5-stage"></div>
+  </section>
+</div>
+
+<script>
+const PLACES = [{"id": "rokudenashi", "name": "을지로 로쿠데나시", "area": "을지로", "kind": "이자카야", "rating": 5.0, "reviews": 89, "priceText": "1-3만원", "priceMid": 2.0, "waiting": false, "bookable": true, "tagline": "제패니즈 이탈리안 요리를 선보이는 을지로 골목의 사케바", "address": "서울특별시 중구 수표로 42-21 2층", "menu": "사시미를 모둠으로 담아낸 디쉬 2인 기준 / 1인 추가 13,000", "badges": ["캐치테이블 5.0", "뽈레 픽", "개업 4년차"], "note": "리뷰 다수 고평점 · 지금 예약 가능해서 실패 확률 0%", "pop": 29, "sens": 92, "mapX": 28, "mapY": 32}, {"id": "iori", "name": "이오리_Iori", "area": "성수", "kind": "이자카야", "rating": 5.0, "reviews": 117, "priceText": "1만원 미만", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "이자카야, 바", "address": "서울 광진구 동일로12길 2 1층 Iori", "menu": "제철 숙성 사시미", "badges": ["블루리본 후보", "인스타 핫플", "워크인 가능"], "note": "대중 노출은 적지만 감도 높은 2차 코스로 딱이에요", "pop": 31, "sens": 86, "mapX": 65, "mapY": 28}, {"id": "jinndarle", "name": "을지로진달래", "area": "을지로", "kind": "와인", "rating": 5.0, "reviews": 62, "priceText": "점심 영업안함 저녁 1-2만원", "priceMid": 1.5, "waiting": false, "bookable": true, "tagline": "아지트 같은 와인바", "address": "서울특별시 중구 을지로16길 5 3층", "menu": "가지그라탕", "badges": ["다이어리알", "개업 9년차 노포", "웨이팅 적음"], "note": "웨이팅 없이 바로 들어가기 좋고 가성비까지 챙긴 집", "pop": 27, "sens": 80, "mapX": 42, "mapY": 45}, {"id": "per_naturalwinebar", "name": "PER 피이알", "area": "을지로", "kind": "양식", "rating": 4.9, "reviews": 478, "priceText": "1-2만원", "priceMid": 1.5, "waiting": false, "bookable": true, "tagline": "충무로·을지로의 캐주얼 비스트로 & 내추럴 와인바.  키친에서 직접 만드는 스몰 플레이트와 디너 디쉬.  다채로운 내추럴 와인", "address": "서울특별시 중구 수표로6길 39  2층", "menu": "부라타 치즈, 용과, 자두 드레싱 & 젤리, 크림치즈, 그린빈스", "badges": ["에스콰이어 픽", "TMAP 인기", "예약 가능"], "note": "메뉴 구성이 탄탄해서 데이트·소개팅 1차로 추천", "pop": 61, "sens": 68, "mapX": 78, "mapY": 35}, {"id": "oongii", "name": "옹이", "area": "한남", "kind": "한식", "rating": 4.9, "reviews": 342, "priceText": "점심 영업안함 저녁 11만원", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "한남오거리에 위치한 한식을 재해석한 프리미엄 코스요리", "address": "서울특별시 용산구 한남대로 57 몬트레아 오피스텔 2층 210호", "menu": "한국의 계절을 담은 9코스 한식 코스. 숯불 향 가득한 한우와 제철 재료의 섬세한 맛을 경", "badges": ["레드리본", "신상 6개월", "캐치테이블"], "note": "올드한 감성과 트렌디한 주류 페어링이 공존하는 곳", "pop": 50, "sens": 86, "mapX": 22, "mapY": 62}, {"id": "boire.seoul", "name": "브와르 boire", "area": "성수", "kind": "다이닝바", "rating": 4.9, "reviews": 577, "priceText": "점심 영업안함 저녁 2-5만원", "priceMid": 3.5, "waiting": false, "bookable": true, "tagline": "트리마제 성수 와인 바 생일 기념일 이벤트 / 웰컴 케이크 존", "address": "서울 성동구 성덕정3길 8 2층 오른쪽 하얀문", "menu": "아몬드 허브 버터, 남해 뿔소라, 양송이, 먹물 치아바타", "badges": ["캐치테이블 5.0", "뽈레 픽", "개업 4년차"], "note": "리뷰 다수 고평점 · 지금 예약 가능해서 실패 확률 0%", "pop": 70, "sens": 80, "mapX": 55, "mapY": 70}, {"id": "perehil", "name": "페레힐", "area": "성수", "kind": "스페인음식", "rating": 4.9, "reviews": 3152, "priceText": "1-6만원", "priceMid": 3.5, "waiting": false, "bookable": true, "tagline": "안녕하세요. 성수동 어딘가에 숨어있는 작은 스페인 페레힐입니다.", "address": "서울특별시 성동구 연무장길 37-22 1층", "menu": "담백한 스페인식 빠에야", "badges": ["블루리본 후보", "인스타 핫플", "워크인 가능"], "note": "대중 노출은 적지만 감도 높은 2차 코스로 딱이에요", "pop": 92, "sens": 74, "mapX": 82, "mapY": 58}, {"id": "re.fresh.ment", "name": "리프레쉬먼트", "area": "성수", "kind": "브런치", "rating": 4.9, "reviews": 59, "priceText": "1-2만원", "priceMid": 1.5, "waiting": false, "bookable": true, "tagline": "건강한 미식을 지향하는 올데이 브런치 카페테리아", "address": "서울특별시 성동구 상원길 77 성수동우방아파트 1층", "menu": "잠봉 뵈르 샌드위치", "badges": ["다이어리알", "개업 9년차 노포", "웨이팅 적음"], "note": "웨이팅 없이 바로 들어가기 좋고 가성비까지 챙긴 집", "pop": 26, "sens": 68, "mapX": 35, "mapY": 78}, {"id": "rabbitcastleseoulforest", "name": "래빗캐슬 서울숲", "area": "성수", "kind": "양식", "rating": 4.9, "reviews": 56, "priceText": "1-3만원", "priceMid": 2.0, "waiting": false, "bookable": true, "tagline": "빈티지하고 키치한 감성의 공간, 파스타 맛집", "address": "서울특별시 성동구 서울숲4길 18-10 지하1층", "menu": "(래빗캐슬 시그니쳐 피자)토마토 바질소스, 모르타델라, 리코타, 마리네이드한 방울 양배추,", "badges": ["에스콰이어 픽", "TMAP 인기", "예약 가능"], "note": "메뉴 구성이 탄탄해서 데이트·소개팅 1차로 추천", "pop": 26, "sens": 86, "mapX": 68, "mapY": 82}, {"id": "domix_seoul", "name": "도믹스", "area": "성수", "kind": "와인", "rating": 4.9, "reviews": 86, "priceText": "점심 영업안함 저녁 1-4만원", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "밍글스 출신 셰프가 운영하는 한식 와인바", "address": "서울특별시 성동구 둘레9가길 9 1층 (성수동1가)", "menu": "홍새우", "badges": ["레드리본", "신상 6개월", "캐치테이블"], "note": "올드한 감성과 트렌디한 주류 페어링이 공존하는 곳", "pop": 29, "sens": 80, "mapX": 48, "mapY": 22}, {"id": "rivna", "name": "리브나 RIVNA ", "area": "성수", "kind": "코스요리", "rating": 4.9, "reviews": 703, "priceText": "점심 영업안함 저녁 가격 변동", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "성수·서울숲 인근의 예약제 이탈리안 코스 다이닝 리브나입니다. 제철 재료로 준비한 재마카세를 선보이며, 기념일·데이트·가족 모", "address": "서울특별시 성동구 뚝섬로 366-46 1층", "menu": "리브나 디너 코스는 제철 식재료로 준비하는 이탈리안 기반 8코스이며 1인 100,000원입", "badges": ["캐치테이블 5.0", "뽈레 픽", "개업 4년차"], "note": "리뷰 다수 고평점 · 지금 예약 가능해서 실패 확률 0%", "pop": 80, "sens": 74, "mapX": 18, "mapY": 44}, {"id": "pizzeriasocialclub", "name": "피제리아 소셜 클럽", "area": "성수", "kind": "피자", "rating": 4.9, "reviews": 142, "priceText": "1-2만원", "priceMid": 1.5, "waiting": false, "bookable": true, "tagline": "좋은 재료, 숙성 도우로 만드는 아티장 피자", "address": "서울특별시 성동구 성수이로12길 6 2층", "menu": "모르타델라, 루꼴라, 스트라차텔라, 복숭아잼, 피스타치오", "badges": ["블루리본 후보", "인스타 핫플", "워크인 가능"], "note": "대중 노출은 적지만 감도 높은 2차 코스로 딱이에요", "pop": 33, "sens": 68, "mapX": 72, "mapY": 18}, {"id": "minum", "name": "미눔", "area": "을지로", "kind": "칵테일,위스키", "rating": 4.9, "reviews": 241, "priceText": "점심 영업안함 저녁 1-3만원", "priceMid": 2.0, "waiting": false, "bookable": true, "tagline": "탁 트인 을지로 뷰와 모던한 분위기, 직접 연구해 만든 크래프트 시그니처 칵테일과 엄선된 미식이 어우러지는 공간.", "address": "서울특별시 중구 명동9길 45 3층", "menu": "바질페스토 크림파스타와 치킨 스테이크", "badges": ["다이어리알", "개업 9년차 노포", "웨이팅 적음"], "note": "웨이팅 없이 바로 들어가기 좋고 가성비까지 챙긴 집", "pop": 42, "sens": 86, "mapX": 52, "mapY": 52}, {"id": "podori_bar", "name": "포도리 성수", "area": "성수", "kind": "와인", "rating": 4.9, "reviews": 359, "priceText": "주말 점심 1 - 2만원 저녁 1 - 2만원", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "성수 조용한 골목에 숨어있는 아늑한 와인바 🍇", "address": "서울특별시 성동구 성수이로 18 1층", "menu": "루바브 (레몬, 사과 맛이 나는 녹색 채소)와 천도복숭아가 들어간 상큼 담백한 참치 타르타", "badges": ["에스콰이어 픽", "TMAP 인기", "예약 가능"], "note": "메뉴 구성이 탄탄해서 데이트·소개팅 1차로 추천", "pop": 51, "sens": 80, "mapX": 30, "mapY": 58}, {"id": "sungsu_akaboshi", "name": "아카보시", "area": "성수", "kind": "스시오마카세", "rating": 4.9, "reviews": 300, "priceText": "점심 6만원 저녁 12만원", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "제철생선과 요리를 즐길수있는 스시 오마카세", "address": "서울특별시 성동구 아차산로7길 36 1층 3호", "menu": "제철 재료를 이용한 런치 카운터 스시 오마카세", "badges": ["레드리본", "신상 6개월", "캐치테이블"], "note": "올드한 감성과 트렌디한 주류 페어링이 공존하는 곳", "pop": 47, "sens": 74, "mapX": 85, "mapY": 42}, {"id": "sushi_soukai", "name": "스시 소우카이", "area": "을지로", "kind": "스시오마카세", "rating": 4.9, "reviews": 1916, "priceText": "점심 7만원 저녁 14만원", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "", "address": "서울특별시 중구 동호로35길 5 석광빌딩 지하1층", "menu": "런치 오마카세", "badges": ["캐치테이블 5.0", "뽈레 픽", "개업 4년차"], "note": "리뷰 다수 고평점 · 지금 예약 가능해서 실패 확률 0%", "pop": 92, "sens": 68, "mapX": 60, "mapY": 40}, {"id": "pantone_classic", "name": "팬톤클래식", "area": "성수", "kind": "와인", "rating": 4.9, "reviews": 58, "priceText": "1-4만원", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "성수동에서 느낄 수 있는 클래식 커피와 술이 자연스럽게 어우러지는 공간", "address": "서울특별시 성동구 뚝섬로9길 13-1 지하1층", "menu": "속은 쫀쫀 촉촉하고 겉은 카라멜 설탕이 빠작하게 부서지는 겉바속촉 프렌치토스트", "badges": ["블루리본 후보", "인스타 핫플", "워크인 가능"], "note": "대중 노출은 적지만 감도 높은 2차 코스로 딱이에요", "pop": 26, "sens": 86, "mapX": 38, "mapY": 20}, {"id": "sushiraon", "name": "스시라온", "area": "성수", "kind": "스시오마카세", "rating": 4.9, "reviews": 2014, "priceText": "점심 8만원 저녁 16만원", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "탄탄한 구성, 따듯한 분위기의 스시 오마카세", "address": "서울특별시 성동구 성수일로 10 서울숲 ITCT 지식산업센터 1층 106호", "menu": "런치 카운터", "badges": ["다이어리알", "개업 9년차 노포", "웨이팅 적음"], "note": "웨이팅 없이 바로 들어가기 좋고 가성비까지 챙긴 집", "pop": 92, "sens": 80, "mapX": 75, "mapY": 72}];
+
+function cardHTML(p, showNote=true) {
+  return `
+    <div class="pcard" data-id="${p.id}">
+      <div class="pcard-top">
+        <div>
+          <div class="pname">${p.name}</div>
+          <div class="pmeta">${p.area} · ${p.kind} · ${p.priceText}</div>
+        </div>
+        <div class="prating">★ ${p.rating.toFixed(1)} (${p.reviews})</div>
+      </div>
+      <div class="badges">${p.badges.map((b,i)=>`<span class="badge ${i===0?'hi':''}">${b}</span>`).join('')}</div>
+      ${showNote ? `<div class="note-box">✨ 비서 노트: ${p.note}</div>` : ''}
+      <div class="pmenu">대표: ${p.menu || p.tagline}</div>
+    </div>
+  `;
+}
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.v).classList.add('active');
+  };
+});
+
+let v1Area = '전체';
+function renderV1(selId) {
+  const list = v1Area === '전체' ? PLACES.slice(0, 8) : PLACES.filter(p => p.area.includes(v1Area));
+  const map = document.getElementById('v1-map');
+  map.innerHTML = '<div class="map-grid"></div>';
+  const target = list.find(p => p.id === selId) || list[0];
+  list.forEach(p => {
+    const pin = document.createElement('button');
+    pin.className = 'pin' + (target && p.id === target.id ? ' active' : '');
+    pin.style.left = p.mapX + '%';
+    pin.style.top = p.mapY + '%';
+    pin.textContent = p.name.slice(0,8) + ' ★' + p.rating.toFixed(1);
+    pin.onclick = () => renderV1(p.id);
+    map.appendChild(pin);
+  });
+  document.getElementById('v1-card').innerHTML = target ? cardHTML(target) : '';
+}
+function setChat(area) {
+  v1Area = area;
+  document.getElementById('chat-q').textContent = area === '전체' ? '전체 추천 매장 다시 보여줘' : `${area} 쪽으로 좁혀줘!`;
+  document.getElementById('chat-a').textContent = `${area} 기준으로 추렸어요. 지도 위 핀을 누르면 상세가 바뀝니다.`;
+  renderV1();
+}
+renderV1();
+
+let qMode = 'all', qSel = null;
+function renderV2() {
+  const board = document.getElementById('quad-board');
+  board.querySelectorAll('.qdot').forEach(e=>e.remove());
+  const filtered = PLACES.filter(p => {
+    if (qMode === 'gem') return p.pop < 55 && p.sens >= 55;
+    if (qMode === 'hot') return p.pop >= 55 && p.sens >= 55;
+    if (qMode === 'local') return p.pop < 55 && p.sens < 55;
+    return true;
+  });
+  filtered.forEach(p => {
+    const d = document.createElement('button');
+    d.className = 'qdot' + (qSel === p.id ? ' sel' : '');
+    d.style.left = p.pop + '%';
+    d.style.top = (100 - p.sens) + '%';
+    d.textContent = p.name.slice(0,7);
+    d.onclick = () => { qSel = p.id; renderV2(); };
+    board.appendChild(d);
+  });
+  const showList = qSel ? filtered.filter(p=>p.id===qSel) : filtered.slice(0,6);
+  document.getElementById('v2-cards').innerHTML = showList.map(p=>cardHTML(p)).join('');
+}
+document.querySelectorAll('#qfilters .qbtn').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#qfilters .qbtn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); qMode = b.dataset.q; qSel = null; renderV2();
+  };
+});
+renderV2();
+
+function filterV3(area, btn) {
+  if (btn) {
+    document.querySelectorAll('#v3-filters .qbtn').forEach(x=>x.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const list = area === '전체' ? PLACES : PLACES.filter(p=>p.area.includes(area));
+  document.getElementById('v3-cards').innerHTML = list.slice(0,9).map(p=>cardHTML(p, true)).join('');
+}
+filterV3('전체');
+
+let courseIdx = [0, 2, 4];
+function renderV4() {
+  const labels = ['1차 · 식사/메인', '2차 · 와인/이자카야', '3차 · 조용한 마무리'];
+  document.getElementById('v4-course').innerHTML = courseIdx.map((idx, slot) => {
+    const p = PLACES[idx % PLACES.length];
+    return `
+      <div class="step-card">
+        <div class="step-head">
+          <span class="step-tag">${labels[slot]}</span>
+          <button class="swap-btn" onclick="swapCourse(${slot})">🔄 다른 곳으로 교체</button>
+        </div>
+        ${cardHTML(p, true)}
+      </div>
+    `;
+  }).join('');
+}
+function swapCourse(slot) {
+  courseIdx[slot] = (courseIdx[slot] + 3) % PLACES.length;
+  const m1 = 3 + (courseIdx[0] % 5), m2 = 4 + (courseIdx[1] % 6);
+  document.getElementById('walk-line').textContent = `🚶 도보 총 ${m1+m2}분 동선 · 1차→2차(${m1}분) → 2차→3차(${m2}분)`;
+  renderV4();
+}
+renderV4();
+
+let vsRound = 1, vsPool = PLACES.slice(0, 8), vsLeft = 0, vsRight = 1;
+function renderV5() {
+  const stage = document.getElementById('v5-stage');
+  if (vsRound > 3) {
+    const win = vsPool[vsLeft];
+    document.getElementById('vs-round').textContent = '🎉 최종 선택 완료!';
+    stage.innerHTML = `<div style="max-width:440px;margin:0 auto;">${cardHTML(win, true)}<button class="pick-btn" style="width:100%;margin-top:10px;" onclick="resetV5()">다시 토너먼트 해보기</button></div>`;
+    return;
+  }
+  document.getElementById('vs-round').textContent = `Round ${vsRound} / 3 · 오늘 더 끌리는 쪽을 누르세요`;
+  const a = vsPool[vsLeft], b = vsPool[vsRight];
+  stage.innerHTML = `
+    <div class="vs-wrap">
+      <div class="vs-card" onclick="pickVS(${vsLeft})">
+        ${cardHTML(a, false)}
+        <button class="pick-btn">이쪽 선택 👉</button>
+      </div>
+      <div class="vs-mid">VS</div>
+      <div class="vs-card" onclick="pickVS(${vsRight})">
+        ${cardHTML(b, false)}
+        <button class="pick-btn">이쪽 선택 👉</button>
+      </div>
+    </div>
+  `;
+}
+function pickVS(winner) { vsLeft = winner; vsRight = vsRound + 1; vsRound++; renderV5(); }
+function resetV5() { vsRound = 1; vsLeft = 0; vsRight = 1; renderV5(); }
+renderV5();
+</script>
+</body>
+</html>

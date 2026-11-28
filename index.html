@@ -134,7 +134,7 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
 .nnum{font-family:var(--lat);font-style:italic;font-size:12px;color:var(--burgundy);letter-spacing:.04em}
 .nname{font-family:var(--serif);font-size:16px;font-weight:600;margin:1px 0 0;line-height:1.35;letter-spacing:.005em}
 .nrate{font-family:var(--lat);font-size:15px;color:var(--burgundy);white-space:nowrap}
-.nrate small{font-family:var(--sans);font-size:9px;color:#A79F90;letter-spacing:.04em;margin-left:3px}
+.nrate small{font-family:var(--sans);font-size:9px;color:#A79F90;letter-spacing:.04em;margin-left:6px}
 .nmeta{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.01em}
 .nsig{font-size:10.5px;color:#8A6A55;margin-top:5px;letter-spacing:.01em}
 .nnote{font-size:11.8px;color:#4A443A;margin-top:5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -142,10 +142,10 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
 
 /* ---------- right dock ---------- */
 .dock{position:sticky;top:18px;display:flex;flex-direction:column;gap:2px;padding-top:6px}
-.dock button{background:none;border:1px solid var(--line-2);border-bottom:0;width:50px;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:var(--muted)}
+.dock button{background:none;border:1px solid var(--line-2);border-bottom:0;width:52px;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:14px 0 16px;cursor:pointer;color:var(--muted)}
 .dock button:last-child{border-bottom:1px solid var(--line-2)}
 .dock button i{font-family:var(--lat);font-style:italic;font-size:11px;color:#A99C82}
-.dock button span{font-family:var(--serif);font-size:12.5px;writing-mode:vertical-rl;letter-spacing:.22em;color:#5C564A}
+.dock button span{font-family:var(--serif);font-size:12.5px;writing-mode:vertical-rl;letter-spacing:.16em;line-height:1.1;color:#5C564A}
 .dock button:hover,.dock button.on{background:var(--navy);border-color:var(--navy);color:#F6EFE2}
 .dock button:hover i,.dock button.on i{color:#C9B58D}
 .dock button:hover span,.dock button.on span{color:#F6EFE2}
@@ -466,10 +466,18 @@ function pos(r){
   if(S.preset==='tenure') return [r[11]?Math.max(0,Math.min(40,2026-r[11])):40, r[8]];
   return [r[8], r[9]];
 }
-function domain(){
-  if(S.preset==='budget')return [[0.5,5.5],[0,100]];
-  if(S.preset==='tenure')return [[0,40],[0,100]];
-  return [[0,100],[0,100]];
+function domain(arr){
+  const xs=(arr||[]).map(r=>pos(r)[0]), ys=(arr||[]).map(r=>pos(r)[1]);
+  function span(v,lo,hi,minSpan){
+    if(!v.length) return [lo,hi];
+    let a=Math.min(...v), b=Math.max(...v);
+    if(b-a<minSpan){const m=(a+b)/2; a=m-minSpan/2; b=m+minSpan/2}
+    const pad=(b-a)*.08;
+    return [Math.max(lo,a-pad),Math.min(hi,b+pad)];
+  }
+  if(S.preset==='budget') return [[0.5,5.5], span(ys,0,100,20)];
+  if(S.preset==='tenure') return [[0,40], span(ys,0,100,20)];
+  return [span(xs,0,100,20), span(ys,0,100,20)];
 }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 
@@ -485,24 +493,29 @@ function drawMap(){
   const padL=wide?10:8, padR=10, padT=12, padB=wide?26:22;
   const pw=W-padL-padR, ph=H-padT-padB;
   const arr=filtered();
-  const [[x0,x1],[y0,y1]]=domain();
+  const [[x0,x1],[y0,y1]]=domain(arr);
   const X=v=>padL+((Math.max(x0,Math.min(x1,v))-x0)/(x1-x0))*pw;
   const Y=v=>padT+ph-((Math.max(y0,Math.min(y1,v))-y0)/(y1-y0))*ph;
 
-  /* quadrant tint + names */
+  /* quadrant tint + names (only when the 50/45 split falls inside the data window) */
   if(S.preset==='default'){
-    const mx=X(50), my=Y(45);
-    ctx.fillStyle='rgba(169,135,87,.045)'; ctx.fillRect(padL,padT,mx-padL,my-padT);
-    ctx.fillStyle='rgba(109,29,42,.045)';  ctx.fillRect(mx,padT,padL+pw-mx,my-padT);
-    ctx.fillStyle='rgba(22,33,56,.028)';   ctx.fillRect(padL,my,mx-padL,padT+ph-my);
-    ctx.fillStyle='rgba(22,33,56,.05)';    ctx.fillRect(mx,my,padL+pw-mx,padT+ph-my);
-    ctx.font='600 8.5px Pretendard,sans-serif'; ctx.fillStyle='rgba(120,110,92,.85)';
-    const qq=[['숨은 감도픽',padL+8,padT+15],['검증된 핫플',padL+pw-8,padT+15,'right'],['동네 편한집',padL+8,padT+ph-8],['대중 인기',padL+pw-8,padT+ph-8,'right']];
-    ctx.textAlign='left';
-    qq.forEach(q=>{ctx.textAlign=q[3]||'left';ctx.fillText(q[0],q[1],q[2])});
-    ctx.textAlign='left';
+    const hasX = 50>x0+2 && 50<x1-2, hasY = 45>y0+2 && 45<y1-2;
+    if(hasX&&hasY){
+      const mx=X(50), my=Y(45);
+      ctx.fillStyle='rgba(169,135,87,.05)'; ctx.fillRect(padL,padT,mx-padL,my-padT);
+      ctx.fillStyle='rgba(109,29,42,.05)';  ctx.fillRect(mx,padT,padL+pw-mx,my-padT);
+      ctx.fillStyle='rgba(22,33,56,.025)';  ctx.fillRect(padL,my,mx-padL,padT+ph-my);
+      ctx.fillStyle='rgba(22,33,56,.05)';   ctx.fillRect(mx,my,padL+pw-mx,padT+ph-my);
+      ctx.font='600 8.5px Pretendard,sans-serif'; ctx.fillStyle='rgba(120,110,92,.8)';
+      const qq=[['숨은 감도픽',padL+9,padT+15],['검증된 핫플',padL+pw-9,padT+15,'right'],['동네 편한집',padL+9,padT+ph-9],['대중 인기',padL+pw-9,padT+ph-9,'right']];
+      ctx.textAlign='left';
+      qq.forEach(q=>{ctx.textAlign=q[3]||'left';ctx.fillText(q[0],q[1],q[2])});
+      ctx.textAlign='left';
+    } else {
+      ctx.fillStyle='rgba(22,33,56,.018)'; ctx.fillRect(padL,padT,pw,ph);
+    }
   } else {
-    ctx.fillStyle='rgba(22,33,56,.02)'; ctx.fillRect(padL,padT,pw,ph);
+    ctx.fillStyle='rgba(22,33,56,.018)'; ctx.fillRect(padL,padT,pw,ph);
   }
 
   /* grid */
@@ -516,7 +529,7 @@ function drawMap(){
   ctx.strokeRect(padL+.5,padT+.5,pw-1,ph-1);
 
   /* density field */
-  const BX=wide?34:26, BY=wide?24:20;
+  const BX=wide?38:28, BY=wide?26:22;
   const bins=new Array(BX*BY).fill(0); let maxb=0;
   arr.forEach(r=>{const [x,y]=pos(r);
     const bx=Math.min(BX-1,Math.max(0,Math.floor(((Math.max(x0,Math.min(x1,x))-x0)/(x1-x0))*BX)));
@@ -527,7 +540,7 @@ function drawMap(){
     const cw=pw/BX, ch=ph/BY;
     for(let by=0;by<BY;by++)for(let bx=0;bx<BX;bx++){
       const n=bins[by*BX+bx]; if(!n)continue;
-      const a=0.028+0.15*Math.pow(n/maxb,.62);
+      const a=0.022+0.115*Math.pow(n/maxb,.6);
       ctx.fillStyle='rgba(22,33,56,'+a.toFixed(3)+')';
       ctx.fillRect(padL+bx*cw,padT+ph-(by+1)*ch,cw+.6,ch+.6);
     }
@@ -566,7 +579,7 @@ function drawMap(){
     let tx=o.px+8, ty=o.py-9;
     if(tx+w>padL+pw-4)tx=o.px-w-8;
     if(ty<padT+8)ty=o.py+13;
-    if(placed.some(b=>Math.abs(b.y-ty)<13&&!(tx+w+4<b.x||tx>b.x+b.w+4)))return;
+    if(placed.some(b=>Math.abs(b.y-ty)<16&&!(tx+w+8<b.x||tx>b.x+b.w+8)))return;
     placed.push({x:tx,y:ty,w});
     ctx.fillStyle='rgba(255,253,248,.82)';ctx.fillRect(tx-3,ty-8,w+6,15);
     ctx.fillStyle=r===S.sel?'#6D1D2A':'#33302A';ctx.fillText(r[0],tx,ty);
@@ -585,13 +598,9 @@ function drawMap(){
   if(S.preset==='budget'){
     ['1만↓','1~3','3~6','6~10','10만+'].forEach((t,i)=>{ctx.textAlign='center';ctx.fillText(t,X(i+1),padT+ph+13)});
   } else if(S.preset==='tenure'){
-    [0,10,20,30,40].forEach(v=>{ctx.textAlign='center';ctx.fillText(v+(v===40?'년+':''),X(v),padT+ph+13)});
-  } else {
-    ['덜 알려짐','','널리 알려짐'].forEach((t,i)=>{if(t){ctx.textAlign=i?'right':'left';ctx.fillText(t,X(i?100:0),padT+ph+13)}});
+    [0,10,20,30,40].forEach(v=>{ctx.textAlign='center';ctx.fillText(v===40?'40년+':String(v),X(v),padT+ph+13)});
   }
   ctx.textAlign='left';
-  [0,50,100].forEach(v=>{ctx.fillText(v===50?'50':String(v),padL-2,Y(v)-(S.preset==='tenure'&&v===100?6:0));});
-  if(!wide){ $('#axX').textContent = S.preset==='budget'?'← 1인 가격대':S.preset==='tenure'?'← 개업 연차':''; }
 }
 </script>
 <script>
@@ -621,7 +630,7 @@ function renderNotes(){
   box.innerHTML=list.map((r,i)=>{
     return `<button class="ncard ${S.sel===r?'on':''}" data-i="${S.all.indexOf(r)}">
       <div class="ntop"><div><div class="nnum">${String(i+1).padStart(2,'0')}</div><div class="nname">${esc(r[0])}</div></div>
-      <div class="nrate">${r[5]?r[5].toFixed(1):'—'}${r[6]?`<small>${fmt(r[6])}</small>`:''}</div></div>
+      <div class="nrate">${r[5]?r[5].toFixed(1):'—'}${r[6]?`<small>· ${fmt(r[6])}</small>`:''}</div></div>
       <div class="nmeta">${esc(r[2]||'')} ${r[2]?'· ':''}${GENRES[r[1]]} · ${priceLabel(r[7])}${r[11]?' · '+(2026-r[11])+'년차':''}</div>
       <div class="nsig">${sigText(r)||'—'}</div>
       <div class="nnote">${noteFor(r)}</div>

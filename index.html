@@ -537,16 +537,16 @@ function drawMap(){
   pts=arr.map(r=>{
     const [x,y]=pos(r);
     const hx=(hash(r[0])%100)/100-.5, hy=(hash(r[0]+'y')%100)/100-.5;
-    return {r,px:X(x)+hx*6,py:Y(y)+hy*6};
+    return {r,px:X(x)+hx*6,py:Y(y)+hy*9};
   });
   /* dots: candidate pool */
   pts.forEach(o=>{
     const f=flagsOf(o.r);
-    const rad=Math.max(1.4,Math.min(4.8,1.3+Math.log10(1+o.r[6])*.9));
+    const rad=Math.max(1.3,Math.min(4.0,1.2+Math.log10(1+o.r[6])*.8));
     ctx.beginPath();ctx.arc(o.px,o.py,rad,0,6.283);
-    if(f.mi>=3){ctx.fillStyle='rgba(109,29,42,.92)'}
-    else if(f.bb>0||f.cu>0){ctx.fillStyle='rgba(138,43,58,.68)'}
-    else {ctx.fillStyle='rgba(22,33,56,.34)'}
+    if(f.mi>=3){ctx.fillStyle='rgba(109,29,42,.88)'}
+    else if(f.bb>0||f.cu>0){ctx.fillStyle='rgba(138,43,58,.6)'}
+    else {ctx.fillStyle='rgba(22,33,56,.3)'}
     ctx.fill();
   });
 

@@ -147,6 +147,8 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
 .dock button i{font-family:var(--lat);font-style:italic;font-size:11px;color:#A99C82}
 .dock button span{font-family:var(--serif);font-size:12.5px;writing-mode:vertical-rl;letter-spacing:.16em;line-height:1.1;color:#5C564A}
 .dock button:hover,.dock button.on{background:var(--navy);border-color:var(--navy);color:#F6EFE2}
+body.sheet-open .dock{position:fixed;right:calc(min(620px,92vw) + 10px);top:50%;transform:translateY(-50%);z-index:62}
+body.sheet-open .dock button{background:var(--paper)}
 .dock button:hover i,.dock button.on i{color:#C9B58D}
 .dock button:hover span,.dock button.on span{color:#F6EFE2}
 
@@ -251,6 +253,7 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
   .dock button span{writing-mode:horizontal-tb;font-size:12px;letter-spacing:.04em;color:#EFE7D6}
   .dock button i{font-size:10px;color:#A99C82}
   .dock button:hover,.dock button.on{background:#26355A}
+  body.sheet-open .dock{display:none}
   .drawer{top:auto;left:0;right:0;bottom:0;width:100%;max-height:90vh;border-left:0;border-top:1px solid var(--line);transform:translateY(103%);border-radius:0}
   .drawer.on{transform:translateY(0)}
   .dhd{padding:16px 18px 12px}
@@ -634,12 +637,12 @@ function select(r){S.sel=r;renderDetail();renderNotes();drawMap();
 function openSheet(kind){
   S.sheet=kind;
   $$('.dock button').forEach(b=>b.classList.toggle('on',b.dataset.sheet===kind));
-  $('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');
+  $('#drawer').classList.add('on');$('#scrim').classList.add('on');document.body.classList.add('sheet-open');$('#drawer').setAttribute('aria-hidden','false');
   renderSheet();
 }
 function closeSheet(){
   S.sheet='';
-  $('#drawer').classList.remove('on');$('#scrim').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');
+  $('#drawer').classList.remove('on');$('#scrim').classList.remove('on');document.body.classList.remove('sheet-open');$('#drawer').setAttribute('aria-hidden','true');
   $$('.dock button').forEach(b=>b.classList.remove('on'));
 }
 function renderSheet(){

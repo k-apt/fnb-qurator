@@ -766,7 +766,7 @@ function renderCourse(arr){
 
 /* ---------- summary ---------- */
 function scopeLabel(){
-  if(!S.sido) return '전국 큐레이션 600선';
+  if(!S.sido) return '전국 표본 '+fmt(S.all.length)+'곳';
   return S.sido+(S.sg?' '+S.sg:' 전체')+(S.dongs.length?' · '+S.dongs.join('·'):'');
 }
 function renderSummary(){
@@ -782,18 +782,20 @@ function render(){renderSummary();drawMap();renderNotes();renderDetail();if(S.sh
 /* ---------- data ---------- */
 async function boot(){
   try{
-    const [idx,st,feat]=await Promise.all([
+    const [idx,st,feat,_si,nat]=await Promise.all([
       fetch('data/index.json').then(r=>r.json()),
       fetch('data/stats.json').then(r=>r.json()),
       fetch('data/featured.json').then(r=>r.json()),
-      fetch('data/sido_index.json').then(r=>r.json()).then(j=>{S.sidoIdx=j}).catch(()=>{})
+      fetch('data/sido_index.json').then(r=>r.json()).then(j=>{S.sidoIdx=j;return j}).catch(()=>null),
+      fetch('data/national_sample.json').then(r=>r.json()).catch(()=>null)
     ]);
+    S.natl=nat;
     S.index=idx;
     S.featured=feat.map(f=>[f.n,f.g,f.dong,f.lat,f.lon,f.r,f.rc,f.p,f.pop,f.sens,
       (f.bk?1:0)|(f.wt?2:0)|(f.mi?8:0)|(f.bb?16:0)|(f.cu?32:0)|(f.ct?64:0)|(f.tb?128:0)|
       (Math.min(f.mi,5)<<8)|(Math.min(f.bb,3)<<11)|(Math.min(f.cu,7)<<13),
       0,f.menu,f.addr]);
-    S.all=S.featured;
+    S.all=nat||S.featured;
     $('#hTotal').textContent=fmt(idx.total); $('#topCount').textContent='전국 '+fmt(idx.total)+'곳';
     $('#hRegion').textContent=fmt(idx.sidos.reduce((a,s)=>a+s.regions.length,0));
     $('#hMulti').textContent=fmt(st.multi); $('#hCur').textContent=fmt(st.michelin);
@@ -818,7 +820,7 @@ function fillSigungu(){
 }
 async function loadRegion(){
   const sido=$('#sido').value, sg=$('#sigungu').value;
-  if(!sido){S.all=S.featured||[];S.sel=null;render();return}
+  if(!sido){S.all=S.natl||S.featured||[];S.sel=null;render();return}
   showLoad(true);
   try{
     let raw=[];

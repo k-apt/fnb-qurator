@@ -461,29 +461,30 @@ const ranked=()=>filtered().slice().sort((a,b)=>b[9]-a[9]||b[6]-a[6]);
 
 /* ---------- map ---------- */
 let pts=[];
+const lg=rc=>Math.log10(1+(rc||0));
 function pos(r){
-  const rp=S.rp?S.rp.get(r):r[8], rs=S.rs?S.rs.get(r):r[9];
-  if(S.preset==='budget') return [Math.max(1,Math.min(5,r[7]||1)), rs];
-  if(S.preset==='tenure') return [r[11]?Math.max(0,Math.min(40,2026-r[11])):40, rp];
-  return [rp, rs];
+  if(S.preset==='budget') return [Math.max(1,Math.min(5,r[7]||1)), r[9]];
+  if(S.preset==='tenure') return [r[11]?Math.max(0,Math.min(40,2026-r[11])):40, lg(r[6])];
+  return [lg(r[6]), r[9]];
 }
-function domain(){
-  if(S.preset==='budget')return [[0.5,5.5],[0,100]];
-  if(S.preset==='tenure')return [[0,40],[0,100]];
-  return [[0,100],[0,100]];
+function domain(arr){
+  const A=arr&&arr.length?arr:[];
+  if(S.preset==='budget') return [[0.5,5.5],[0,Math.max(10,Math.min(100,Math.ceil((Math.max(...A.map(r=>r[9]),1))/10)*10))]];
+  if(S.preset==='tenure') return [[0,40],[0,Math.max(2,lg(Math.max(...A.map(r=>r[6]),10)))]];
+  const xs=A.map(r=>lg(r[6])).sort((a,b)=>a-b);
+  const ys=A.map(r=>r[9]).sort((a,b)=>a-b);
+  const q=(a,f)=>a.length?a[Math.min(a.length-1,Math.max(0,Math.floor(f*(a.length-1))))]:0;
+  let x0=Math.min(q(xs,0.01),2.2), x1=Math.max(q(xs,0.99),3.2);
+  let y0=Math.max(0,q(ys,0.02)-2), y1=Math.min(100,Math.max(q(ys,0.99)+2,45));
+  if(x1-x0<1)x1=x0+1; if(y1-y0<20){const m=(y0+y1)/2;y0=Math.max(0,m-10);y1=Math.min(100,m+10)}
+  return [[x0,x1*1.02],[y0,y1]];
 }
-/* rank within the loaded pool, ties spread by a stable hash so equal scores don't stack on one line */
-function computeRanks(){
-  const A=S.all||[];
-  const mk=get=>{
-    const idx=A.map((r,i)=>[get(r), hash(r[0]+'#'+i), i]);
-    idx.sort((a,b)=>a[0]-b[0]?(a[0]-b[0]):(a[1]-b[1]));
-    const m=new Map(), n=A.length;
-    idx.forEach((t,i)=>m.set(A[t[2]], n>1? i/(n-1)*100 : 50));
-    return m;
-  };
-  S.rp=mk(r=>r[8]); S.rs=mk(r=>r[9]);
+function medians(arr){
+  if(!arr.length) return [3,40];
+  const xs=arr.map(r=>lg(r[6])).sort((a,b)=>a-b), ys=arr.map(r=>r[9]).sort((a,b)=>a-b);
+  return [xs[Math.floor(xs.length/2)], ys[Math.floor(ys.length/2)]];
 }
+function computeStats(){ S.med=medians(S.all||[]); }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 
 function drawMap(){
@@ -495,36 +496,32 @@ function drawMap(){
   const dpr=Math.min(2,window.devicePixelRatio||1);
   cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); cv.style.width=W+'px'; cv.style.height=H+'px';
   const ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
-  const padL=wide?10:8, padR=10, padT=12, padB=wide?26:22;
+  const padL=8, padR=10, padT=12, padB=wide?26:22;
   const pw=W-padL-padR, ph=H-padT-padB;
   const arr=filtered();
-  const [[x0,x1],[y0,y1]]=domain();
+  const [[x0,x1],[y0,y1]]=domain(arr);
   const X=v=>padL+((Math.max(x0,Math.min(x1,v))-x0)/(x1-x0))*pw;
   const Y=v=>padT+ph-((Math.max(y0,Math.min(y1,v))-y0)/(y1-y0))*ph;
 
-  /* quadrant tint + names (only when the 50/45 split falls inside the data window) */
-  if(S.preset==='default'){
-    const hasX = 50>x0+2 && 50<x1-2, hasY = 50>y0+2 && 50<y1-2;
-    if(hasX&&hasY){
-      const mx=X(50), my=Y(50);
-      ctx.fillStyle='rgba(169,135,87,.05)'; ctx.fillRect(padL,padT,mx-padL,my-padT);
-      ctx.fillStyle='rgba(109,29,42,.05)';  ctx.fillRect(mx,padT,padL+pw-mx,my-padT);
-      ctx.fillStyle='rgba(22,33,56,.025)';  ctx.fillRect(padL,my,mx-padL,padT+ph-my);
-      ctx.fillStyle='rgba(22,33,56,.05)';   ctx.fillRect(mx,my,padL+pw-mx,padT+ph-my);
-      ctx.font='600 8.5px Pretendard,sans-serif'; ctx.fillStyle='rgba(120,110,92,.8)';
-      const qq=[['숨은 감도픽',padL+9,padT+15],['검증된 핫플',padL+pw-9,padT+15,'right'],['동네 편한집',padL+9,padT+ph-9],['대중 인기',padL+pw-9,padT+ph-9,'right']];
-      ctx.textAlign='left';
-      qq.forEach(q=>{ctx.textAlign=q[3]||'left';ctx.fillText(q[0],q[1],q[2])});
-      ctx.textAlign='left';
-    } else {
-      ctx.fillStyle='rgba(22,33,56,.018)'; ctx.fillRect(padL,padT,pw,ph);
-    }
+  /* quadrant field */
+  const [mPop,mSens]=medians(arr);
+  const mx=X(mPop), my=Y(mSens);
+  if(S.preset==='default'&&arr.length>6){
+    ctx.fillStyle='rgba(169,135,87,.055)'; ctx.fillRect(padL,padT,mx-padL,my-padT);
+    ctx.fillStyle='rgba(109,29,42,.055)';  ctx.fillRect(mx,padT,padL+pw-mx,my-padT);
+    ctx.fillStyle='rgba(22,33,56,.022)';   ctx.fillRect(padL,my,mx-padL,padT+ph-my);
+    ctx.fillStyle='rgba(22,33,56,.045)';   ctx.fillRect(mx,my,padL+pw-mx,padT+ph-my);
+    ctx.font='600 8.5px Pretendard,sans-serif'; ctx.fillStyle='rgba(120,110,92,.75)';
+    ctx.textAlign='left'; ctx.fillText('숨은 감도픽',padL+9,padT+15);
+    ctx.textAlign='right'; ctx.fillText('검증된 핫플',padL+pw-9,padT+15);
+    ctx.textAlign='left'; ctx.fillText('동네 편한집',padL+9,padT+ph-9);
+    ctx.textAlign='right'; ctx.fillText('대중 인기',padL+pw-9,padT+ph-9);
   } else {
     ctx.fillStyle='rgba(22,33,56,.018)'; ctx.fillRect(padL,padT,pw,ph);
   }
 
   /* grid */
-  ctx.strokeStyle='rgba(211,201,184,.55)'; ctx.lineWidth=1;
+  ctx.strokeStyle='rgba(211,201,184,.5)'; ctx.lineWidth=1;
   [0.25,0.5,0.75].forEach(t=>{
     const gx=padL+pw*t, gy=padT+ph*t;
     ctx.beginPath();ctx.moveTo(gx,padT);ctx.lineTo(gx,padT+ph);ctx.stroke();
@@ -533,46 +530,26 @@ function drawMap(){
   ctx.strokeStyle='#DCD2C0';
   ctx.strokeRect(padL+.5,padT+.5,pw-1,ph-1);
 
-  /* density field */
-  const BX=wide?38:28, BY=wide?26:22;
-  const bins=new Array(BX*BY).fill(0); let maxb=0;
-  arr.forEach(r=>{const [x,y]=pos(r);
-    const bx=Math.min(BX-1,Math.max(0,Math.floor(((Math.max(x0,Math.min(x1,x))-x0)/(x1-x0))*BX)));
-    const by=Math.min(BY-1,Math.max(0,Math.floor(((Math.max(y0,Math.min(y1,y))-y0)/(y1-y0))*BY)));
-    const i=by*BX+bx; bins[i]++; if(bins[i]>maxb)maxb=bins[i];
-  });
-  if(maxb>0){
-    const cw=pw/BX, ch=ph/BY;
-    for(let by=0;by<BY;by++)for(let bx=0;bx<BX;bx++){
-      const n=bins[by*BX+bx]; if(!n)continue;
-      const a=0.022+0.115*Math.pow(n/maxb,.6);
-      ctx.fillStyle='rgba(22,33,56,'+a.toFixed(3)+')';
-      ctx.fillRect(padL+bx*cw,padT+ph-(by+1)*ch,cw+.6,ch+.6);
-    }
-  }
-
-  /* points: top by sensitivity, capped */
-  const shown=arr;
-  pts=[];
-  shown.forEach(r=>{
+  /* points */
+  pts=arr.map(r=>{
     const [x,y]=pos(r);
     const hx=(hash(r[0])%100)/100-.5, hy=(hash(r[0]+'y')%100)/100-.5;
-    const px=X(x)+hx*5.5, py=Y(y)+hy*5.5;
-    pts.push({r,px,py});
+    return {r,px:X(x)+hx*5,py:Y(y)+hy*5};
   });
+  pts.sort((a,b)=>a.r[9]-b.r[9]);
   pts.forEach(o=>{
     const f=flagsOf(o.r);
-    const rad=Math.max(1.3,Math.min(4.6,1.2+Math.log10(1+o.r[6])*.85));
+    const rad=Math.max(1.3,Math.min(4.4,1.2+Math.log10(1+o.r[6])*.8));
     ctx.beginPath();ctx.arc(o.px,o.py,rad,0,6.283);
-    if(f.mi>=3){ctx.fillStyle='rgba(109,29,42,.92)'}
+    if(f.mi>=3){ctx.fillStyle='rgba(109,29,42,.9)'}
     else if(f.bb||f.cu){ctx.fillStyle='rgba(138,43,58,.62)'}
-    else if(f.fr){ctx.fillStyle='rgba(169,135,87,.5)'}
-    else {ctx.fillStyle='rgba(22,33,56,.3)'}
+    else if(f.fr){ctx.fillStyle='rgba(169,135,87,.42)'}
+    else {ctx.fillStyle='rgba(22,33,56,.26)'}
     ctx.fill();
   });
 
   /* labels */
-  const cand=shown.filter(r=>{const f=flagsOf(r);return f.mi>=3||f.bb>=3||f.cu>=5}).slice(0,wide?9:5);
+  const cand=arr.filter(r=>{const f=flagsOf(r);return f.mi>=3||f.bb>=3||f.cu>=4}).sort((a,b)=>b[9]-a[9]).slice(0,wide?8:5);
   if(S.sel&&!cand.includes(S.sel))cand.unshift(S.sel);
   const placed=[];
   ctx.textBaseline='middle';
@@ -584,9 +561,9 @@ function drawMap(){
     let tx=o.px+8, ty=o.py-9;
     if(tx+w>padL+pw-4)tx=o.px-w-8;
     if(ty<padT+8)ty=o.py+13;
-    if(placed.some(b=>Math.abs(b.y-ty)<16&&!(tx+w+8<b.x||tx>b.x+b.w+8)))return;
+    if(placed.some(b=>Math.abs(b.y-ty)<15&&!(tx+w+8<b.x||tx>b.x+b.w+8)))return;
     placed.push({x:tx,y:ty,w});
-    ctx.fillStyle='rgba(255,253,248,.82)';ctx.fillRect(tx-3,ty-8,w+6,15);
+    ctx.fillStyle='rgba(255,253,248,.8)';ctx.fillRect(tx-3,ty-8,w+6,15);
     ctx.fillStyle=r===S.sel?'#6D1D2A':'#33302A';ctx.fillText(r[0],tx,ty);
   });
 
@@ -599,14 +576,17 @@ function drawMap(){
 
   /* axis captions */
   ctx.font='400 9px Pretendard,sans-serif'; ctx.fillStyle='#9A917F';
-  ctx.textAlign='left';
   if(S.preset==='budget'){
     ['1만↓','1~3','3~6','6~10','10만+'].forEach((t,i)=>{ctx.textAlign='center';ctx.fillText(t,X(i+1),padT+ph+13)});
   } else if(S.preset==='tenure'){
     [0,10,20,30,40].forEach(v=>{ctx.textAlign='center';ctx.fillText(v===40?'40년+':String(v),X(v),padT+ph+13)});
+  } else {
+    ctx.textAlign='left';ctx.fillText('리뷰 적음',padL,padT+ph+13);
+    ctx.textAlign='right';ctx.fillText('리뷰 많음 →',padL+pw,padT+ph+13);
   }
   ctx.textAlign='left';
 }
+
 </script>
 <script>
 /* ---------- notes / detail ---------- */
@@ -801,7 +781,7 @@ async function boot(){
       (Math.min(f.mi,5)<<8)|(Math.min(f.bb,3)<<11)|(Math.min(f.cu,7)<<13),
       0,f.menu,f.addr]);
     S.all=nat||S.featured;
-    computeRanks();
+    computeStats();
     $('#hTotal').textContent=fmt(idx.total); $('#topCount').textContent='전국 '+fmt(idx.total)+'곳';
     $('#hRegion').textContent=fmt(idx.sidos.reduce((a,s)=>a+s.regions.length,0));
     $('#hMulti').textContent=fmt(st.multi); $('#hCur').textContent=fmt(st.michelin);
@@ -826,7 +806,7 @@ function fillSigungu(){
 }
 async function loadRegion(){
   const sido=$('#sido').value, sg=$('#sigungu').value;
-  if(!sido){S.all=S.natl||S.featured||[];S.sel=null;computeRanks();render();return}
+  if(!sido){S.all=S.natl||S.featured||[];S.sel=null;computeStats();render();return}
   showLoad(true);
   try{
     let raw=[];
@@ -837,7 +817,7 @@ async function loadRegion(){
       const si=S.sidoIdx&&S.sidoIdx[sido];
       if(si){raw=await fetch('data/'+si.f).then(r=>r.json())}
     }
-    S.all=raw; S.sel=null; S.listLimit=40; S.course=[]; computeRanks();
+    S.all=raw; S.sel=null; S.listLimit=40; S.course=[]; computeStats();
     render();
   }catch(e){console.error(e);S.all=[];render()}
   showLoad(false);

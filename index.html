@@ -756,10 +756,10 @@ function scopeLabel(){
 }
 function renderSummary(){
   const arr=filtered();
-  $('#mapCount').innerHTML=`<b style="font-family:var(--lat);font-size:15px;color:var(--burgundy);font-weight:400">${fmt(arr.length)}</b>곳<br>${fmt(Math.min(arr.length,window.innerWidth>900?900:520))}점 표시`;
+  $('#mapCount').innerHTML=`<b style="font-family:var(--lat);font-size:15px;color:var(--burgundy);font-weight:400">${fmt(arr.length)}</b>곳<br>점 ${fmt(arr.length)}개`;
   $('#mapTitle').textContent=S.preset==='budget'?'가격 × 감도':S.preset==='tenure'?'업력 × 인기':'대중성 × 감도';
-  $('#axX').textContent=S.preset==='budget'?'← 1인 가격대 (왼쪽이 저렴)':S.preset==='tenure'?'← 개업 연차 (왼쪽이 신규)':'← 대중성 하위 · 상위 →';
-  $('#axY').textContent=S.preset==='budget'?'↑ 감도·큐레이션 상위':S.preset==='tenure'?'↑ 인기·리뷰 상위':'↑ 감도·큐레이션 상위';
+  $('#axX').textContent=S.preset==='budget'?'← 1인 가격대 (왼쪽이 저렴)':S.preset==='tenure'?'← 개업 연차 (왼쪽이 신규)':'← 리뷰 적음 · 대중성 · 많음 →';
+  $('#axY').textContent=S.preset==='budget'?'↑ 감도·큐레이션':S.preset==='tenure'?'↑ 리뷰·인기':'↑ 감도·큐레이션';
   $('#topScope').textContent=scopeLabel()+' · '+['대중성 × 감도','예산 × 감도','업력 × 인기'][S.preset==='budget'?1:S.preset==='tenure'?2:0];
 }
 function render(){renderSummary();drawMap();renderNotes();renderDetail();if(S.sheet)renderSheet();}

@@ -2,300 +2,914 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>F&B 큐레이션 비서 · UX 5종 프로토타입</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MÉNU — 전국 미식 큐레이션</title>
+<meta name="description" content="전국 124만 요식업 데이터와 미쉐린·블루리본·캐치테이블·다이닝코드를 교차한 미식 큐레이션.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MÉNU">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://fnb-curator.web.app/">
+<meta property="og:title" content="MÉNU — 오늘의 한 끼를, 데이터로 고릅니다">
+<meta property="og:description" content="전국 요식업 124만 곳 × 미쉐린·블루리본·큐레이션 10선·예약·웨이팅 교차 큐레이션">
+<meta property="og:image" content="https://fnb-curator.web.app/og-banner.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MÉNU — 오늘의 한 끼를, 데이터로 고릅니다">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MÉNU — 오늘의 한 끼를, 데이터로 고릅니다">
+<meta name="twitter:description" content="전국 요식업 124만 곳 × 미쉐린·블루리본·큐레이션 10선·예약·웨이팅 교차 큐레이션">
+<meta name="twitter:image" content="https://fnb-curator.web.app/og-banner.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%23162138%22/><text x=%2216%22 y=%2222%22 font-size=%2217%22 fill=%22%23F6F2EA%22 text-anchor=%22middle%22 font-family=%22serif%22>M</text></svg>">
 <style>
-  :root {
-    --bg: #F7F7F5; --card: #FFFFFF; --ink: #171717; --sub: #6B7280; --line: #E5E7EB;
-    --accent: #FF5A36; --accent-soft: #FFF0EC; --teal: #0F766E; --teal-soft: #ECFDF5; --navy: #1E293B;
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 14px 14px 60px; }
-  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 4px 14px; }
-  .brand { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
-  .brand span.pill { font-size: 11px; font-weight: 700; background: var(--navy); color: #fff; padding: 3px 8px; border-radius: 999px; }
-  .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--sub); padding: 9px 13px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all .15s; }
-  .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 4px 12px rgba(15,23,42,.12); }
-  .desc-bar { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; color: var(--sub); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-  .desc-bar strong { color: var(--ink); }
-  .view { display: none; }
-  .view.active { display: block; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
-  .pcard { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; transition: transform .12s, border-color .12s; cursor: pointer; }
-  .pcard:hover, .pcard.hl { border-color: var(--accent); box-shadow: 0 6px 20px rgba(255,90,54,.12); }
-  .pcard-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .pname { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
-  .pmeta { font-size: 12px; color: var(--sub); margin-top: 2px; }
-  .prating { background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 12px; padding: 4px 8px; border-radius: 8px; white-space: nowrap; }
-  .badges { display: flex; flex-wrap: wrap; gap: 5px; }
-  .badge { font-size: 11px; font-weight: 600; padding: 3px 7px; border-radius: 6px; background: #F3F4F6; color: #374151; }
-  .badge.hi { background: var(--teal-soft); color: var(--teal); }
-  .note-box { background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; font-size: 12px; font-weight: 600; padding: 8px 10px; border-radius: 10px; }
-  .pmenu { font-size: 12px; color: var(--sub); border-top: 1px dashed var(--line); padding-top: 7px; }
-  .split { display: grid; grid-template-columns: 1fr 1.15fr; gap: 12px; }
-  @media (max-width: 780px) { .split { grid-template-columns: 1fr; } }
-  .chat-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 340px; }
-  .msg { max-width: 88%; padding: 10px 12px; border-radius: 14px; font-size: 13px; }
-  .msg.user { align-self: flex-end; background: var(--navy); color: #fff; border-bottom-right-radius: 4px; }
-  .msg.bot { align-self: flex-start; background: #F3F4F6; color: var(--ink); border-bottom-left-radius: 4px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
-  .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
-  .chip:hover { border-color: var(--accent); color: var(--accent); }
-  .map-box { background: #ECEAE4; border: 1px solid var(--line); border-radius: 16px; position: relative; min-height: 320px; overflow: hidden; }
-  .map-grid { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(0,0,0,.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,.04) 1px, transparent 1px); background-size: 36px 36px; }
-  .pin { position: absolute; transform: translate(-50%, -50%); background: #fff; border: 2px solid var(--navy); color: var(--navy); font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 999px; cursor: pointer; white-space: nowrap; box-shadow: 0 3px 10px rgba(0,0,0,.14); transition: transform .12s; }
-  .pin.active, .pin:hover { background: var(--accent); border-color: #fff; color: #fff; transform: translate(-50%, -50%) scale(1.08); z-index: 5; }
-  .quad-wrap { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
-  .quad-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-  .qbtn { border: 1px solid var(--line); background: #fff; padding: 6px 10px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
-  .qbtn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .quad-board { position: relative; height: 320px; background: #FAFAF9; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .quad-axis-x { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #CBD5E1; }
-  .quad-axis-y { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #CBD5E1; }
-  .qlabel { position: absolute; font-size: 11px; font-weight: 700; color: #64748B; background: rgba(255,255,255,.88); padding: 2px 6px; border-radius: 6px; }
-  .qdot { position: absolute; transform: translate(-50%, -50%); background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
-  .qdot.sel { background: var(--accent); z-index: 6; transform: translate(-50%, -50%) scale(1.1); }
-  .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  @media (max-width: 780px) { .course-grid { grid-template-columns: 1fr; } }
-  .step-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-  .step-head { display: flex; justify-content: space-between; align-items: center; }
-  .step-tag { font-size: 12px; font-weight: 800; color: var(--accent); }
-  .swap-btn { border: 1px solid var(--line); background: #fff; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
-  .swap-btn:hover { border-color: var(--navy); }
-  .walk-line { text-align: center; font-size: 12px; font-weight: 700; color: var(--teal); background: var(--teal-soft); padding: 8px; border-radius: 10px; margin-bottom: 12px; }
-  .vs-wrap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; }
-  @media (max-width: 700px) { .vs-wrap { grid-template-columns: 1fr; } }
-  .vs-card { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 18px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; transition: all .15s; }
-  .vs-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .vs-mid { display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: var(--accent); }
-  .pick-btn { margin-top: auto; background: var(--navy); color: #fff; border: none; border-radius: 10px; padding: 10px; font-weight: 800; font-size: 13px; cursor: pointer; }
+@font-face{font-family:'MaruBuri';src:url('https://cdn.jsdelivr.net/gh/fonts-archive/MaruBuri/MaruBuri-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'MaruBuri';src:url('https://cdn.jsdelivr.net/gh/fonts-archive/MaruBuri/MaruBuri-SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+:root{
+  --navy:#162138; --navy-2:#1f2c47; --burgundy:#6D1D2A; --burgundy-2:#8A2B3A;
+  --ivory:#F7F3EB; --paper:#FFFDF8; --ink:#1B1A18; --muted:#6F6A60; --faint:#948C7C;
+  --line:#E4DCCD; --line-2:#D3C9B8; --gold:#A98757;
+  --serif:'MaruBuri','Noto Serif KR',serif;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --lat:'Instrument Serif',Georgia,serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit}
+.serif{font-family:var(--serif)}
+.lat{font-family:var(--lat)}
+
+/* ---------- header ---------- */
+.topbar{background:var(--navy);color:#F4EFE4;display:flex;align-items:center;justify-content:space-between;padding:13px 28px;position:relative;z-index:20}
+.brand{font-family:var(--lat);font-size:23px;letter-spacing:.3em;line-height:1;display:flex;align-items:baseline;gap:12px}
+.brand small{font-family:var(--sans);font-size:9px;letter-spacing:.24em;color:#B9AE96;font-weight:500;transform:translateY(-1px)}
+.topright{font-size:11px;letter-spacing:.05em;color:#CFC4AC;text-align:right;line-height:1.5}
+.topright b{color:#F4EFE4;font-weight:600;letter-spacing:.02em}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:252px;overflow:hidden;background:var(--navy)}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:center 56%;opacity:.9}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,20,34,.95) 0%,rgba(14,20,34,.74) 40%,rgba(14,20,34,.2) 76%),linear-gradient(0deg,rgba(14,20,34,.6),transparent 52%)}
+.hero-in{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px 26px;max-width:1320px;margin:0 auto;left:0;right:0}
+.hero-kicker{font-size:10px;letter-spacing:.3em;color:#D9C7A6;margin-bottom:10px;font-weight:600}
+.hero h1{font-family:var(--serif);color:#FBF7EE;font-size:36px;line-height:1.3;margin:0;font-weight:400;letter-spacing:-.005em}
+.hero p{color:#D5CCBA;font-size:12.5px;margin:10px 0 0;letter-spacing:.01em}
+.hero-stats{display:flex;gap:36px;margin-top:18px}
+.hstat{color:#EFE7D6}
+.hstat b{display:block;font-family:var(--lat);font-size:21px;color:#fff;font-weight:400;letter-spacing:.02em}
+.hstat span{font-size:9.5px;letter-spacing:.16em;color:#A99C82}
+
+/* ---------- filter bar ---------- */
+.cond{background:var(--ivory);border-bottom:1px solid var(--line);position:relative;z-index:10}
+.cond-in{max-width:1320px;margin:0 auto;padding:14px 28px 0}
+.crow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.selwrap{position:relative;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line-2);padding-bottom:4px}
+.selwrap select{appearance:none;background:transparent;border:0;color:var(--ink);font-family:inherit;font-size:13px;font-weight:500;padding:3px 20px 3px 0;cursor:pointer;max-width:180px}
+.selwrap:after{content:"";position:absolute;right:3px;bottom:9px;width:6px;height:6px;border-right:1px solid #8C8475;border-bottom:1px solid #8C8475;transform:rotate(45deg);pointer-events:none}
+.search{flex:1 1 200px;min-width:140px;background:transparent;border:0;border-bottom:1px solid var(--line-2);padding:5px 2px;font-family:inherit;font-size:13px;color:var(--ink)}
+.search::placeholder{color:#A79F90}
+.search:focus,.selwrap select:focus{outline:none;border-color:var(--burgundy)}
+.presets{display:flex;gap:18px;margin-left:auto}
+.presets button{background:none;border:0;padding:4px 0;font-size:12px;color:var(--muted);cursor:pointer;letter-spacing:.01em;border-bottom:1px solid transparent}
+.presets button.on{color:var(--burgundy);border-bottom-color:var(--burgundy);font-weight:600}
+.presets button:hover{color:var(--ink)}
+.strip{display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;padding:12px 0 2px;border-top:1px solid var(--line);margin-top:12px}
+.strip::-webkit-scrollbar{display:none}
+.strip .lab{flex:0 0 auto;font-size:9.5px;letter-spacing:.18em;color:var(--faint);margin-right:14px;font-weight:600;text-transform:uppercase}
+.chip{flex:0 0 auto;background:none;border:0;padding:5px 0;margin-right:16px;font-size:12.5px;color:var(--muted);cursor:pointer;border-bottom:1px solid transparent;white-space:nowrap}
+.chip.on{color:var(--ink);border-bottom-color:var(--burgundy);font-weight:600}
+.chip:hover{color:var(--ink)}
+.chip.tog{padding:3px 0;font-size:11.5px;color:#8A8272;margin-right:14px}
+.chip.tog:before{content:"○ ";font-size:9px}
+.chip.tog.on{color:var(--burgundy)}
+.chip.tog.on:before{content:"● ";font-size:9px}
+.cond-in .crow:last-child{padding-bottom:12px}
+
+/* ---------- stage ---------- */
+.stage{max-width:1320px;margin:0 auto;padding:26px 28px 40px;display:grid;grid-template-columns:minmax(0,1fr) 392px 50px;gap:0;align-items:start}
+.mapcol{min-width:0;padding-right:26px}
+.maphd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.maphd .k{font-size:9.5px;letter-spacing:.22em;color:var(--faint);font-weight:600;display:block;margin-bottom:5px}
+.maphd h2{font-family:var(--serif);font-size:19px;margin:0;font-weight:400;letter-spacing:.01em}
+.maphd .c{font-size:11px;color:var(--muted);text-align:right;line-height:1.5;white-space:nowrap}
+.mapwrap{position:relative;padding:14px 0 0}
+canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
+.axcap{display:flex;justify-content:space-between;font-size:10px;color:#8C8475;letter-spacing:.06em;padding:6px 2px 0}
+.qbar{display:flex;gap:14px;padding:12px 0 0;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:14px}
+.qbar button{background:none;border:0;padding:4px 0;font-size:11.5px;color:var(--muted);cursor:pointer;border-bottom:1px solid transparent}
+.qbar button.on{color:var(--burgundy);border-bottom-color:var(--burgundy);font-weight:600}
+.legend{display:flex;gap:16px;padding:8px 0 0;font-size:10px;color:#8C8475;letter-spacing:.03em;flex-wrap:wrap}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.detail{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;min-height:92px}
+.detail .dk{font-size:9.5px;letter-spacing:.2em;color:var(--faint);font-weight:600}
+.detail .dn{font-family:var(--serif);font-size:22px;font-weight:600;margin-top:4px;line-height:1.35}
+.detail .dm{font-size:11.5px;color:var(--muted);margin-top:2px}
+.detail .dnote{font-size:13px;margin-top:9px;color:#3A362E;line-height:1.65;max-width:62ch}
+.detail .drow{display:flex;gap:0;flex-wrap:wrap;margin-top:9px;font-size:11px;color:#635D51}
+.detail .drow span{white-space:nowrap}
+.detail .drow span+span:before{content:"·";color:#B9AE96;margin:0 7px}
+.detail .dmenu{font-size:11px;color:#8A8272;margin-top:6px}
+#tip{position:absolute;pointer-events:none;background:var(--navy);color:#F6EFE2;font-size:11px;line-height:1.45;padding:7px 10px;max-width:220px;opacity:0;transition:opacity .1s;z-index:5;letter-spacing:.01em}
+#tip.on{opacity:1}
+#tip b{display:block;font-family:var(--serif);font-size:12.5px;font-weight:600;margin-bottom:2px}
+
+/* ---------- notes column ---------- */
+.notes{min-width:0;border-left:1px solid var(--line);padding-left:24px;padding-bottom:20px}
+.nhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.nhead .k{font-size:9.5px;letter-spacing:.22em;color:var(--faint);font-weight:600;display:block;margin-bottom:5px}
+.nhead h2{font-family:var(--serif);font-size:19px;margin:0;font-weight:400}
+.nhead .c{font-size:11px;color:var(--muted);text-align:right}
+.nlead{font-size:11.5px;color:#8A8272;line-height:1.6;padding:10px 0 2px}
+.nlist{display:flex;flex-direction:column}
+.ncard{background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0 13px;cursor:pointer;text-align:left;display:block;width:100%;transition:background .15s}
+.ncard:hover{background:#FCF7ED}
+.ncard.on{background:#FBF3E6;box-shadow:inset 2px 0 0 var(--burgundy);padding-left:12px;margin-left:-12px;padding-right:12px;margin-right:-12px;width:calc(100% + 24px)}
+.ntop{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.nnum{font-family:var(--lat);font-style:italic;font-size:12px;color:var(--burgundy);letter-spacing:.04em}
+.nname{font-family:var(--serif);font-size:16px;font-weight:600;margin:1px 0 0;line-height:1.35;letter-spacing:.005em}
+.nrate{font-family:var(--lat);font-size:15px;color:var(--burgundy);white-space:nowrap}
+.nrate small{font-family:var(--sans);font-size:9px;color:#A79F90;letter-spacing:.04em;margin-left:3px}
+.nmeta{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.01em}
+.nsig{font-size:10.5px;color:#8A6A55;margin-top:5px;letter-spacing:.01em}
+.nnote{font-size:11.8px;color:#4A443A;margin-top:5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nmore{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;font-size:11.5px;color:var(--burgundy);cursor:pointer;letter-spacing:.06em;text-align:left}
+
+/* ---------- right dock ---------- */
+.dock{position:sticky;top:18px;display:flex;flex-direction:column;gap:2px;padding-top:6px}
+.dock button{background:none;border:1px solid var(--line-2);border-bottom:0;width:50px;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:var(--muted)}
+.dock button:last-child{border-bottom:1px solid var(--line-2)}
+.dock button i{font-family:var(--lat);font-style:italic;font-size:11px;color:#A99C82}
+.dock button span{font-family:var(--serif);font-size:12.5px;writing-mode:vertical-rl;letter-spacing:.22em;color:#5C564A}
+.dock button:hover,.dock button.on{background:var(--navy);border-color:var(--navy);color:#F6EFE2}
+.dock button:hover i,.dock button.on i{color:#C9B58D}
+.dock button:hover span,.dock button.on span{color:#F6EFE2}
+
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(20,26,40,.34);opacity:0;pointer-events:none;transition:opacity .22s;z-index:60}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(620px,92vw);background:var(--paper);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .26s cubic-bezier(.3,.8,.3,1);z-index:61;display:flex;flex-direction:column;box-shadow:-18px 0 50px rgba(22,33,56,.12)}
+.drawer.on{transform:translateX(0)}
+.dhd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 24px 14px;border-bottom:1px solid var(--line)}
+.dhd .k{font-size:9.5px;letter-spacing:.22em;color:var(--faint);font-weight:600}
+.dhd h2{font-family:var(--serif);font-size:21px;margin:4px 0 0;font-weight:400}
+.dhd .sub{font-size:11px;color:var(--muted);margin-top:3px}
+.dx{background:none;border:0;font-size:22px;color:var(--muted);cursor:pointer;line-height:1;padding:0 2px}
+.dbody{padding:18px 24px 40px;overflow:auto;-webkit-overflow-scrolling:touch}
+.dfoot{display:none}
+
+/* list */
+.lrow{display:grid;grid-template-columns:1.45fr 1fr .85fr .55fr .7fr;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px;cursor:pointer}
+.lrow:hover{background:#FCF7ED}
+.lrow.h{border-bottom:1px solid var(--line-2);font-size:9.5px;letter-spacing:.16em;color:var(--faint);cursor:default;padding-bottom:6px}
+.lrow .rn{font-family:var(--serif);font-size:14.5px;font-weight:600;line-height:1.35}
+.lrow .rs{font-size:10.5px;color:#8A8272}
+.lrow .rr{font-family:var(--lat);color:var(--burgundy);font-size:14px}
+.lrow .sg{font-size:10px;color:#8A6A55}
+.more{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 0;font-size:12px;color:var(--burgundy);cursor:pointer;letter-spacing:.05em;text-align:left}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line-2);margin-top:6px}
+.cmpc{padding:14px 0 6px;min-width:0}
+.cmpc+.cmpc{border-left:1px solid var(--line);padding-left:18px}
+.cmpc:first-child{padding-right:18px}
+.clab{font-family:var(--lat);font-style:italic;font-size:13px;letter-spacing:.1em}
+.cmpc.a .clab{color:var(--burgundy)}
+.cmpc.b .clab{color:var(--navy)}
+.cname{font-family:var(--serif);font-size:18px;font-weight:600;margin:2px 0 1px;line-height:1.35}
+.cmeta{font-size:10.5px;color:var(--muted)}
+.cnote{font-size:11.5px;color:#4A443A;margin:8px 0 12px;line-height:1.55}
+.met{margin-bottom:11px}
+.meth{display:flex;justify-content:space-between;font-size:10px;color:#8A8272;letter-spacing:.04em;margin-bottom:3px}
+.meth b{font-weight:600;color:#4A443A}
+.track{height:2px;background:var(--line);position:relative}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--burgundy)}
+.cmpc.b .fill{background:var(--navy)}
+.swap{background:none;border:1px solid var(--line-2);padding:5px 9px;font-size:10.5px;color:var(--muted);cursor:pointer;margin-top:4px}
+.swap:hover{border-color:var(--burgundy);color:var(--burgundy)}
+.verdict{margin-top:18px;padding:16px 0 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.7;color:#3A362E}
+.verdict b{font-family:var(--serif);font-size:13.5px;color:var(--burgundy);font-weight:600;display:block;margin-bottom:4px}
+
+/* course */
+.walk{font-size:11.5px;color:#5C564A;letter-spacing:.02em;padding:12px 0 14px;border-bottom:1px solid var(--line)}
+.course{display:flex;flex-direction:column}
+.cstep{padding:14px 0;border-bottom:1px solid var(--line)}
+.cstep .st{font-size:9.5px;letter-spacing:.2em;color:var(--burgundy);font-weight:600}
+.cstep h3{font-family:var(--serif);font-size:18px;margin:4px 0 2px;font-weight:600}
+.cstep .cm{font-size:10.5px;color:var(--muted)}
+.cstep .cn{font-size:11.5px;margin-top:6px;color:#4A443A;line-height:1.55}
+.cstep .cr{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.cstep .cs{font-family:var(--lat);font-size:13px;color:var(--burgundy)}
+.cstep button{background:none;border:1px solid var(--line-2);padding:4px 8px;font-size:10px;color:var(--muted);cursor:pointer}
+.carrow{font-size:10px;color:#A99C82;letter-spacing:.14em;padding:7px 0 0}
+
+.empty{padding:48px 16px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}
+.loader{position:fixed;inset:0;background:rgba(247,243,235,.8);display:none;align-items:center;justify-content:center;z-index:80;backdrop-filter:blur(2px)}
+.loader.on{display:flex}
+.loader div{font-family:var(--serif);font-size:13px;color:var(--navy);letter-spacing:.14em}
+.foot{max-width:1320px;margin:0 auto;padding:26px 28px 54px;border-top:1px solid var(--line);color:#8A8272;font-size:10.5px;line-height:1.9;letter-spacing:.01em}
+.foot b{color:#5C564A;font-weight:600}
+.mobile-only{display:none}
+
+@media (max-width:900px){
+  .topbar{padding:11px 16px}
+  .brand{font-size:19px;letter-spacing:.26em}
+  .brand small{font-size:8px;letter-spacing:.2em}
+  .topright{font-size:9px}
+  .hero{height:148px}
+  .hero-in{padding:0 18px 16px}
+  .hero h1{font-size:21px;line-height:1.32}
+  .hero p{display:none}
+  .hero-stats{display:none}
+  .hero-kicker{font-size:8.5px;margin-bottom:7px}
+  .cond-in{padding:11px 16px 0}
+  .crow{gap:10px}
+  .selwrap{flex:1 1 42%}
+  .selwrap select{font-size:12px;max-width:100%}
+  .search{flex:1 1 100%;font-size:12px}
+  .presets{width:100%;margin:8px 0 0;gap:16px}
+  .presets button{font-size:11.5px}
+  .strip{padding-top:9px;margin-top:9px}
+  .strip .lab{font-size:8.5px;margin-right:10px}
+  .chip{font-size:12px;margin-right:14px}
+  .chip.tog{font-size:11px;margin-right:12px}
+  .stage{grid-template-columns:1fr;padding:16px 16px 96px;display:block}
+  .mapcol{padding-right:0}
+  .notes{border-left:0;border-top:1px solid var(--line);padding-left:0;margin-top:22px;padding-top:0}
+  .maphd h2{font-size:17px}
+  .detail .dn{font-size:19px}
+  .detail .drow{font-size:10.5px}
+  .dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));flex-direction:row;gap:0;padding:0;background:var(--navy);border-radius:999px;box-shadow:0 10px 30px rgba(22,33,56,.3);z-index:55;top:auto}
+  .dock button{border:0;border-radius:0;width:auto;height:auto;flex-direction:row;gap:7px;padding:11px 18px;color:#EFE7D6}
+  .dock button:first-child{border-radius:999px 0 0 999px}
+  .dock button:last-child{border-radius:0 999px 999px 0}
+  .dock button span{writing-mode:horizontal-tb;font-size:12px;letter-spacing:.04em;color:#EFE7D6}
+  .dock button i{font-size:10px;color:#A99C82}
+  .dock button:hover,.dock button.on{background:#26355A}
+  .drawer{top:auto;left:0;right:0;bottom:0;width:100%;max-height:90vh;border-left:0;border-top:1px solid var(--line);transform:translateY(103%);border-radius:0}
+  .drawer.on{transform:translateY(0)}
+  .dhd{padding:16px 18px 12px}
+  .dhd h2{font-size:18px}
+  .dbody{padding:14px 18px calc(30px + env(safe-area-inset-bottom))}
+  .lrow{grid-template-columns:1.4fr .9fr .6fr;font-size:11px}
+  .lrow .hide2{display:none}
+  .cmp{grid-template-columns:1fr}
+  .cmpc{padding:10px 0}
+  .cmpc+.cmpc{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:14px}
+  .cmpc:first-child{padding-right:0}
+  .foot{padding:20px 16px 90px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand">🍽️ F&B 큐레이션 비서 <span class="pill">UX 5종 프로토타입</span></div>
-    <div style="font-size:12px;color:var(--sub);">성수 · 한남 · 을지로 실측 데이터 18곳 샘플</div>
-  </header>
+<header class="topbar">
+  <div class="brand">MÉNU<small>SEOUL · NATIONAL TABLE</small></div>
+  <div class="topright"><b id="topCount">전국 1,243,020곳</b><br><span id="topScope">미쉐린 · 블루리본 · 캐치테이블 교차</span></div>
+</header>
 
-  <div class="tabs" id="tabs">
-    <button class="tab active" data-v="v1">1️⃣ 대화+지도 스플릿</button>
-    <button class="tab" data-v="v2">2️⃣ 포지셔닝맵 펀넬</button>
-    <button class="tab" data-v="v3">3️⃣ 비서 노트 피드</button>
-    <button class="tab" data-v="v4">4️⃣ 1·2·3차 코스 빌더</button>
-    <button class="tab" data-v="v5">5️⃣ A vs B 토너먼트</button>
+<section class="hero">
+  <img src="assets/hero.jpg" alt="제철 사시미" fetchpriority="high">
+  <div class="hero-in">
+    <div class="hero-kicker">2026 WINTER · TABLE NOTE</div>
+    <h1>오늘의 한 끼를,<br>데이터로 고릅니다</h1>
+    <p>전국 요식업 124만 곳 × 미쉐린·블루리본·큐레이션·예약·웨이팅 교차</p>
+    <div class="hero-stats">
+      <div class="hstat"><b id="hTotal">1,243,020</b><span>통합 매장</span></div>
+      <div class="hstat"><b id="hMulti">626,761</b><span>2개 이상 출처 교차</span></div>
+      <div class="hstat"><b id="hCur">311</b><span>미쉐린 등재</span></div>
+      <div class="hstat"><b id="hRegion">370</b><span>시군구</span></div>
+    </div>
   </div>
+</section>
 
-  <section class="view active" id="v1">
-    <div class="desc-bar"><div><strong>1️⃣ 대화 + 실시간 지도 스플릿형</strong> · Atlas 방식</div><div>조건 칩이나 지도 핀을 눌러보세요</div></div>
-    <div class="split">
-      <div class="chat-box">
-        <div class="msg user" id="chat-q">오늘 을지로·성수 쪽 분위기 좋은 이자카야나 와인바 추천해줘</div>
-        <div class="msg bot" id="chat-a">캐치테이블 고평점 + 지금 바로 예약 가능한 곳 위주로 추려 지도에 꽂아뒀어요. 핀을 누르면 상세 카드가 열립니다.</div>
-        <div id="v1-card"></div>
-        <div class="chips">
-          <button class="chip" onclick="setChat('을지로')">📍 을지로만</button>
-          <button class="chip" onclick="setChat('성수')">📍 성수만</button>
-          <button class="chip" onclick="setChat('한남')">📍 한남만</button>
-          <button class="chip" onclick="setChat('전체')">🔄 전체 보기</button>
-        </div>
-      </div>
-      <div class="map-box" id="v1-map"><div class="map-grid"></div></div>
-    </div>
-  </section>
-
-  <section class="view" id="v2">
-    <div class="desc-bar"><div><strong>2️⃣ 포지셔닝맵 → 사진 카드 2단 펀넬</strong> · METRO 83 + Ambient 방식</div><div>사분면 영역을 먼저 고르고 아래 카드만 비교</div></div>
-    <div class="quad-wrap">
-      <div class="quad-filters" id="qfilters">
-        <button class="qbtn active" data-q="all">전체 보기</button>
-        <button class="qbtn" data-q="gem">✨ 숨은 감도픽 (좌상단)</button>
-        <button class="qbtn" data-q="hot">🔥 검증된 핫플 (우상단)</button>
-        <button class="qbtn" data-q="local">🏠 동네 편한집 (좌하단)</button>
-      </div>
-      <div class="quad-board" id="quad-board">
-        <div class="quad-axis-x"></div><div class="quad-axis-y"></div>
-        <div class="qlabel" style="left:10px;top:10px;">✨ 희소 · 감도 높음</div>
-        <div class="qlabel" style="right:10px;top:10px;">🔥 대중성 + 감도</div>
-        <div class="qlabel" style="left:10px;bottom:10px;">🏠 조용한 로컬</div>
-        <div class="qlabel" style="right:10px;bottom:10px;">👥 대중 인기</div>
+<div class="cond">
+  <div class="cond-in">
+    <div class="crow">
+      <div class="selwrap"><select id="sido" aria-label="시도"><option value="">전국</option></select></div>
+      <div class="selwrap"><select id="sigungu" aria-label="시군구"><option value="">시·군·구 전체</option></select></div>
+      <input class="search" id="q" placeholder="지역·상호·메뉴 검색" autocomplete="off" aria-label="검색">
+      <div class="presets" id="preset">
+        <button class="on" data-p="default">대중성 × 감도</button>
+        <button data-p="budget">예산 × 감도</button>
+        <button data-p="tenure">업력 × 인기</button>
       </div>
     </div>
-    <div class="grid" id="v2-cards"></div>
-  </section>
-
-  <section class="view" id="v3">
-    <div class="desc-bar"><div><strong>3️⃣ 채팅 없는 '비서 노트' 피드형</strong> · Palytt 방식</div><div>입력 없이 카드 위 노란색 비서 1줄 요약만 보고 결정</div></div>
-    <div class="quad-filters" id="v3-filters">
-      <button class="qbtn active" onclick="filterV3('전체', this)">전체</button>
-      <button class="qbtn" onclick="filterV3('성수', this)">성수</button>
-      <button class="qbtn" onclick="filterV3('을지로', this)">을지로</button>
-      <button class="qbtn" onclick="filterV3('한남', this)">한남</button>
+    <div class="strip" id="neigh"><span class="lab">권역</span></div>
+    <div class="strip" id="genres"><span class="lab">장르</span></div>
+    <div class="crow" style="padding-top:2px">
+      <div class="strip" id="toggles" style="border-top:0;margin-top:0;padding-top:6px">
+        <span class="lab">조건</span>
+        <button class="chip tog" data-f="cur">큐레이션 신호</button>
+        <button class="chip tog" data-f="book">예약</button>
+        <button class="chip tog" data-f="wait">웨이팅</button>
+        <button class="chip tog on" data-f="nofr">프랜차이즈 제외</button>
+        <button class="chip tog" data-f="priced">가격 확인</button>
+        <button class="chip" id="reset" style="margin-left:auto;color:#8A8272;font-size:11px">초기화</button>
+      </div>
     </div>
-    <div class="grid" id="v3-cards"></div>
-  </section>
-
-  <section class="view" id="v4">
-    <div class="desc-bar"><div><strong>4️⃣ 1·2·3차 코스 빌더</strong> · Google Trips Canvas + Maiteego 방식</div><div>마음에 안 드는 차수만 <strong>[교체]</strong> 눌러 동선 완성</div></div>
-    <div class="walk-line" id="walk-line">🚶 도보 총 11분 동선 · 1차→2차(4분) → 2차→3차(7분)</div>
-    <div class="course-grid" id="v4-course"></div>
-  </section>
-
-  <section class="view" id="v5">
-    <div class="desc-bar"><div><strong>5️⃣ A vs B 토너먼트 좁히기</strong> · Beli 방식</div><div id="vs-round">Round 1 / 3 · 오늘 끌리는 쪽을 누르세요</div></div>
-    <div id="v5-stage"></div>
-  </section>
+  </div>
 </div>
 
-<script>
-const PLACES = [{"id": "rokudenashi", "name": "을지로 로쿠데나시", "area": "을지로", "kind": "이자카야", "rating": 5.0, "reviews": 89, "priceText": "1-3만원", "priceMid": 2.0, "waiting": false, "bookable": true, "tagline": "제패니즈 이탈리안 요리를 선보이는 을지로 골목의 사케바", "address": "서울특별시 중구 수표로 42-21 2층", "menu": "사시미를 모둠으로 담아낸 디쉬 2인 기준 / 1인 추가 13,000", "badges": ["캐치테이블 5.0", "뽈레 픽", "개업 4년차"], "note": "리뷰 다수 고평점 · 지금 예약 가능해서 실패 확률 0%", "pop": 29, "sens": 92, "mapX": 28, "mapY": 32}, {"id": "iori", "name": "이오리_Iori", "area": "성수", "kind": "이자카야", "rating": 5.0, "reviews": 117, "priceText": "1만원 미만", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "이자카야, 바", "address": "서울 광진구 동일로12길 2 1층 Iori", "menu": "제철 숙성 사시미", "badges": ["블루리본 후보", "인스타 핫플", "워크인 가능"], "note": "대중 노출은 적지만 감도 높은 2차 코스로 딱이에요", "pop": 31, "sens": 86, "mapX": 65, "mapY": 28}, {"id": "jinndarle", "name": "을지로진달래", "area": "을지로", "kind": "와인", "rating": 5.0, "reviews": 62, "priceText": "점심 영업안함 저녁 1-2만원", "priceMid": 1.5, "waiting": false, "bookable": true, "tagline": "아지트 같은 와인바", "address": "서울특별시 중구 을지로16길 5 3층", "menu": "가지그라탕", "badges": ["다이어리알", "개업 9년차 노포", "웨이팅 적음"], "note": "웨이팅 없이 바로 들어가기 좋고 가성비까지 챙긴 집", "pop": 27, "sens": 80, "mapX": 42, "mapY": 45}, {"id": "per_naturalwinebar", "name": "PER 피이알", "area": "을지로", "kind": "양식", "rating": 4.9, "reviews": 478, "priceText": "1-2만원", "priceMid": 1.5, "waiting": false, "bookable": true, "tagline": "충무로·을지로의 캐주얼 비스트로 & 내추럴 와인바.  키친에서 직접 만드는 스몰 플레이트와 디너 디쉬.  다채로운 내추럴 와인", "address": "서울특별시 중구 수표로6길 39  2층", "menu": "부라타 치즈, 용과, 자두 드레싱 & 젤리, 크림치즈, 그린빈스", "badges": ["에스콰이어 픽", "TMAP 인기", "예약 가능"], "note": "메뉴 구성이 탄탄해서 데이트·소개팅 1차로 추천", "pop": 61, "sens": 68, "mapX": 78, "mapY": 35}, {"id": "oongii", "name": "옹이", "area": "한남", "kind": "한식", "rating": 4.9, "reviews": 342, "priceText": "점심 영업안함 저녁 11만원", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "한남오거리에 위치한 한식을 재해석한 프리미엄 코스요리", "address": "서울특별시 용산구 한남대로 57 몬트레아 오피스텔 2층 210호", "menu": "한국의 계절을 담은 9코스 한식 코스. 숯불 향 가득한 한우와 제철 재료의 섬세한 맛을 경", "badges": ["레드리본", "신상 6개월", "캐치테이블"], "note": "올드한 감성과 트렌디한 주류 페어링이 공존하는 곳", "pop": 50, "sens": 86, "mapX": 22, "mapY": 62}, {"id": "boire.seoul", "name": "브와르 boire", "area": "성수", "kind": "다이닝바", "rating": 4.9, "reviews": 577, "priceText": "점심 영업안함 저녁 2-5만원", "priceMid": 3.5, "waiting": false, "bookable": true, "tagline": "트리마제 성수 와인 바 생일 기념일 이벤트 / 웰컴 케이크 존", "address": "서울 성동구 성덕정3길 8 2층 오른쪽 하얀문", "menu": "아몬드 허브 버터, 남해 뿔소라, 양송이, 먹물 치아바타", "badges": ["캐치테이블 5.0", "뽈레 픽", "개업 4년차"], "note": "리뷰 다수 고평점 · 지금 예약 가능해서 실패 확률 0%", "pop": 70, "sens": 80, "mapX": 55, "mapY": 70}, {"id": "perehil", "name": "페레힐", "area": "성수", "kind": "스페인음식", "rating": 4.9, "reviews": 3152, "priceText": "1-6만원", "priceMid": 3.5, "waiting": false, "bookable": true, "tagline": "안녕하세요. 성수동 어딘가에 숨어있는 작은 스페인 페레힐입니다.", "address": "서울특별시 성동구 연무장길 37-22 1층", "menu": "담백한 스페인식 빠에야", "badges": ["블루리본 후보", "인스타 핫플", "워크인 가능"], "note": "대중 노출은 적지만 감도 높은 2차 코스로 딱이에요", "pop": 92, "sens": 74, "mapX": 82, "mapY": 58}, {"id": "re.fresh.ment", "name": "리프레쉬먼트", "area": "성수", "kind": "브런치", "rating": 4.9, "reviews": 59, "priceText": "1-2만원", "priceMid": 1.5, "waiting": false, "bookable": true, "tagline": "건강한 미식을 지향하는 올데이 브런치 카페테리아", "address": "서울특별시 성동구 상원길 77 성수동우방아파트 1층", "menu": "잠봉 뵈르 샌드위치", "badges": ["다이어리알", "개업 9년차 노포", "웨이팅 적음"], "note": "웨이팅 없이 바로 들어가기 좋고 가성비까지 챙긴 집", "pop": 26, "sens": 68, "mapX": 35, "mapY": 78}, {"id": "rabbitcastleseoulforest", "name": "래빗캐슬 서울숲", "area": "성수", "kind": "양식", "rating": 4.9, "reviews": 56, "priceText": "1-3만원", "priceMid": 2.0, "waiting": false, "bookable": true, "tagline": "빈티지하고 키치한 감성의 공간, 파스타 맛집", "address": "서울특별시 성동구 서울숲4길 18-10 지하1층", "menu": "(래빗캐슬 시그니쳐 피자)토마토 바질소스, 모르타델라, 리코타, 마리네이드한 방울 양배추,", "badges": ["에스콰이어 픽", "TMAP 인기", "예약 가능"], "note": "메뉴 구성이 탄탄해서 데이트·소개팅 1차로 추천", "pop": 26, "sens": 86, "mapX": 68, "mapY": 82}, {"id": "domix_seoul", "name": "도믹스", "area": "성수", "kind": "와인", "rating": 4.9, "reviews": 86, "priceText": "점심 영업안함 저녁 1-4만원", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "밍글스 출신 셰프가 운영하는 한식 와인바", "address": "서울특별시 성동구 둘레9가길 9 1층 (성수동1가)", "menu": "홍새우", "badges": ["레드리본", "신상 6개월", "캐치테이블"], "note": "올드한 감성과 트렌디한 주류 페어링이 공존하는 곳", "pop": 29, "sens": 80, "mapX": 48, "mapY": 22}, {"id": "rivna", "name": "리브나 RIVNA ", "area": "성수", "kind": "코스요리", "rating": 4.9, "reviews": 703, "priceText": "점심 영업안함 저녁 가격 변동", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "성수·서울숲 인근의 예약제 이탈리안 코스 다이닝 리브나입니다. 제철 재료로 준비한 재마카세를 선보이며, 기념일·데이트·가족 모", "address": "서울특별시 성동구 뚝섬로 366-46 1층", "menu": "리브나 디너 코스는 제철 식재료로 준비하는 이탈리안 기반 8코스이며 1인 100,000원입", "badges": ["캐치테이블 5.0", "뽈레 픽", "개업 4년차"], "note": "리뷰 다수 고평점 · 지금 예약 가능해서 실패 확률 0%", "pop": 80, "sens": 74, "mapX": 18, "mapY": 44}, {"id": "pizzeriasocialclub", "name": "피제리아 소셜 클럽", "area": "성수", "kind": "피자", "rating": 4.9, "reviews": 142, "priceText": "1-2만원", "priceMid": 1.5, "waiting": false, "bookable": true, "tagline": "좋은 재료, 숙성 도우로 만드는 아티장 피자", "address": "서울특별시 성동구 성수이로12길 6 2층", "menu": "모르타델라, 루꼴라, 스트라차텔라, 복숭아잼, 피스타치오", "badges": ["블루리본 후보", "인스타 핫플", "워크인 가능"], "note": "대중 노출은 적지만 감도 높은 2차 코스로 딱이에요", "pop": 33, "sens": 68, "mapX": 72, "mapY": 18}, {"id": "minum", "name": "미눔", "area": "을지로", "kind": "칵테일,위스키", "rating": 4.9, "reviews": 241, "priceText": "점심 영업안함 저녁 1-3만원", "priceMid": 2.0, "waiting": false, "bookable": true, "tagline": "탁 트인 을지로 뷰와 모던한 분위기, 직접 연구해 만든 크래프트 시그니처 칵테일과 엄선된 미식이 어우러지는 공간.", "address": "서울특별시 중구 명동9길 45 3층", "menu": "바질페스토 크림파스타와 치킨 스테이크", "badges": ["다이어리알", "개업 9년차 노포", "웨이팅 적음"], "note": "웨이팅 없이 바로 들어가기 좋고 가성비까지 챙긴 집", "pop": 42, "sens": 86, "mapX": 52, "mapY": 52}, {"id": "podori_bar", "name": "포도리 성수", "area": "성수", "kind": "와인", "rating": 4.9, "reviews": 359, "priceText": "주말 점심 1 - 2만원 저녁 1 - 2만원", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "성수 조용한 골목에 숨어있는 아늑한 와인바 🍇", "address": "서울특별시 성동구 성수이로 18 1층", "menu": "루바브 (레몬, 사과 맛이 나는 녹색 채소)와 천도복숭아가 들어간 상큼 담백한 참치 타르타", "badges": ["에스콰이어 픽", "TMAP 인기", "예약 가능"], "note": "메뉴 구성이 탄탄해서 데이트·소개팅 1차로 추천", "pop": 51, "sens": 80, "mapX": 30, "mapY": 58}, {"id": "sungsu_akaboshi", "name": "아카보시", "area": "성수", "kind": "스시오마카세", "rating": 4.9, "reviews": 300, "priceText": "점심 6만원 저녁 12만원", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "제철생선과 요리를 즐길수있는 스시 오마카세", "address": "서울특별시 성동구 아차산로7길 36 1층 3호", "menu": "제철 재료를 이용한 런치 카운터 스시 오마카세", "badges": ["레드리본", "신상 6개월", "캐치테이블"], "note": "올드한 감성과 트렌디한 주류 페어링이 공존하는 곳", "pop": 47, "sens": 74, "mapX": 85, "mapY": 42}, {"id": "sushi_soukai", "name": "스시 소우카이", "area": "을지로", "kind": "스시오마카세", "rating": 4.9, "reviews": 1916, "priceText": "점심 7만원 저녁 14만원", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "", "address": "서울특별시 중구 동호로35길 5 석광빌딩 지하1층", "menu": "런치 오마카세", "badges": ["캐치테이블 5.0", "뽈레 픽", "개업 4년차"], "note": "리뷰 다수 고평점 · 지금 예약 가능해서 실패 확률 0%", "pop": 92, "sens": 68, "mapX": 60, "mapY": 40}, {"id": "pantone_classic", "name": "팬톤클래식", "area": "성수", "kind": "와인", "rating": 4.9, "reviews": 58, "priceText": "1-4만원", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "성수동에서 느낄 수 있는 클래식 커피와 술이 자연스럽게 어우러지는 공간", "address": "서울특별시 성동구 뚝섬로9길 13-1 지하1층", "menu": "속은 쫀쫀 촉촉하고 겉은 카라멜 설탕이 빠작하게 부서지는 겉바속촉 프렌치토스트", "badges": ["블루리본 후보", "인스타 핫플", "워크인 가능"], "note": "대중 노출은 적지만 감도 높은 2차 코스로 딱이에요", "pop": 26, "sens": 86, "mapX": 38, "mapY": 20}, {"id": "sushiraon", "name": "스시라온", "area": "성수", "kind": "스시오마카세", "rating": 4.9, "reviews": 2014, "priceText": "점심 8만원 저녁 16만원", "priceMid": 2.5, "waiting": false, "bookable": true, "tagline": "탄탄한 구성, 따듯한 분위기의 스시 오마카세", "address": "서울특별시 성동구 성수일로 10 서울숲 ITCT 지식산업센터 1층 106호", "menu": "런치 카운터", "badges": ["다이어리알", "개업 9년차 노포", "웨이팅 적음"], "note": "웨이팅 없이 바로 들어가기 좋고 가성비까지 챙긴 집", "pop": 92, "sens": 80, "mapX": 75, "mapY": 72}];
-
-function cardHTML(p, showNote=true) {
-  return `
-    <div class="pcard" data-id="${p.id}">
-      <div class="pcard-top">
-        <div>
-          <div class="pname">${p.name}</div>
-          <div class="pmeta">${p.area} · ${p.kind} · ${p.priceText}</div>
-        </div>
-        <div class="prating">★ ${p.rating.toFixed(1)} (${p.reviews})</div>
-      </div>
-      <div class="badges">${p.badges.map((b,i)=>`<span class="badge ${i===0?'hi':''}">${b}</span>`).join('')}</div>
-      ${showNote ? `<div class="note-box">✨ 비서 노트: ${p.note}</div>` : ''}
-      <div class="pmenu">대표: ${p.menu || p.tagline}</div>
+<main class="stage">
+  <section class="mapcol">
+    <div class="maphd">
+      <div><span class="k">POSITIONING MAP</span><h2 id="mapTitle">지금 조건의 분포</h2></div>
+      <div class="c" id="mapCount">—</div>
     </div>
-  `;
-}
+    <div class="mapwrap">
+      <canvas id="map" height="500"></canvas>
+      <div id="tip"></div>
+    </div>
+    <div class="axcap"><span id="axX">← 덜 알려짐</span><span id="axY">감도·큐레이션 밀도 ↑</span></div>
+    <div class="qbar" id="quads">
+      <button class="on" data-q="all">전체</button>
+      <button data-q="gem">숨은 감도픽</button>
+      <button data-q="hot">검증된 핫플</button>
+      <button data-q="local">동네 편한집</button>
+      <button data-q="mass">대중 인기</button>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:#6D1D2A"></i>미쉐린·스타</span>
+      <span><i class="dot" style="background:#8A2B3A"></i>블루리본·큐레이션</span>
+      <span><i class="dot" style="background:#A98757"></i>프랜차이즈</span>
+      <span><i class="dot" style="background:#162138"></i>일반 매장</span>
+    </div>
+    <div class="detail" id="detail">
+      <div class="dk">지도에서 한 곳을 고르세요</div>
+      <div class="dn">점 하나가 한 집입니다</div>
+      <div class="dm">가로축과 세로축은 위의 모드를 바꾸면 함께 바뀝니다.</div>
+    </div>
+  </section>
 
-document.querySelectorAll('.tab').forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
-    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById(btn.dataset.v).classList.add('active');
-  };
-});
+  <aside class="notes">
+    <div class="nhead">
+      <div><span class="k">NOTE</span><h2>비서 노트</h2></div>
+      <div class="c" id="noteCount">—</div>
+    </div>
+    <div class="nlead" id="nlead">지금 조건에서 감도가 높은 순서입니다.</div>
+    <div class="nlist" id="notelist"></div>
+  </aside>
 
-let v1Area = '전체';
-function renderV1(selId) {
-  const list = v1Area === '전체' ? PLACES.slice(0, 8) : PLACES.filter(p => p.area.includes(v1Area));
-  const map = document.getElementById('v1-map');
-  map.innerHTML = '<div class="map-grid"></div>';
-  const target = list.find(p => p.id === selId) || list[0];
-  list.forEach(p => {
-    const pin = document.createElement('button');
-    pin.className = 'pin' + (target && p.id === target.id ? ' active' : '');
-    pin.style.left = p.mapX + '%';
-    pin.style.top = p.mapY + '%';
-    pin.textContent = p.name.slice(0,8) + ' ★' + p.rating.toFixed(1);
-    pin.onclick = () => renderV1(p.id);
-    map.appendChild(pin);
-  });
-  document.getElementById('v1-card').innerHTML = target ? cardHTML(target) : '';
-}
-function setChat(area) {
-  v1Area = area;
-  document.getElementById('chat-q').textContent = area === '전체' ? '전체 추천 매장 다시 보여줘' : `${area} 쪽으로 좁혀줘!`;
-  document.getElementById('chat-a').textContent = `${area} 기준으로 추렸어요. 지도 위 핀을 누르면 상세가 바뀝니다.`;
-  renderV1();
-}
-renderV1();
+  <nav class="dock" id="dock" aria-label="모드">
+    <button data-sheet="list"><i>01</i><span>리스트</span></button>
+    <button data-sheet="vs"><i>04</i><span>비교</span></button>
+    <button data-sheet="course"><i>05</i><span>코스</span></button>
+  </nav>
+</main>
 
-let qMode = 'all', qSel = null;
-function renderV2() {
-  const board = document.getElementById('quad-board');
-  board.querySelectorAll('.qdot').forEach(e=>e.remove());
-  const filtered = PLACES.filter(p => {
-    if (qMode === 'gem') return p.pop < 55 && p.sens >= 55;
-    if (qMode === 'hot') return p.pop >= 55 && p.sens >= 55;
-    if (qMode === 'local') return p.pop < 55 && p.sens < 55;
-    return true;
-  });
-  filtered.forEach(p => {
-    const d = document.createElement('button');
-    d.className = 'qdot' + (qSel === p.id ? ' sel' : '');
-    d.style.left = p.pop + '%';
-    d.style.top = (100 - p.sens) + '%';
-    d.textContent = p.name.slice(0,7);
-    d.onclick = () => { qSel = p.id; renderV2(); };
-    board.appendChild(d);
-  });
-  const showList = qSel ? filtered.filter(p=>p.id===qSel) : filtered.slice(0,6);
-  document.getElementById('v2-cards').innerHTML = showList.map(p=>cardHTML(p)).join('');
-}
-document.querySelectorAll('#qfilters .qbtn').forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll('#qfilters .qbtn').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active'); qMode = b.dataset.q; qSel = null; renderV2();
-  };
-});
-renderV2();
+<footer class="foot">
+  <b>MÉNU 데이터 노트</b> — 카카오맵 요식업 612,056 · 네이버플레이스 846,583 · 다이닝코드 621,521 · 캐치테이블 11,889 · 테이블링 4,699 · 큐레이션 61,897 · 미쉐린 2026 244 · 블루리본 164 · 공정위 프랜차이즈 9,779 브랜드를 상호·좌표 기준으로 결합했습니다.<br>
+  가격대는 캐치테이블·테이블링·네이버 결제 데이터가 있는 14,036곳의 실측값을 쓰고, 나머지는 장르별 중앙값으로 추정합니다. 업력은 지방행정 인허가 개업일 기준입니다. 평점·리뷰는 플랫폼 공개값의 합산입니다.
+</footer>
 
-function filterV3(area, btn) {
-  if (btn) {
-    document.querySelectorAll('#v3-filters .qbtn').forEach(x=>x.classList.remove('active'));
-    btn.classList.add('active');
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dhd">
+    <div><span class="k" id="dk">MODE</span><h2 id="dtitle">—</h2><div class="sub" id="dsub"></div></div>
+    <button class="dx" id="dx" aria-label="닫기">×</button>
+  </div>
+  <div class="dbody" id="dbody"></div>
+</aside>
+
+<div class="loader" id="loader"><div>데이터를 불러오는 중…</div></div>
+
+<script>
+const GENRES=['한식·분식','일식·스시','중식','양식·이탈리안','아시안','고기·구이','해산물','치킨·닭','카페·디저트','주점·와인·바','뷔페·호텔','기타'];
+const PRICE=['미상','1만 이하','1~3만','3~6만','6~10만','10만+'];
+const NEIGH=[
+  {k:'성수',sido:'서울',sg:'성동구',dongs:['성수동']},
+  {k:'한남',sido:'서울',sg:'용산구',dongs:['한남동']},
+  {k:'을지로',sido:'서울',sg:'중구',dongs:['을지로']},
+  {k:'강남',sido:'서울',sg:'강남구',dongs:['역삼동','논현동','신사동','청담동']},
+  {k:'잠실',sido:'서울',sg:'송파구',dongs:['잠실동','신천동','석촌동']},
+  {k:'홍대',sido:'서울',sg:'마포구',dongs:['서교동','동교동','합정동','연남동','상수동']},
+  {k:'종로',sido:'서울',sg:'종로구',dongs:['익선동','관철동','관훈동','인사동','청진동','낙원동']}
+];
+const S={sido:'',sg:'',dongs:[],q:'',genre:-1,preset:'default',quad:'all',neigh:'',
+  f:{cur:false,book:false,wait:false,nofr:true,priced:false},
+  index:null,sidoIdx:null,all:[],featured:null,sel:null,listLimit:40,
+  sheet:'',course:[],vsA:0,vsB:1,hover:null};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n.toLocaleString('ko-KR');
+const esc=s=>(s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- records ---------- */
+function flagsOf(r){
+  const f=r[10];
+  return {book:f&1,wait:f&2,fr:f&4,mi:(f>>8)&7,bb:(f>>11)&3,cu:(f>>13)&7,ct:(f&64),tb:(f&128)};
+}
+const priceLabel=p=>PRICE[p]||'미상';
+function noteFor(r){
+  const f=flagsOf(r), g=GENRES[r[1]], p=priceLabel(r[7]);
+  if(f.mi>=3) return `미쉐린 ${f.mi===5?'3':f.mi===4?'2':'1'}스타 — ${g} ${p}대. 기념일·접대 자리에서 무리 없는 선택입니다.`;
+  if(f.mi===2) return `빕구르망 — 합리적 가격의 ${g}. 예약 가능 여부를 먼저 확인하세요.`;
+  if(f.bb>=3) return `블루리본 3리본 — ${g}의 정점. ${p}대, 한 번은 가볼 집입니다.`;
+  if(f.bb===2) return `블루리본 2리본 — ${g}, ${p}대. 웨이팅을 감수할 만한 곳.`;
+  if(f.cu>=4) return `큐레이션 4개 리스트 교차 — ${g} ${p}대. 취향이 확실한 집입니다.`;
+  if(f.cu>=2) return `큐레이션 ${f.cu}회 등장 — ${g}, ${p}대. 리스트를 만드는 사람들이 반복해서 넣은 집.`;
+  if(r[5]>=4.7 && r[6]<200) return `리뷰 ${r[6]}건에 평점 ${r[5].toFixed(1)} — 아직 널리 알려지지 않은 ${g}.`;
+  if(r[6]>=1500) return `리뷰 ${fmt(r[6])}건 — 대중 검증이 끝난 ${g}. 실패 확률 낮은 선택.`;
+  if(r[6]>=200) return `${g} · 리뷰 ${fmt(r[6])}건, 평점 ${r[5]?r[5].toFixed(1):'—'}. ${f.book?'예약 가능':f.wait?'웨이팅 운영':'현장 방문형'}.`;
+  return `${r[2]||'동네'} 쪽 ${g}${r[7]?' · '+p+'대':''}. 단골 성격의 집.`;
+}
+function sigFor(r){
+  const f=flagsOf(r), t=[];
+  if(f.mi>=3)t.push('미쉐린 '+['','선정','빕','1스타','2스타','3스타'][f.mi]);
+  if(f.bb)t.push('블루리본 '+f.bb+'리본');
+  if(f.cu)t.push('큐레이션 '+f.cu);
+  if(f.ct)t.push('캐치테이블');
+  if(f.tb)t.push('테이블링');
+  if(f.book)t.push('예약');
+  if(f.wait)t.push('웨이팅');
+  if(f.fr)t.push('프랜차이즈');
+  return t;
+}
+const sigText=r=>sigFor(r).slice(0,4).join(' · ');
+
+/* ---------- filters ---------- */
+function baseFiltered(){
+  let a=S.all;
+  if(S.dongs.length) a=a.filter(r=>S.dongs.some(d=>(r[2]||'').startsWith(d)));
+  if(S.genre>=0) a=a.filter(r=>r[1]===S.genre);
+  if(S.f.nofr) a=a.filter(r=>!(r[10]&4));
+  if(S.f.book) a=a.filter(r=>r[10]&1);
+  if(S.f.wait) a=a.filter(r=>r[10]&2);
+  if(S.f.priced) a=a.filter(r=>r[7]>0);
+  if(S.f.cur) a=a.filter(r=>((r[10]>>8)&7)>0||((r[10]>>11)&3)>0||((r[10]>>13)&7)>0);
+  if(S.q){const q=S.q.toLowerCase();a=a.filter(r=>r[0].toLowerCase().includes(q)||(r[2]||'').toLowerCase().includes(q)||(r[12]||'').toLowerCase().includes(q))}
+  return a;
+}
+function quadrant(r){
+  const pop=r[8], sens=r[9];
+  if(pop<50&&sens>=45)return'gem';
+  if(pop>=50&&sens>=45)return'hot';
+  if(pop<50&&sens<45)return'local';
+  return'mass';
+}
+function filtered(){
+  let a=baseFiltered().filter(r=>!((((r[10]>>8)&7)>0) && r[6]===0 && !(r[10]&(16|32|64))));
+  a=a.filter(r=>r[5]>0||r[6]>0||((r[10]>>13)&7)>0||((r[10]>>8)&7)>0||((r[10]>>11)&3)>0);
+  if(S.quad!=='all') a=a.filter(r=>quadrant(r)===S.quad);
+  return a;
+}
+const ranked=()=>filtered().slice().sort((a,b)=>b[9]-a[9]||b[6]-a[6]);
+
+/* ---------- map ---------- */
+let pts=[];
+function pos(r){
+  if(S.preset==='budget') return [Math.max(1,Math.min(5,r[7]||1)), r[9]];
+  if(S.preset==='tenure') return [r[11]?Math.max(0,Math.min(40,2026-r[11])):40, r[8]];
+  return [r[8], r[9]];
+}
+function domain(){
+  if(S.preset==='budget')return [[0.5,5.5],[0,100]];
+  if(S.preset==='tenure')return [[0,40],[0,100]];
+  return [[0,100],[0,100]];
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+
+function drawMap(){
+  const cv=$('#map'); if(!cv)return;
+  const box=cv.parentElement;
+  const wide=window.innerWidth>900;
+  const W=Math.max(300,Math.round(box.clientWidth));
+  const H=wide?Math.max(420,Math.min(560,Math.round(window.innerHeight*0.52))):Math.max(320,Math.min(410,Math.round(window.innerHeight*0.42)));
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); cv.style.width=W+'px'; cv.style.height=H+'px';
+  const ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+  const padL=wide?10:8, padR=10, padT=12, padB=wide?26:22;
+  const pw=W-padL-padR, ph=H-padT-padB;
+  const arr=filtered();
+  const [[x0,x1],[y0,y1]]=domain();
+  const X=v=>padL+((Math.max(x0,Math.min(x1,v))-x0)/(x1-x0))*pw;
+  const Y=v=>padT+ph-((Math.max(y0,Math.min(y1,v))-y0)/(y1-y0))*ph;
+
+  /* quadrant tint + names */
+  if(S.preset==='default'){
+    const mx=X(50), my=Y(45);
+    ctx.fillStyle='rgba(169,135,87,.045)'; ctx.fillRect(padL,padT,mx-padL,my-padT);
+    ctx.fillStyle='rgba(109,29,42,.045)';  ctx.fillRect(mx,padT,padL+pw-mx,my-padT);
+    ctx.fillStyle='rgba(22,33,56,.028)';   ctx.fillRect(padL,my,mx-padL,padT+ph-my);
+    ctx.fillStyle='rgba(22,33,56,.05)';    ctx.fillRect(mx,my,padL+pw-mx,padT+ph-my);
+    ctx.font='600 8.5px Pretendard,sans-serif'; ctx.fillStyle='rgba(120,110,92,.85)';
+    const qq=[['숨은 감도픽',padL+8,padT+15],['검증된 핫플',padL+pw-8,padT+15,'right'],['동네 편한집',padL+8,padT+ph-8],['대중 인기',padL+pw-8,padT+ph-8,'right']];
+    ctx.textAlign='left';
+    qq.forEach(q=>{ctx.textAlign=q[3]||'left';ctx.fillText(q[0],q[1],q[2])});
+    ctx.textAlign='left';
+  } else {
+    ctx.fillStyle='rgba(22,33,56,.02)'; ctx.fillRect(padL,padT,pw,ph);
   }
-  const list = area === '전체' ? PLACES : PLACES.filter(p=>p.area.includes(area));
-  document.getElementById('v3-cards').innerHTML = list.slice(0,9).map(p=>cardHTML(p, true)).join('');
-}
-filterV3('전체');
 
-let courseIdx = [0, 2, 4];
-function renderV4() {
-  const labels = ['1차 · 식사/메인', '2차 · 와인/이자카야', '3차 · 조용한 마무리'];
-  document.getElementById('v4-course').innerHTML = courseIdx.map((idx, slot) => {
-    const p = PLACES[idx % PLACES.length];
-    return `
-      <div class="step-card">
-        <div class="step-head">
-          <span class="step-tag">${labels[slot]}</span>
-          <button class="swap-btn" onclick="swapCourse(${slot})">🔄 다른 곳으로 교체</button>
-        </div>
-        ${cardHTML(p, true)}
-      </div>
-    `;
-  }).join('');
-}
-function swapCourse(slot) {
-  courseIdx[slot] = (courseIdx[slot] + 3) % PLACES.length;
-  const m1 = 3 + (courseIdx[0] % 5), m2 = 4 + (courseIdx[1] % 6);
-  document.getElementById('walk-line').textContent = `🚶 도보 총 ${m1+m2}분 동선 · 1차→2차(${m1}분) → 2차→3차(${m2}분)`;
-  renderV4();
-}
-renderV4();
+  /* grid */
+  ctx.strokeStyle='rgba(211,201,184,.55)'; ctx.lineWidth=1;
+  [0.25,0.5,0.75].forEach(t=>{
+    const gx=padL+pw*t, gy=padT+ph*t;
+    ctx.beginPath();ctx.moveTo(gx,padT);ctx.lineTo(gx,padT+ph);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(padL,gy);ctx.lineTo(padL+pw,gy);ctx.stroke();
+  });
+  ctx.strokeStyle='#DCD2C0';
+  ctx.strokeRect(padL+.5,padT+.5,pw-1,ph-1);
 
-let vsRound = 1, vsPool = PLACES.slice(0, 8), vsLeft = 0, vsRight = 1;
-function renderV5() {
-  const stage = document.getElementById('v5-stage');
-  if (vsRound > 3) {
-    const win = vsPool[vsLeft];
-    document.getElementById('vs-round').textContent = '🎉 최종 선택 완료!';
-    stage.innerHTML = `<div style="max-width:440px;margin:0 auto;">${cardHTML(win, true)}<button class="pick-btn" style="width:100%;margin-top:10px;" onclick="resetV5()">다시 토너먼트 해보기</button></div>`;
+  /* density field */
+  const BX=wide?34:26, BY=wide?24:20;
+  const bins=new Array(BX*BY).fill(0); let maxb=0;
+  arr.forEach(r=>{const [x,y]=pos(r);
+    const bx=Math.min(BX-1,Math.max(0,Math.floor(((Math.max(x0,Math.min(x1,x))-x0)/(x1-x0))*BX)));
+    const by=Math.min(BY-1,Math.max(0,Math.floor(((Math.max(y0,Math.min(y1,y))-y0)/(y1-y0))*BY)));
+    const i=by*BX+bx; bins[i]++; if(bins[i]>maxb)maxb=bins[i];
+  });
+  if(maxb>0){
+    const cw=pw/BX, ch=ph/BY;
+    for(let by=0;by<BY;by++)for(let bx=0;bx<BX;bx++){
+      const n=bins[by*BX+bx]; if(!n)continue;
+      const a=0.028+0.15*Math.pow(n/maxb,.62);
+      ctx.fillStyle='rgba(22,33,56,'+a.toFixed(3)+')';
+      ctx.fillRect(padL+bx*cw,padT+ph-(by+1)*ch,cw+.6,ch+.6);
+    }
+  }
+
+  /* points: top by sensitivity, capped */
+  const shown=arr.slice().sort((a,b)=>b[9]-a[9]||b[6]-a[6]).slice(0,wide?900:520);
+  pts=[];
+  shown.forEach(r=>{
+    const [x,y]=pos(r);
+    const hx=(hash(r[0])%100)/100-.5, hy=(hash(r[0]+'y')%100)/100-.5;
+    const px=X(x)+hx*5.5, py=Y(y)+hy*5.5;
+    pts.push({r,px,py});
+  });
+  pts.forEach(o=>{
+    const f=flagsOf(o.r);
+    const rad=Math.max(1.6,Math.min(5.4,1.5+Math.log10(1+o.r[6])*.95));
+    ctx.beginPath();ctx.arc(o.px,o.py,rad,0,6.283);
+    if(f.mi>=3){ctx.fillStyle='rgba(109,29,42,.92)'}
+    else if(f.bb||f.cu){ctx.fillStyle='rgba(138,43,58,.7)'}
+    else if(f.fr){ctx.fillStyle='rgba(169,135,87,.5)'}
+    else {ctx.fillStyle='rgba(22,33,56,.42)'}
+    ctx.fill();
+  });
+
+  /* labels */
+  const cand=shown.filter(r=>{const f=flagsOf(r);return f.mi>=3||f.bb>=3||f.cu>=5}).slice(0,wide?9:5);
+  if(S.sel&&!cand.includes(S.sel))cand.unshift(S.sel);
+  const placed=[];
+  ctx.textBaseline='middle';
+  cand.forEach(r=>{
+    const o=pts.find(p=>p.r===r); if(!o)return;
+    if(o.px<padL||o.px>padL+pw||o.py<padT||o.py>padT+ph)return;
+    ctx.font=(r===S.sel?'600 ':'400 ')+'11.5px MaruBuri,serif';
+    const w=ctx.measureText(r[0]).width;
+    let tx=o.px+8, ty=o.py-9;
+    if(tx+w>padL+pw-4)tx=o.px-w-8;
+    if(ty<padT+8)ty=o.py+13;
+    if(placed.some(b=>Math.abs(b.y-ty)<13&&!(tx+w+4<b.x||tx>b.x+b.w+4)))return;
+    placed.push({x:tx,y:ty,w});
+    ctx.fillStyle='rgba(255,253,248,.82)';ctx.fillRect(tx-3,ty-8,w+6,15);
+    ctx.fillStyle=r===S.sel?'#6D1D2A':'#33302A';ctx.fillText(r[0],tx,ty);
+  });
+
+  /* selected ring */
+  if(S.sel){
+    const o=pts.find(p=>p.r===S.sel);
+    if(o){ctx.beginPath();ctx.arc(o.px,o.py,7.5,0,6.283);ctx.strokeStyle='#6D1D2A';ctx.lineWidth=1.2;ctx.stroke();
+      ctx.beginPath();ctx.arc(o.px,o.py,2.2,0,6.283);ctx.fillStyle='#6D1D2A';ctx.fill();}
+  }
+
+  /* axis captions */
+  ctx.font='400 9px Pretendard,sans-serif'; ctx.fillStyle='#9A917F';
+  ctx.textAlign='left';
+  if(S.preset==='budget'){
+    ['1만↓','1~3','3~6','6~10','10만+'].forEach((t,i)=>{ctx.textAlign='center';ctx.fillText(t,X(i+1),padT+ph+13)});
+  } else if(S.preset==='tenure'){
+    [0,10,20,30,40].forEach(v=>{ctx.textAlign='center';ctx.fillText(v+(v===40?'년+':''),X(v),padT+ph+13)});
+  } else {
+    ['덜 알려짐','','널리 알려짐'].forEach((t,i)=>{if(t){ctx.textAlign=i?'right':'left';ctx.fillText(t,X(i?100:0),padT+ph+13)}});
+  }
+  ctx.textAlign='left';
+  [0,50,100].forEach(v=>{ctx.fillText(v===50?'50':String(v),padL-2,Y(v)-(S.preset==='tenure'&&v===100?6:0));});
+  if(!wide){ $('#axX').textContent = S.preset==='budget'?'← 1인 가격대':S.preset==='tenure'?'← 개업 연차':''; }
+}
+</script>
+<script>
+/* ---------- notes / detail ---------- */
+function renderDetail(){
+  const r=S.sel;
+  if(!r){
+    $('#detail').innerHTML=`<div class="dk">지도에서 한 곳을 고르세요</div><div class="dn">점 하나가 한 집입니다</div><div class="dm">가로축과 세로축은 위의 모드를 바꾸면 함께 바뀝니다.</div>`;
     return;
   }
-  document.getElementById('vs-round').textContent = `Round ${vsRound} / 3 · 오늘 더 끌리는 쪽을 누르세요`;
-  const a = vsPool[vsLeft], b = vsPool[vsRight];
-  stage.innerHTML = `
-    <div class="vs-wrap">
-      <div class="vs-card" onclick="pickVS(${vsLeft})">
-        ${cardHTML(a, false)}
-        <button class="pick-btn">이쪽 선택 👉</button>
-      </div>
-      <div class="vs-mid">VS</div>
-      <div class="vs-card" onclick="pickVS(${vsRight})">
-        ${cardHTML(b, false)}
-        <button class="pick-btn">이쪽 선택 👉</button>
-      </div>
-    </div>
-  `;
+  const sig=sigFor(r);
+  $('#detail').innerHTML=`<div class="dk">SELECTED ${r[5]?'· ★ '+r[5].toFixed(1):''}${r[6]?' · '+fmt(r[6])+' 리뷰':''}</div>
+    <div class="dn">${esc(r[0])}</div>
+    <div class="dm">${esc(r[2]||'')} ${r[2]?'· ':''}${GENRES[r[1]]} · ${priceLabel(r[7])}${r[11]?' · '+(2026-r[11])+'년차':''}${r[13]?' · '+esc(r[13]):''}</div>
+    <div class="dnote">${noteFor(r)}</div>
+    <div class="drow">${sig.length?sig.map(t=>`<span>${t}</span>`).join(''):'<span>별도 큐레이션 신호 없음</span>'}</div>
+    ${r[12]?`<div class="dmenu">대표 ${esc(r[12])}</div>`:''}`;
 }
-function pickVS(winner) { vsLeft = winner; vsRight = vsRound + 1; vsRound++; renderV5(); }
-function resetV5() { vsRound = 1; vsLeft = 0; vsRight = 1; renderV5(); }
-renderV5();
+function renderNotes(){
+  const arr=ranked();
+  const max=14;
+  $('#noteCount').textContent=fmt(arr.length)+'곳 중 '+Math.min(max,arr.length);
+  $('#nlead').textContent=S.preset==='budget'?'예산이 맞는 집부터, 감도가 높은 순서입니다.':S.preset==='tenure'?'오래 버틴 집 위주로, 인기 순서입니다.':'지금 조건에서 감도가 높은 순서입니다.';
+  const box=$('#notelist');
+  const list=arr.slice(0,max);
+  if(!list.length){box.innerHTML='<div class="empty">이 조건에 맞는 집이 없습니다.<br>조건을 조금 넓혀 보세요.</div>';return}
+  box.innerHTML=list.map((r,i)=>{
+    return `<button class="ncard ${S.sel===r?'on':''}" data-i="${S.all.indexOf(r)}">
+      <div class="ntop"><div><div class="nnum">${String(i+1).padStart(2,'0')}</div><div class="nname">${esc(r[0])}</div></div>
+      <div class="nrate">${r[5]?r[5].toFixed(1):'—'}${r[6]?`<small>${fmt(r[6])}</small>`:''}</div></div>
+      <div class="nmeta">${esc(r[2]||'')} ${r[2]?'· ':''}${GENRES[r[1]]} · ${priceLabel(r[7])}${r[11]?' · '+(2026-r[11])+'년차':''}</div>
+      <div class="nsig">${sigText(r)||'—'}</div>
+      <div class="nnote">${noteFor(r)}</div>
+    </button>`}).join('');
+  [...box.querySelectorAll('.ncard')].forEach(el=>el.onclick=()=>{
+    const r=S.all[+el.dataset.i]; if(!r)return; select(r);
+    const mp=$('.mapcol'); if(mp&&window.innerWidth<=900)mp.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+}
+function select(r){S.sel=r;renderDetail();renderNotes();drawMap();
+  const el=$('.mapcol'); if(el&&window.innerWidth>900)return; }
+
+/* ---------- drawer ---------- */
+function openSheet(kind){
+  S.sheet=kind;
+  $$('.dock button').forEach(b=>b.classList.toggle('on',b.dataset.sheet===kind));
+  $('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');
+  renderSheet();
+}
+function closeSheet(){
+  S.sheet='';
+  $('#drawer').classList.remove('on');$('#scrim').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');
+  $$('.dock button').forEach(b=>b.classList.remove('on'));
+}
+function renderSheet(){
+  if(!S.sheet)return;
+  const arr=ranked();
+  const sub=scopeLabel();
+  if(S.sheet==='list'){
+    $('#dk').textContent='LIST · 01';$('#dtitle').textContent='전수 리스트';
+    $('#dsub').textContent=sub+' · '+fmt(arr.length)+'곳 · 감도 순';
+    renderList(arr);
+  } else if(S.sheet==='vs'){
+    $('#dk').textContent='BALANCE · 04';$('#dtitle').textContent='비교';
+    $('#dsub').textContent=sub+' · 상위 후보에서 두 곳을 나란히';
+    renderVS(arr);
+  } else if(S.sheet==='course'){
+    $('#dk').textContent='COURSE · 05';$('#dtitle').textContent='1 · 2 · 3차 코스';
+    $('#dsub').textContent=sub+' · 도보 3km 안에서';
+    renderCourse(arr);
+  }
+}
+function renderList(arr){
+  const rows=arr.slice(0,S.listLimit);
+  $('#dbody').innerHTML=`<div class="lrow h"><div>상호</div><div>동</div><div class="hide2">장르</div><div>평점</div><div>리뷰</div></div>`+
+    (rows.map(r=>`<div class="lrow" data-i="${S.all.indexOf(r)}">
+      <div><div class="rn">${esc(r[0])}</div><div class="sg">${sigText(r).split(' · ')[0]||''}</div></div>
+      <div>${esc(r[2]||'—')}</div><div class="hide2">${GENRES[r[1]]}</div>
+      <div class="rr">${r[5]?r[5].toFixed(1):'—'}</div><div>${r[6]?fmt(r[6]):'—'}</div></div>`).join('')||'<div class="empty">결과가 없습니다.</div>')+
+    (arr.length>S.listLimit?`<button class="more" id="moreBtn">더 보기 +40</button>`:'');
+  [...$('#dbody').querySelectorAll('.lrow[data-i]')].forEach(el=>el.onclick=()=>{
+    const r=S.all[+el.dataset.i]; if(!r)return; select(r); closeSheet();
+    $('.mapcol').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  const mb=$('#moreBtn'); if(mb)mb.onclick=()=>{S.listLimit+=40;renderList(arr)};
+}
+function bar(label,val,txt,opts){
+  const pct=Math.max(2,Math.min(100,val));
+  return `<div class="met"><div class="meth"><span>${label}</span><b>${txt}</b></div><div class="track"><div class="fill" style="width:${pct.toFixed(1)}%"></div></div></div>`;
+}
+function cmpCard(r,side){
+  const f=flagsOf(r);
+  const years=r[11]?2026-r[11]:null;
+  const priceScore=r[7]?[0,100,80,60,40,20][Math.min(5,r[7])]:40;
+  const ratingScore=r[5]?((r[5]-3)/2)*100:0;
+  const revScore=Math.min(100,(Math.log10(1+r[6])/4)*100);
+  return `<div class="cmpc ${side}">
+    <div class="clab">${side==='a'?'A':'B'}</div>
+    <div class="cname">${esc(r[0])}</div>
+    <div class="cmeta">${esc(r[2]||'')} ${r[2]?'· ':''}${GENRES[r[1]]} · ${priceLabel(r[7])}${years!=null?' · '+years+'년차':''}</div>
+    <div class="cnote">${noteFor(r)}</div>
+    ${bar('감도·큐레이션',r[9],r[9]+'')}
+    ${bar('대중성',r[8],r[8]+'')}
+    ${bar('평점',ratingScore,r[5]?r[5].toFixed(1):'—')}
+    ${bar('리뷰 모수',revScore,r[6]?fmt(r[6]):'—')}
+    ${bar('가격 부담(낮을수록 좋음)',priceScore,priceLabel(r[7]))}
+    ${bar('업력',years!=null?Math.min(100,years*3.3):0,years!=null?years+'년':'미상')}
+    <div style="font-size:10.5px;color:#8A6A55;margin-top:8px">${sigText(r)||'—'}</div>
+    <button class="swap" data-side="${side}">다른 후보로</button>
+  </div>`;
+}
+function renderVS(arr){
+  if(arr.length<2){$('#dbody').innerHTML='<div class="empty">후보가 두 곳 이상 필요합니다.<br>조건을 조금 넓혀 보세요.</div>';return}
+  const n=Math.min(14,arr.length);
+  if(S.vsA>=n)S.vsA=0; if(S.vsB>=n)S.vsB=1; if(S.vsA===S.vsB)S.vsB=(S.vsA+1)%n;
+  const A=arr[S.vsA], B=arr[S.vsB];
+  const aWin=[A[9]>B[9],A[8]>B[8],A[5]>B[5],(A[7]||9)<(B[7]||9)];
+  const verdict = `감도는 ${A[9]>=B[9]?'A':'B'}, 대중성은 ${A[8]>=B[8]?'A':'B'}, 가격 부담은 ${(A[7]||9)<=(B[7]||9)?'A':'B'}가 앞섭니다.`;
+  const pick = A[9]>=B[9]?A:B;
+  $('#dbody').innerHTML=`<div class="cmp">${cmpCard(A,'a')}${cmpCard(B,'b')}</div>
+    <div class="verdict"><b>어느 쪽으로 기울까요</b>${verdict}<br>
+    두 곳 모두 조건 안에서 상위 ${n}곳입니다. 오늘의 목적이 ‘특별한 한 끼’라면 <b style="display:inline;font-size:12.5px">${esc(pick[0])}</b>, 가볍게 들르는 쪽이라면 가격과 동선을 먼저 보세요.</div>`;
+  [...$('#dbody').querySelectorAll('.swap')].forEach(b=>b.onclick=()=>{
+    const side=b.dataset.side, cur=side==='a'?S.vsA:S.vsB;
+    let next=(cur+1)%n; if(next===(side==='a'?S.vsB:S.vsA))next=(next+1)%n;
+    if(side==='a')S.vsA=next; else S.vsB=next; renderVS(arr);
+  });
+}
+
+/* ---------- course ---------- */
+function hav(a,b){const R=6371,d1=(b[4]-a[4])*Math.PI/180,d2=(b[3]-a[3])*Math.PI/180;const x=Math.sin(d1/2)**2+Math.cos(a[3]*Math.PI/180)*Math.cos(b[3]*Math.PI/180)*Math.sin(d2/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function distTxt(km){return km<0.15?Math.max(20,Math.round(km*1000/10)*10)+'m':Math.max(1,Math.round(km*13))+'분'}
+function buildCourse(arr){
+  if(arr.length<3){S.course=[];return}
+  const first=arr.find(r=>[0,1,4,5,6].includes(r[1]))||arr[0];
+  const near=(base,max)=>arr.filter(r=>r!==base&&hav(base,r)<=max).sort((a,b)=>b[9]-a[9]);
+  const n1=near(first,3);
+  const second=n1.find(r=>[9,1,2,3].includes(r[1]))||n1[0]||arr[1];
+  const n2=near(second||first,3);
+  const third=n2.find(r=>[8,10].includes(r[1]))||n2.find(r=>r!==first&&r!==second)||arr[2];
+  S.course=[first,second,third].filter(Boolean);
+}
+function renderCourse(arr){
+  if(!S.course.length||S.course.some(r=>arr.indexOf(r)<0))buildCourse(arr);
+  if(!S.course.length){$('#dbody').innerHTML='<div class="empty">조건을 조금 넓혀 주세요.</div>';return}
+  const labels=['1차 · 저녁','2차 · 한 잔','3차 · 마무리'];
+  let out='',walk=0;
+  S.course.forEach((r,i)=>{
+    if(i>0)walk+=hav(S.course[i-1],r);
+    out+=`<div class="cstep"><div class="st">${labels[i]}</div><h3>${esc(r[0])}</h3>
+      <div class="cm">${esc(r[2]||'')} ${r[2]?'· ':''}${GENRES[r[1]]} · ${priceLabel(r[7])} · ${esc(sigText(r)||'')}</div>
+      <div class="cn">${noteFor(r)}</div>
+      <div class="cr"><div class="cs">${r[5]?r[5].toFixed(1):'—'}${r[6]?' · '+fmt(r[6]):''}</div><button data-swap="${i}">다른 곳으로</button></div>
+      ${i<S.course.length-1?`<div class="carrow">↓ 도보 ${distTxt(hav(r,S.course[i+1]))}</div>`:''}</div>`;
+  });
+  $('#dbody').innerHTML=`<div class="walk">도보 총 약 ${Math.max(3,Math.round(walk*13))}분 · 1차 식사 → 2차 한 잔 → 3차 마무리</div><div class="course">${out}</div>`;
+  [...$('#dbody').querySelectorAll('[data-swap]')].forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.swap, used=new Set(S.course.map(r=>r[0]));
+    const cand=arr.find(r=>!used.has(r[0]));
+    if(cand){S.course[i]=cand;renderCourse(arr)}
+  });
+}
+
+/* ---------- summary ---------- */
+function scopeLabel(){
+  if(!S.sido) return '전국 큐레이션 600선';
+  return S.sido+(S.sg?' '+S.sg:' 전체')+(S.dongs.length?' · '+S.dongs.join('·'):'');
+}
+function renderSummary(){
+  const arr=filtered();
+  $('#mapCount').innerHTML=`<b style="font-family:var(--lat);font-size:15px;color:var(--burgundy);font-weight:400">${fmt(arr.length)}</b>곳<br>${fmt(Math.min(arr.length,window.innerWidth>900?900:520))}점 표시`;
+  $('#mapTitle').textContent=S.preset==='budget'?'가격 × 감도':S.preset==='tenure'?'업력 × 인기':'대중성 × 감도';
+  $('#axX').textContent=S.preset==='budget'?'← 1인 가격대':S.preset==='tenure'?'← 개업 연차':'← 덜 알려짐';
+  $('#axY').textContent=S.preset==='budget'?'감도·큐레이션 밀도 ↑':S.preset==='tenure'?'인기(리뷰 모수) ↑':'감도·큐레이션 밀도 ↑';
+  $('#topScope').textContent=scopeLabel()+' · '+['대중성 × 감도','예산 × 감도','업력 × 인기'][S.preset==='budget'?1:S.preset==='tenure'?2:0];
+}
+function render(){renderSummary();drawMap();renderNotes();renderDetail();if(S.sheet)renderSheet();}
+
+/* ---------- data ---------- */
+async function boot(){
+  try{
+    const [idx,st,feat]=await Promise.all([
+      fetch('data/index.json').then(r=>r.json()),
+      fetch('data/stats.json').then(r=>r.json()),
+      fetch('data/featured.json').then(r=>r.json()),
+      fetch('data/sido_index.json').then(r=>r.json()).then(j=>{S.sidoIdx=j}).catch(()=>{})
+    ]);
+    S.index=idx;
+    S.featured=feat.map(f=>[f.n,f.g,f.dong,f.lat,f.lon,f.r,f.rc,f.p,f.pop,f.sens,
+      (f.bk?1:0)|(f.wt?2:0)|(f.mi?8:0)|(f.bb?16:0)|(f.cu?32:0)|(f.ct?64:0)|(f.tb?128:0)|
+      (Math.min(f.mi,5)<<8)|(Math.min(f.bb,3)<<11)|(Math.min(f.cu,7)<<13),
+      0,f.menu,f.addr]);
+    S.all=S.featured;
+    $('#hTotal').textContent=fmt(idx.total); $('#topCount').textContent='전국 '+fmt(idx.total)+'곳';
+    $('#hRegion').textContent=fmt(idx.sidos.reduce((a,s)=>a+s.regions.length,0));
+    $('#hMulti').textContent=fmt(st.multi); $('#hCur').textContent=fmt(st.michelin);
+    const sidoSel=$('#sido');
+    idx.sidos.slice().sort((a,b)=>b.n-a.n).forEach(s=>{
+      const o=document.createElement('option');o.value=s.name;o.textContent=s.name+' ('+fmt(s.n)+')';sidoSel.appendChild(o);
+    });
+    buildNeigh();buildGenres();
+    render();
+  }catch(e){console.error(e);
+    $('#notelist').innerHTML='<div class="empty">데이터를 불러오지 못했습니다. 새로고침해 주세요.</div>'}
+}
+function fillSigungu(){
+  const sido=$('#sido').value, sg=$('#sigungu');
+  sg.innerHTML='<option value="">시·군·구 전체</option>';
+  if(sido&&S.index){
+    const s=S.index.sidos.find(x=>x.name===sido);
+    if(s)s.regions.slice().sort((a,b)=>b.n-a.n).forEach(r=>{
+      const o=document.createElement('option');o.value=r.sg;o.textContent=r.sg+' ('+fmt(r.n)+')';sg.appendChild(o);
+    });
+  }
+}
+async function loadRegion(){
+  const sido=$('#sido').value, sg=$('#sigungu').value;
+  if(!sido){S.all=S.featured||[];S.sel=null;render();return}
+  showLoad(true);
+  try{
+    let raw=[];
+    if(sg){
+      const reg=S.index.sidos.find(s=>s.name===sido).regions.find(r=>r.sg===sg);
+      if(reg){raw=await fetch('data/'+reg.id+'.json').then(r=>r.json())}
+    }else{
+      const si=S.sidoIdx&&S.sidoIdx[sido];
+      if(si){raw=await fetch('data/'+si.f).then(r=>r.json())}
+    }
+    S.all=raw; S.sel=null; S.listLimit=40; S.course=[];
+    render();
+  }catch(e){console.error(e);S.all=[];render()}
+  showLoad(false);
+}
+function showLoad(on){$('#loader').classList.toggle('on',!!on)}
+
+/* ---------- controls ---------- */
+function buildNeigh(){
+  const box=$('#neigh');
+  box.innerHTML='<span class="lab">권역</span>'+NEIGH.map(n=>`<button class="chip" data-k="${n.k}">${n.k}</button>`).join('');
+  [...box.querySelectorAll('.chip')].forEach(b=>b.onclick=()=>{
+    const n=NEIGH.find(x=>x.k===b.dataset.k);
+    const on=b.classList.contains('on');
+    [...box.querySelectorAll('.chip')].forEach(x=>x.classList.remove('on'));
+    if(on){S.dongs=[];S.neigh='';render();return}
+    b.classList.add('on');S.neigh=n.k;
+    $('#sido').value=n.sido;fillSigungu();$('#sigungu').value=n.sg;
+    S.dongs=n.dongs.slice();
+    loadRegion();
+  });
+}
+function buildGenres(){
+  const box=$('#genres');
+  box.innerHTML='<span class="lab">장르</span>'+'<button class="chip on" data-g="-1">전체</button>'+GENRES.map((g,i)=>`<button class="chip" data-g="${i}">${g}</button>`).join('');
+  [...box.querySelectorAll('.chip')].forEach(b=>b.onclick=()=>{
+    [...box.querySelectorAll('.chip')].forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');S.genre=+b.dataset.g;S.listLimit=40;render();
+  });
+}
+$('#sido').onchange=()=>{S.dongs=[];S.neigh='';$$('#neigh .chip').forEach(x=>x.classList.remove('on'));fillSigungu();loadRegion()};
+$('#sigungu').onchange=()=>{S.dongs=[];S.neigh='';$$('#neigh .chip').forEach(x=>x.classList.remove('on'));loadRegion()};
+$('#q').oninput=e=>{S.q=e.target.value.trim();S.listLimit=40;render()};
+$$('#preset button').forEach(b=>b.onclick=()=>{
+  $$('#preset button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.preset=b.dataset.p;render();
+});
+$$('#toggles .chip[data-f]').forEach(b=>b.onclick=()=>{S.f[b.dataset.f]=!S.f[b.dataset.f];b.classList.toggle('on');S.listLimit=40;render()});
+$$('#quads .qb').forEach(b=>b.onclick=()=>{$$('#quads .qb').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.quad=b.dataset.q;render()});
+$('#reset').onclick=()=>{
+  S.q='';$('#q').value='';S.genre=-1;S.preset='default';S.quad='all';S.dongs=[];S.neigh='';
+  S.f={cur:false,book:false,wait:false,nofr:true,priced:false};
+  $('#sido').value='';fillSigungu();
+  $$('#preset button').forEach(x=>x.classList.toggle('on',x.dataset.p==='default'));
+  $$('#toggles .chip[data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f==='nofr'));
+  $$('#quads .qb').forEach(x=>x.classList.toggle('on',x.dataset.q==='all'));
+  $$('#genres .chip').forEach(x=>x.classList.toggle('on',x.dataset.g==='-1'));
+  $$('#neigh .chip').forEach(x=>x.classList.remove('on'));
+  loadRegion();
+};
+$$('.dock button').forEach(b=>b.onclick=()=>{
+  if(S.sheet===b.dataset.sheet){closeSheet();return}
+  openSheet(b.dataset.sheet);
+});
+$('#dx').onclick=closeSheet;
+$('#scrim').onclick=closeSheet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+/* map interaction */
+(function(){
+  const cv=$('#map'), tip=$('#tip');
+  cv.addEventListener('click',e=>{
+    const rect=cv.getBoundingClientRect();
+    const x=e.clientX-rect.left, y=e.clientY-rect.top;
+    let best=null,bd=1e9;
+    pts.forEach(o=>{const d=(o.px-x)**2+(o.py-y)**2;if(d<bd){bd=d;best=o}});
+    if(best&&bd<420)select(best.r);
+  });
+  let raf=null;
+  cv.addEventListener('mousemove',e=>{
+    if(window.innerWidth<=900)return;
+    const rect=cv.getBoundingClientRect();
+    const x=e.clientX-rect.left, y=e.clientY-rect.top;
+    let best=null,bd=1e9;
+    pts.forEach(o=>{const d=(o.px-x)**2+(o.py-y)**2;if(d<bd){bd=d;best=o}});
+    if(best&&bd<180){
+      const r=best.r;
+      tip.innerHTML=`<b>${esc(r[0])}</b>${GENRES[r[1]]} · ${priceLabel(r[7])}${r[5]?' · ★ '+r[5].toFixed(1):''}`;
+      tip.style.left=Math.min(boxW()-170,Math.max(4,best.px+14))+'px';
+      tip.style.top=Math.max(4,best.py-10)+'px';
+      tip.classList.add('on');
+      cv.style.cursor='pointer';
+    } else {tip.classList.remove('on');cv.style.cursor='crosshair'}
+  });
+  cv.addEventListener('mouseleave',()=>tip.classList.remove('on'));
+  function boxW(){return cv.getBoundingClientRect().width}
+})();
+
+let rT=null;
+window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{renderSummary();drawMap();},160)});
+window.addEventListener('load',boot);
 </script>
 </body>
 </html>

@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "cleanUrls": false,
+    "headers": [
+      {"source": "**/*.@(json)", "headers": [{"key": "Cache-Control", "value": "public, max-age=3600"}]},
+      {"source": "**/*.@(jpg|png|webp|svg|woff2)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]}
+    ]
+  }
+}

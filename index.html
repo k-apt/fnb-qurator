@@ -445,10 +445,10 @@ function baseFiltered(){
   return a;
 }
 function quadrant(r){
-  const pop=r[8], sens=r[9];
-  if(pop<50&&sens>=45)return'gem';
-  if(pop>=50&&sens>=45)return'hot';
-  if(pop<50&&sens<45)return'local';
+  const pop=S.rp?S.rp.get(r):r[8], sens=S.rs?S.rs.get(r):r[9];
+  if(pop<50&&sens>=50)return'gem';
+  if(pop>=50&&sens>=50)return'hot';
+  if(pop<50&&sens<50)return'local';
   return'mass';
 }
 function filtered(){
@@ -462,22 +462,27 @@ const ranked=()=>filtered().slice().sort((a,b)=>b[9]-a[9]||b[6]-a[6]);
 /* ---------- map ---------- */
 let pts=[];
 function pos(r){
-  if(S.preset==='budget') return [Math.max(1,Math.min(5,r[7]||1)), r[9]];
-  if(S.preset==='tenure') return [r[11]?Math.max(0,Math.min(40,2026-r[11])):40, r[8]];
-  return [r[8], r[9]];
+  const rp=S.rp?S.rp.get(r):r[8], rs=S.rs?S.rs.get(r):r[9];
+  if(S.preset==='budget') return [Math.max(1,Math.min(5,r[7]||1)), rs];
+  if(S.preset==='tenure') return [r[11]?Math.max(0,Math.min(40,2026-r[11])):40, rp];
+  return [rp, rs];
 }
-function domain(arr){
-  const xs=(arr||[]).map(r=>pos(r)[0]), ys=(arr||[]).map(r=>pos(r)[1]);
-  function span(v,lo,hi,minSpan){
-    if(!v.length) return [lo,hi];
-    let a=Math.min(...v), b=Math.max(...v);
-    if(b-a<minSpan){const m=(a+b)/2; a=m-minSpan/2; b=m+minSpan/2}
-    const pad=(b-a)*.08;
-    return [Math.max(lo,a-pad),Math.min(hi,b+pad)];
-  }
-  if(S.preset==='budget') return [[0.5,5.5], span(ys,0,100,20)];
-  if(S.preset==='tenure') return [[0,40], span(ys,0,100,20)];
-  return [span(xs,0,100,20), span(ys,0,100,20)];
+function domain(){
+  if(S.preset==='budget')return [[0.5,5.5],[0,100]];
+  if(S.preset==='tenure')return [[0,40],[0,100]];
+  return [[0,100],[0,100]];
+}
+/* rank within the loaded pool, ties spread by a stable hash so equal scores don't stack on one line */
+function computeRanks(){
+  const A=S.all||[];
+  const mk=get=>{
+    const idx=A.map((r,i)=>[get(r), hash(r[0]+'#'+i), i]);
+    idx.sort((a,b)=>a[0]-b[0]?(a[0]-b[0]):(a[1]-b[1]));
+    const m=new Map(), n=A.length;
+    idx.forEach((t,i)=>m.set(A[t[2]], n>1? i/(n-1)*100 : 50));
+    return m;
+  };
+  S.rp=mk(r=>r[8]); S.rs=mk(r=>r[9]);
 }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 
@@ -493,15 +498,15 @@ function drawMap(){
   const padL=wide?10:8, padR=10, padT=12, padB=wide?26:22;
   const pw=W-padL-padR, ph=H-padT-padB;
   const arr=filtered();
-  const [[x0,x1],[y0,y1]]=domain(arr);
+  const [[x0,x1],[y0,y1]]=domain();
   const X=v=>padL+((Math.max(x0,Math.min(x1,v))-x0)/(x1-x0))*pw;
   const Y=v=>padT+ph-((Math.max(y0,Math.min(y1,v))-y0)/(y1-y0))*ph;
 
   /* quadrant tint + names (only when the 50/45 split falls inside the data window) */
   if(S.preset==='default'){
-    const hasX = 50>x0+2 && 50<x1-2, hasY = 45>y0+2 && 45<y1-2;
+    const hasX = 50>x0+2 && 50<x1-2, hasY = 50>y0+2 && 50<y1-2;
     if(hasX&&hasY){
-      const mx=X(50), my=Y(45);
+      const mx=X(50), my=Y(50);
       ctx.fillStyle='rgba(169,135,87,.05)'; ctx.fillRect(padL,padT,mx-padL,my-padT);
       ctx.fillStyle='rgba(109,29,42,.05)';  ctx.fillRect(mx,padT,padL+pw-mx,my-padT);
       ctx.fillStyle='rgba(22,33,56,.025)';  ctx.fillRect(padL,my,mx-padL,padT+ph-my);
@@ -773,8 +778,8 @@ function renderSummary(){
   const arr=filtered();
   $('#mapCount').innerHTML=`<b style="font-family:var(--lat);font-size:15px;color:var(--burgundy);font-weight:400">${fmt(arr.length)}</b>곳<br>${fmt(Math.min(arr.length,window.innerWidth>900?900:520))}점 표시`;
   $('#mapTitle').textContent=S.preset==='budget'?'가격 × 감도':S.preset==='tenure'?'업력 × 인기':'대중성 × 감도';
-  $('#axX').textContent=S.preset==='budget'?'← 1인 가격대':S.preset==='tenure'?'← 개업 연차':'← 덜 알려짐';
-  $('#axY').textContent=S.preset==='budget'?'감도·큐레이션 밀도 ↑':S.preset==='tenure'?'인기(리뷰 모수) ↑':'감도·큐레이션 밀도 ↑';
+  $('#axX').textContent=S.preset==='budget'?'← 1인 가격대 (왼쪽이 저렴)':S.preset==='tenure'?'← 개업 연차 (왼쪽이 신규)':'← 대중성 하위 · 상위 →';
+  $('#axY').textContent=S.preset==='budget'?'↑ 감도·큐레이션 상위':S.preset==='tenure'?'↑ 인기·리뷰 상위':'↑ 감도·큐레이션 상위';
   $('#topScope').textContent=scopeLabel()+' · '+['대중성 × 감도','예산 × 감도','업력 × 인기'][S.preset==='budget'?1:S.preset==='tenure'?2:0];
 }
 function render(){renderSummary();drawMap();renderNotes();renderDetail();if(S.sheet)renderSheet();}
@@ -796,6 +801,7 @@ async function boot(){
       (Math.min(f.mi,5)<<8)|(Math.min(f.bb,3)<<11)|(Math.min(f.cu,7)<<13),
       0,f.menu,f.addr]);
     S.all=nat||S.featured;
+    computeRanks();
     $('#hTotal').textContent=fmt(idx.total); $('#topCount').textContent='전국 '+fmt(idx.total)+'곳';
     $('#hRegion').textContent=fmt(idx.sidos.reduce((a,s)=>a+s.regions.length,0));
     $('#hMulti').textContent=fmt(st.multi); $('#hCur').textContent=fmt(st.michelin);
@@ -820,7 +826,7 @@ function fillSigungu(){
 }
 async function loadRegion(){
   const sido=$('#sido').value, sg=$('#sigungu').value;
-  if(!sido){S.all=S.natl||S.featured||[];S.sel=null;render();return}
+  if(!sido){S.all=S.natl||S.featured||[];S.sel=null;computeRanks();render();return}
   showLoad(true);
   try{
     let raw=[];
@@ -831,7 +837,7 @@ async function loadRegion(){
       const si=S.sidoIdx&&S.sidoIdx[sido];
       if(si){raw=await fetch('data/'+si.f).then(r=>r.json())}
     }
-    S.all=raw; S.sel=null; S.listLimit=40; S.course=[];
+    S.all=raw; S.sel=null; S.listLimit=40; S.course=[]; computeRanks();
     render();
   }catch(e){console.error(e);S.all=[];render()}
   showLoad(false);

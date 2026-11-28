@@ -507,10 +507,10 @@ function drawMap(){
   const [mPop,mSens]=medians(arr);
   const mx=X(mPop), my=Y(mSens);
   if(S.preset==='default'&&arr.length>6){
-    ctx.fillStyle='rgba(169,135,87,.055)'; ctx.fillRect(padL,padT,mx-padL,my-padT);
-    ctx.fillStyle='rgba(109,29,42,.055)';  ctx.fillRect(mx,padT,padL+pw-mx,my-padT);
+    ctx.fillStyle='rgba(169,135,87,.07)'; ctx.fillRect(padL,padT,mx-padL,my-padT);
+    ctx.fillStyle='rgba(109,29,42,.065)';  ctx.fillRect(mx,padT,padL+pw-mx,my-padT);
     ctx.fillStyle='rgba(22,33,56,.022)';   ctx.fillRect(padL,my,mx-padL,padT+ph-my);
-    ctx.fillStyle='rgba(22,33,56,.045)';   ctx.fillRect(mx,my,padL+pw-mx,padT+ph-my);
+    ctx.fillStyle='rgba(22,33,56,.05)';   ctx.fillRect(mx,my,padL+pw-mx,padT+ph-my);
     ctx.font='600 8.5px Pretendard,sans-serif'; ctx.fillStyle='rgba(120,110,92,.75)';
     ctx.textAlign='left'; ctx.fillText('숨은 감도픽',padL+9,padT+15);
     ctx.textAlign='right'; ctx.fillText('검증된 핫플',padL+pw-9,padT+15);
@@ -549,7 +549,7 @@ function drawMap(){
   });
 
   /* labels */
-  const cand=arr.filter(r=>{const f=flagsOf(r);return f.mi>=3||f.bb>=3||f.cu>=4}).sort((a,b)=>b[9]-a[9]).slice(0,wide?8:5);
+  const cand=arr.filter(r=>{const f=flagsOf(r);return f.mi>=3||f.bb>=3}).sort((a,b)=>b[9]-a[9]).slice(0,wide?6:4);
   if(S.sel&&!cand.includes(S.sel))cand.unshift(S.sel);
   const placed=[];
   ctx.textBaseline='middle';

@@ -18,7 +18,7 @@ SELECT name, genre, coalesce(dong,''), lat, lon, coalesce(rating,0), coalesce(re
   pop, sens, reserv, waitf, franchise, mflag, bbr, cur_n,
   CASE WHEN cs_r IS NOT NULL THEN 1 ELSE 0 END, CASE WHEN tb_r IS NOT NULL THEN 1 ELSE 0 END,
   y0, coalesce(menu,''), coalesce(addr,'')
-FROM r WHERE rnk<=8 OR rnd<=16
+FROM r WHERE rnk<=3 OR rnd<=20
 """).fetchall()
 print('rows',len(rows), round(time.time()-t,1))
 out=[]

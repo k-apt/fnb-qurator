@@ -457,6 +457,9 @@ function filtered(){
   if(S.quad!=='all') a=a.filter(r=>quadrant(r)===S.quad);
   return a;
 }
+function mapPool(){
+  return filtered().filter(r=>{const f=flagsOf(r);return f.mi>0||f.bb>0||f.cu>0||r[9]>=45||r[6]>=300});
+}
 const ranked=()=>filtered().slice().sort((a,b)=>b[9]-a[9]||b[6]-a[6]);
 
 /* ---------- map ---------- */
@@ -498,7 +501,7 @@ function drawMap(){
   const ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
   const padL=8, padR=10, padT=12, padB=wide?26:22;
   const pw=W-padL-padR, ph=H-padT-padB;
-  const arr=filtered();
+  const arr=mapPool();
   const [[x0,x1],[y0,y1]]=domain(arr);
   const X=v=>padL+((Math.max(x0,Math.min(x1,v))-x0)/(x1-x0))*pw;
   const Y=v=>padT+ph-((Math.max(y0,Math.min(y1,v))-y0)/(y1-y0))*ph;
@@ -536,22 +539,16 @@ function drawMap(){
     const hx=(hash(r[0])%100)/100-.5, hy=(hash(r[0]+'y')%100)/100-.5;
     return {r,px:X(x)+hx*6,py:Y(y)+hy*6};
   });
-  /* soft density field: every venue as a faint blob */
+  /* dots: candidate pool */
   pts.forEach(o=>{
-    ctx.beginPath();ctx.arc(o.px,o.py,6.5,0,6.283);
-    ctx.fillStyle='rgba(22,33,56,.028)';ctx.fill();
+    const f=flagsOf(o.r);
+    const rad=Math.max(1.4,Math.min(4.8,1.3+Math.log10(1+o.r[6])*.9));
+    ctx.beginPath();ctx.arc(o.px,o.py,rad,0,6.283);
+    if(f.mi>=3){ctx.fillStyle='rgba(109,29,42,.92)'}
+    else if(f.bb>0||f.cu>0){ctx.fillStyle='rgba(138,43,58,.68)'}
+    else {ctx.fillStyle='rgba(22,33,56,.34)'}
+    ctx.fill();
   });
-  /* curated venues on top */
-  pts.filter(o=>{const f=flagsOf(o.r);return f.mi>=3||f.bb>0||f.cu>0||o.r[9]>=55})
-    .forEach(o=>{
-      const f=flagsOf(o.r);
-      const rad=Math.max(1.5,Math.min(4.6,1.3+Math.log10(1+o.r[6])*.85));
-      ctx.beginPath();ctx.arc(o.px,o.py,rad,0,6.283);
-      if(f.mi>=3){ctx.fillStyle='rgba(109,29,42,.95)'}
-      else if(f.bb>0||f.cu>0){ctx.fillStyle='rgba(138,43,58,.72)'}
-      else {ctx.fillStyle='rgba(22,33,56,.4)'}
-      ctx.fill();
-    });
 
   /* labels */
   const cand=arr.filter(r=>{const f=flagsOf(r);return f.mi>=3||f.bb>=3}).sort((a,b)=>b[9]-a[9]).slice(0,wide?6:4);
@@ -761,7 +758,7 @@ function scopeLabel(){
 }
 function renderSummary(){
   const arr=filtered();
-  $('#mapCount').innerHTML=`<b style="font-family:var(--lat);font-size:15px;color:var(--burgundy);font-weight:400">${fmt(arr.length)}</b>곳<br>점 ${fmt(arr.length)}개`;
+  $('#mapCount').innerHTML=`<b style="font-family:var(--lat);font-size:15px;color:var(--burgundy);font-weight:400">${fmt(arr.length)}</b>곳 후보<br>전체 ${fmt(S.all.length)}곳 중`;
   $('#mapTitle').textContent=S.preset==='budget'?'가격 × 감도':S.preset==='tenure'?'업력 × 인기':'대중성 × 감도';
   $('#axX').textContent=S.preset==='budget'?'← 1인 가격대 (왼쪽이 저렴)':S.preset==='tenure'?'← 개업 연차 (왼쪽이 신규)':'← 리뷰 적음 · 대중성 · 많음 →';
   $('#axY').textContent=S.preset==='budget'?'↑ 감도·큐레이션':S.preset==='tenure'?'↑ 리뷰·인기':'↑ 감도·큐레이션';

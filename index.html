@@ -776,14 +776,12 @@ function render(){renderSummary();drawMap();renderNotes();renderDetail();if(S.sh
 /* ---------- data ---------- */
 async function boot(){
   try{
-    const [idx,st,feat,_si,nat]=await Promise.all([
+    const [idx,st,feat]=await Promise.all([
       fetch('data/index.json').then(r=>r.json()),
       fetch('data/stats.json').then(r=>r.json()),
       fetch('data/featured.json').then(r=>r.json()),
-      fetch('data/sido_index.json').then(r=>r.json()).then(j=>{S.sidoIdx=j;return j}).catch(()=>null),
-      fetch('data/national_sample.json').then(r=>r.json()).catch(()=>null)
+      fetch('data/sido_index.json').then(r=>r.json()).then(j=>{S.sidoIdx=j}).catch(()=>null)
     ]);
-    S.natl=nat;
     S.index=idx;
     S.featured=feat.map(f=>[f.n,f.g,f.dong,f.lat,f.lon,f.r,f.rc,f.p,f.pop,f.sens,
       (f.bk?1:0)|(f.wt?2:0)|(f.mi?8:0)|(f.bb?16:0)|(f.cu?32:0)|(f.ct?64:0)|(f.tb?128:0)|

@@ -542,7 +542,8 @@ function drawMap(){
     const [x,y]=pos(r);
     if(x<x0||x>x1||y<y0||y>y1)return;
     const hx=(hash(r[0])%100)/100-.5, hy=(hash(r[0]+'y')%100)/100-.5;
-    pts.push({r,px:X(x)+hx*6,py:Y(y)+hy*11});
+    const jx=S.preset==='budget'?36:(S.preset==='tenure'?7:6);
+    pts.push({r,px:X(x)+hx*jx,py:Y(y)+hy*11});
   });
   /* dots: candidate pool */
   pts.forEach(o=>{

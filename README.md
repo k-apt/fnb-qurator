@@ -217,5 +217,5 @@
 - 스크린샷: `qa_shots/v5_2-desktop-specific.png`, `v5_2-mobile-home.png`, `v5_2-mobile-specific.png`, `v5_2-mobile-specific-full.png`, `v5_2-desktop-image.png`, `v5_2-mobile-image.png`, `v5_2-mobile-share.png`, 카드 원본 `v5_2-poster-ai.png`·`v5_2-poster-detail.png`. 결과 JSON `qa_shots/v5_2.json`.
 
 ### 9-6. v5.2 배포
-- `cp index.html public/index.html`(MD5 `0f21e352…`) → `main` 푸시(`dd023c6`) → `https://k-apt.github.io/fnb-qurator/` **HTTP 200 · index.html MD5 일치** 확인.
+- `cp index.html public/index.html`(MD5 `9eceefe1…`) → `main` 푸시(`3be5a6b`) → `https://k-apt.github.io/fnb-qurator/` **HTTP 200 · index.html MD5 일치** 확인.
 - `patch6.tar.gz`(1.1MB: index·og-banner·og-banner-matzip·dongs·featured·stats·stations)와 `fnb_site_full.tar.gz`(56MB, public 184MB · 724개 파일, 8MB 분할 시 part00~06) 최신화.

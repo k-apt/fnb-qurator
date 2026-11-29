@@ -102,9 +102,15 @@ RIGHT_LIMIT = 640             # 텍스트는 이 x를 넘지 않는다 (사진/�
 boxes = []
 
 # ---------------------------------------------------------------- wordmark
-f_brand = font(SERIF, 40)
-bb = tracked(d, (LM, 52), "M É N U", f_brand, IVORY, tracking=2)
-boxes.append(("MÉNU", bb))
+f_brand = font(SERIF, 45)
+bb = d.textbbox((LM, 44), "맛", font=f_brand)
+d.text((LM, 44), "맛", font=f_brand, fill=IVORY)
+w1 = d.textlength("맛", font=f_brand)
+f_zip = font(SERIF, 33)
+zbb = d.textbbox((LM + int(w1) + 6, 53), ".zip", font=f_zip)
+d.text((LM + int(w1) + 6, 53), ".zip", font=f_zip, fill=GOLD)
+bb = (bb[0], bb[1], zbb[2], zbb[3])
+boxes.append(("맛.zip", bb))
 
 f_sub = font(SANS, 11)
 bb = tracked(d, (LM + 2, 106), "SEOUL · NATIONAL TABLE", f_sub, (150, 139, 118), tracking=4)
@@ -135,7 +141,8 @@ boxes.append(("head2", bb2))
 SUB_TOP = 384
 f_sub2 = font(SANS, 16.5)
 s1 = "전국 요식업 1,243,020곳 × 미쉐린 · 블루리본 · 큐레이션 10선"
-s2 = "예약 · 웨이팅 교차 큐레이션"
+s2 = "자연어로 물으면 바로, 오늘의 한 끼 TOP 5"
+boxes_wordmark = True
 bb_s1 = d.textbbox((LM, SUB_TOP), s1, font=f_sub2)
 d.text((LM, SUB_TOP), s1, font=f_sub2, fill=BODY)
 bb_s2 = d.textbbox((LM, SUB_TOP + 26), s2, font=f_sub2)

@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MÉNU — 전국 미식 큐레이션</title>
-<meta name="description" content="전국 124만 요식업 데이터와 미쉐린·블루리본·캐치테이블·다이닝코드를 교차한 미식 큐레이션.">
+<title>맛.zip — 전국 미식 큐레이션</title>
+<meta name="description" content="전국 124만 요식업 데이터와 미쉐린·블루리본·캐치테이블·다이닝코드를 교차한 미식 큐레이션. 오늘 뭐 먹을지 한 문장으로 물으면 바로 골라 드립니다.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MÉNU">
+<meta property="og:site_name" content="맛.zip">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:url" content="https://fnb-curator.web.app/">
-<meta property="og:title" content="MÉNU — 오늘의 한 끼를, 데이터로 고릅니다">
-<meta property="og:description" content="전국 요식업 124만 곳 × 미쉐린·블루리본·큐레이션 10선·예약·웨이팅 교차 큐레이션">
-<meta property="og:image" content="https://fnb-curator.web.app/og-banner.png">
+<meta property="og:url" content="https://k-apt.github.io/fnb-qurator/">
+<meta property="og:title" content="맛.zip — 오늘의 한 끼를, 데이터로 고릅니다">
+<meta property="og:description" content="전국 요식업 124만 곳 × 미쉐린·블루리본·큐레이션 10선·예약·웨이팅 교차 큐레이션. 자연어로 물으면 TOP 5를 골라 드립니다.">
+<meta property="og:image" content="https://k-apt.github.io/fnb-qurator/og-banner.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MÉNU — 오늘의 한 끼를, 데이터로 고릅니다">
+<meta property="og:image:alt" content="맛.zip — 오늘의 한 끼를, 데이터로 고릅니다">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MÉNU — 오늘의 한 끼를, 데이터로 고릅니다">
-<meta name="twitter:description" content="전국 요식업 124만 곳 × 미쉐린·블루리본·큐레이션 10선·예약·웨이팅 교차 큐레이션">
-<meta name="twitter:image" content="https://fnb-curator.web.app/og-banner.png">
+<meta name="twitter:title" content="맛.zip — 오늘의 한 끼를, 데이터로 고릅니다">
+<meta name="twitter:description" content="전국 요식업 124만 곳 × 미쉐린·블루리본·큐레이션 10선·예약·웨이팅 교차 큐레이션. 자연어로 물으면 TOP 5를 골라 드립니다.">
+<meta name="twitter:image" content="https://k-apt.github.io/fnb-qurator/og-banner.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%23162138%22/><text x=%2216%22 y=%2222%22 font-size=%2217%22 fill=%22%23F6F2EA%22 text-anchor=%22middle%22 font-family=%22serif%22>M</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%23162138%22/><text x=%2216%22 y=%2223%22 font-size=%2216%22 fill=%22%23F6F2EA%22 text-anchor=%22middle%22 font-family=%22serif%22>맛</text><circle cx=%2226%22 cy=%229%22 r=%222%22 fill=%22%23C9B58D%22/></svg>">
 <style>
 @font-face{font-family:'MaruBuri';src:url('https://cdn.jsdelivr.net/gh/fonts-archive/MaruBuri/MaruBuri-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'MaruBuri';src:url('https://cdn.jsdelivr.net/gh/fonts-archive/MaruBuri/MaruBuri-SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
@@ -50,8 +50,10 @@ a{color:inherit}
 
 /* ---------- header ---------- */
 .topbar{background:var(--navy);color:#F4EFE4;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"brand tabs count";align-items:center;gap:18px;padding:12px 28px;position:relative;z-index:30}
-.brand{grid-area:brand;font-family:var(--lat);font-size:23px;letter-spacing:.3em;line-height:1;display:flex;align-items:baseline;gap:11px;white-space:nowrap}
-.brand small{font-family:var(--sans);font-size:9px;letter-spacing:.24em;color:#B9AE96;font-weight:500}
+.brand{grid-area:brand;line-height:1;display:flex;align-items:baseline;gap:3px;white-space:nowrap}
+.brand .bm{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:.01em;color:#FBF7EE}
+.brand .bz{font-family:var(--lat);font-size:20px;letter-spacing:.02em;color:#D7C39C;margin-left:-2px}
+.brand small{font-family:var(--sans);font-size:9px;letter-spacing:.24em;color:#B9AE96;font-weight:500;margin-left:2px}
 .vtabs{grid-area:tabs;display:flex;align-items:center;gap:2px;justify-self:center}
 .vtabs button{background:none;border:0;padding:7px 12px 6px;font-size:11.5px;letter-spacing:.09em;color:#B7AC96;cursor:pointer;border-bottom:1.5px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s}
 .vtabs button:hover{color:#F4EFE4}
@@ -72,6 +74,65 @@ a{color:inherit}
 .hstat{color:#EFE7D6}
 .hstat b{display:block;font-family:var(--lat);font-size:19px;color:#fff;font-weight:400;letter-spacing:.02em}
 .hstat span{font-size:9px;letter-spacing:.16em;color:#A99C82}
+
+/* ---------- ai ask ---------- */
+.ask{background:var(--paper);border-bottom:1px solid var(--line);position:relative;z-index:19}
+.ask-in{max-width:1320px;margin:0 auto;padding:11px 28px 9px}
+.aif{display:flex;align-items:stretch;height:40px;border:1px solid var(--line-2);background:var(--ivory);transition:border-color .15s,box-shadow .15s}
+.aif:focus-within{border-color:#B08A66;box-shadow:0 0 0 3px rgba(169,135,87,.1)}
+.aik{flex:0 0 auto;display:flex;align-items:center;padding:0 15px;border-right:1px solid var(--line);font-size:8.5px;letter-spacing:.2em;color:#8A6A55;font-weight:600;white-space:nowrap;text-transform:uppercase}
+.aik b{font-family:var(--serif);font-size:13px;letter-spacing:.02em;font-weight:600;color:var(--burgundy);margin-right:6px;text-transform:none}
+.aifield{flex:1 1 auto;min-width:0;display:flex;align-items:center;padding:0 6px 0 13px}
+#aiq{flex:1 1 auto;width:0;min-width:0;border:0;background:transparent;font-family:inherit;font-size:13px;color:var(--ink);padding:0;letter-spacing:.005em}
+#aiq::placeholder{color:#A79F90}
+#aiq:focus{outline:none}
+.aigo{flex:0 0 auto;background:var(--navy);border:0;color:#F4EFE4;font-size:11.5px;letter-spacing:.1em;padding:0 19px;cursor:pointer;white-space:nowrap;font-weight:500;transition:background .15s}
+.aigo:hover{background:var(--burgundy)}
+.aigo[disabled]{opacity:.55;cursor:default}
+.aichips{display:flex;align-items:center;gap:0;margin-top:7px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,#000 95%,transparent 100%)}
+.aichips::-webkit-scrollbar{display:none}
+.aichips .ailab{flex:0 0 auto;font-size:8.5px;letter-spacing:.16em;color:var(--faint);font-weight:600;margin-right:10px}
+.aichips button{flex:0 0 auto;background:none;border:0;border-bottom:1px dotted #CFC4AC;color:#7A7466;font-size:11px;padding:2px 0 3px;margin-right:17px;cursor:pointer;letter-spacing:.005em}
+.aichips button:hover{color:var(--burgundy);border-bottom-color:var(--burgundy)}
+
+/* ---------- ai result panel ---------- */
+.aipanel{display:none;max-width:1320px;margin:0 auto;padding:0 28px 17px}
+.aipanel.on{display:block}
+.aiph{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:11px}
+.aiph .k{font-size:8.5px;letter-spacing:.22em;color:var(--burgundy);font-weight:600;display:block}
+.aiph h2{font-family:var(--serif);font-size:19px;font-weight:400;margin:3px 0 0;letter-spacing:.005em}
+.aiph .q{font-size:10.5px;color:#8A8272;margin-top:3px;line-height:1.5;max-width:62ch}
+.aiph .q i{font-style:normal;color:var(--burgundy)}
+.aix{flex:0 0 auto;background:none;border:1px solid var(--line-2);width:27px;height:27px;font-size:15px;line-height:1;color:var(--muted);cursor:pointer}
+.aix:hover{border-color:var(--burgundy);color:var(--burgundy)}
+.aitags{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 3px}
+.aitag{display:inline-flex;align-items:center;gap:5px;background:#F4EDDF;border:1px solid #E4D8C2;color:#4A443A;font-size:10.5px;padding:3px 3px 3px 9px;letter-spacing:.02em;white-space:nowrap}
+.aitag b{font-weight:500;color:#7C4E3A}
+.aitag button{background:none;border:0;color:#A99C82;font-size:12px;line-height:1;cursor:pointer;padding:0 4px}
+.aitag button:hover{color:var(--burgundy)}
+.aitag.rlx{background:#F8F3E9;border-style:dashed;color:#8A8272}
+.aitag.rlx b{color:#8A8272}
+.aitags .ainote{font-size:10px;color:#8A8272;align-self:center;margin-left:2px}
+.aicards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);margin-top:9px}
+.aicard{background:none;border:0;border-bottom:1px solid var(--line);text-align:left;padding:11px 13px 13px 0;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-width:0;transition:background .15s}
+.aicard+.aicard{border-left:1px solid var(--line);padding-left:13px}
+.aicard:last-child{padding-right:0}
+.aicard:hover{background:#FCF7ED}
+.aicard .thumb{width:100%;height:76px;border:1px solid var(--line)}
+.aicard .aiin{min-width:0;display:flex;flex-direction:column;gap:4px}
+.aicard .rank{font-family:var(--lat);font-style:italic;font-size:12px;color:var(--burgundy);margin-right:6px}
+.aicard .nm{font-family:var(--serif);font-size:14px;font-weight:600;line-height:1.32;letter-spacing:.005em}
+.aicard .mt{font-size:9.5px;color:#8A8272;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aicard .rs{font-size:10.5px;color:#4A443A;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.aicard .sc{font-family:var(--lat);font-size:10.5px;color:#A99C82}
+.aifoot{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding-top:11px}
+.aifoot .note{font-size:10.5px;color:#8A8272;line-height:1.5;margin-right:auto}
+.aifoot button{background:var(--paper);border:1px solid var(--line-2);padding:5px 10px;font-size:10.5px;color:#4A443A;cursor:pointer;letter-spacing:.03em}
+.aifoot button:hover{border-color:var(--burgundy);color:var(--burgundy)}
+.aifoot button.dark{background:var(--navy);border-color:var(--navy);color:#F4EFE4}
+.aifoot button.dark:hover{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.aibusy{font-size:11px;color:#8A8272;padding:14px 0 4px;letter-spacing:.02em}
+.aiempty{font-size:12px;color:#5C564A;line-height:1.7;padding:12px 0 4px}
 
 /* ---------- condition bar ---------- */
 .cond{background:var(--ivory);border-bottom:1px solid var(--line);position:relative;z-index:20}
@@ -289,7 +350,9 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
 
 @media (max-width:900px){
   .topbar{grid-template-columns:1fr auto;grid-template-areas:"brand count" "tabs tabs";gap:0 10px;padding:9px 14px 0}
-  .brand{font-size:18px;letter-spacing:.24em}
+  .brand{gap:2px}
+  .brand .bm{font-size:19px}
+  .brand .bz{font-size:16px}
   .brand small{display:none}
   .tcount{font-size:9px}
   .tcount b{font-size:12px}
@@ -297,13 +360,39 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
   .vtabs{grid-area:tabs;justify-self:stretch;width:100%;overflow-x:auto;scrollbar-width:none;gap:0;margin-top:3px;justify-content:flex-start}
   .vtabs::-webkit-scrollbar{display:none}
   .vtabs button{padding:6px 11px 6px;font-size:11.5px;letter-spacing:.04em;flex:0 0 auto}
-  .hero{height:50px}
+  .hero{height:44px}
   .hero img{opacity:.55}
   .hero:after{background:linear-gradient(90deg,rgba(14,20,34,.93),rgba(14,20,34,.55))}
-  .hero-in{padding:0 16px 9px}
-  .hero h1{font-size:15px;line-height:1.25}
+  .hero-in{padding:0 16px 7px}
+  .hero h1{font-size:14.5px;line-height:1.25}
   .hero-kicker,.hero p,.hero-stats{display:none}
-  main{padding:10px 14px 40px}
+  .ask-in{padding:7px 14px 6px}
+  .aif{height:35px}
+  .aik{padding:0 9px;letter-spacing:.1em;font-size:8px}
+  .aik b{font-size:12px;margin-right:4px}
+  .aifield{padding:0 4px 0 10px}
+  #aiq{font-size:12px}
+  .aigo{font-size:11px;padding:0 12px;letter-spacing:.04em}
+  .aichips{margin-top:5px}
+  .aichips .ailab{margin-right:8px}
+  .aichips button{font-size:10.5px;margin-right:13px}
+  .aipanel{padding:0 14px 13px}
+  .aiph{padding-top:9px}
+  .aiph h2{font-size:16px}
+  .aiph .q{font-size:10px}
+  .aitags{padding:8px 0 2px;gap:5px}
+  .aicards{grid-template-columns:1fr;margin-top:7px}
+  .aicard{flex-direction:row;align-items:center;gap:10px;padding:8px 0}
+  .aicard+.aicard{border-left:0;padding-left:0}
+  .aicard:last-child{padding-right:0}
+  .aicard .thumb{width:50px;height:50px;flex:0 0 auto}
+  .aicard .aiin{flex:1 1 auto;gap:2px}
+  .aicard .nm{font-size:13.5px}
+  .aicard .rs{-webkit-line-clamp:2;font-size:10.5px}
+  .aicard .sc{display:none}
+  .aifoot{gap:6px;padding-top:9px}
+  .aifoot .note{flex:1 0 100%;margin-bottom:3px}
+  main{padding:9px 14px 40px}
   .cond-in{padding:6px 14px 7px}
   .strip .lab{font-size:8.5px;margin-right:8px}
   .strip{-webkit-mask-image:linear-gradient(90deg,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,#000 93%,transparent 100%)}
@@ -316,6 +405,7 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
   #view-home{display:none;grid-template-columns:1fr}
   #view-home.on{display:block}
   .mapcol{padding-right:0}
+  .nlead{display:none}
   .maphd h2{font-size:16px}
   .maphd .c{font-size:9.5px}
   .qbar{gap:12px;padding:5px 0 4px;margin-top:3px}
@@ -352,7 +442,7 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">MÉNU<small>NATIONAL TABLE</small></div>
+  <div class="brand"><span class="bm">맛</span><span class="bz">.zip</span><small>NATIONAL TABLE</small></div>
   <nav class="vtabs" id="vtabs" aria-label="화면 전환">
     <button data-v="home" class="on">맵+노트</button>
     <button data-v="list">리스트</button>
@@ -376,6 +466,18 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
       <div class="hstat"><b id="hRegion">370</b><span>시군구</span></div>
     </div>
   </div>
+</section>
+
+<section class="ask" id="ask" aria-label="자연어 추천">
+  <div class="ask-in">
+    <form class="aif" id="aiForm" autocomplete="off" role="search">
+      <span class="aik"><b>맛.zip</b>AI PICK</span>
+      <label class="aifield"><input id="aiq" type="text" placeholder="오늘 뭐 먹고 싶으세요?" enterkeyhint="search" aria-label="자연어 추천 요청 — 지역·음식·가격·분위기를 한 문장으로"></label>
+      <button class="aigo" id="aigo" type="submit">추천받기</button>
+    </form>
+    <div class="aichips" id="aiChips"><span class="ailab">EXAMPLES</span></div>
+  </div>
+  <div class="aipanel" id="aiPanel" aria-live="polite" aria-label="AI 추천 결과"></div>
 </section>
 
 <div class="cond">
@@ -470,7 +572,7 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
 
 <footer class="foot">
   <b>사진</b> — 다이닝코드·카카오맵·캐치테이블·테이블링 등록 사진을 매장 단위로 붙였습니다(동일 상호·반경 150m 내 매칭). 다이닝코드의 기본 이미지(NOIMAGE)는 모두 걸러내고, 대체 사진이 없으면 첫 글자 모노그램으로 표시합니다.<br>
-  <b>MÉNU 데이터 노트</b> — 카카오맵 요식업 612,056 · 네이버플레이스 846,583 · 다이닝코드 621,521 · 캐치테이블 11,889 · 테이블링 4,699 · 큐레이션 61,897 · 미쉐린 2026 244 · 블루리본 164 · 공정위 프랜차이즈 9,779 브랜드를 상호·좌표 기준으로 결합했습니다.<br>
+  <b>맛.zip 데이터 노트</b> — 카카오맵 요식업 612,056 · 네이버플레이스 846,583 · 다이닝코드 621,521 · 캐치테이블 11,889 · 테이블링 4,699 · 큐레이션 61,897 · 미쉐린 2026 244 · 블루리본 164 · 공정위 프랜차이즈 9,779 브랜드를 상호·좌표 기준으로 결합했습니다.<br>
   가격대는 캐치테이블·테이블링·네이버 결제 데이터가 있는 매장의 실측값을 쓰고, 나머지는 장르별 중앙값으로 추정합니다. 업력은 지방행정 인허가 개업일 기준입니다. 평점·리뷰는 플랫폼 공개값의 합산입니다.
 </footer>
 
@@ -534,7 +636,7 @@ const SITU=[
   {k:'가성비 2만↓',id:'value',hint:'1인 2만원 이하'}
 ];
 const S={sido:'',sg:'',dongs:[],dongSel:[],station:null,stations:[],stAll:null,dongAll:false,q:'',genre:-1,preset:'default',quad:'all',neigh:'',situ:'',
-  f:{cur:false,book:false,wait:false,nofr:true,priced:false},price:0,favOnly:false,view:'home',sheet:false,
+  f:{cur:false,book:false,wait:false,nofr:true,priced:false},price:0,favOnly:false,view:'home',sheet:false,ai:null,
   index:null,sidoIdx:null,all:[],featured:null,sidoRaw:null,sel:null,listLimit:40,course:[],vsA:0,vsB:1,med:[3,40],
   lmap:null,points:[],lmark:[]};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -544,7 +646,7 @@ const esc=s=>(s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;
 /* ---------- records ---------- */
 function flagsOf(r){const f=r[10];return{book:f&1,wait:f&2,fr:f&4,mi:(f>>8)&7,bb:(f>>11)&3,cu:(f>>13)&7,ct:(f&64),tb:(f&128)};}
 const priceLabel=p=>PRICE[p]||'미상';
-const priceTxt=r=>r[7]?priceLabel(r[7])+'대':'가격 미상';
+const priceTxt=r=>r[7]?priceLabel(r[7]):'가격 미상';
 function noteFor(r){
   const f=flagsOf(r), g=GENRES[r[1]], p=priceTxt(r);
   if(f.mi>=3) return `미쉐린 ${f.mi===5?'3':f.mi===4?'2':'1'}스타 — ${g} ${p}. 기념일·접대 자리에서 무리 없는 선택입니다.`;
@@ -620,6 +722,13 @@ function baseFiltered(){
   if(S.f.wait) a=a.filter(r=>r[10]&2);
   if(S.f.priced) a=a.filter(r=>r[7]>0);
   if(S.price>0) a=a.filter(r=>r[7]===S.price);
+  if(S.ai&&S.ai.buckets&&S.ai.buckets.length) a=a.filter(r=>S.ai.buckets.includes(r[7]));
+  if(S.ai&&S.ai.moods&&S.ai.moods.length){
+    const md=S.ai.moods;
+    if(md.includes('book'))a=a.filter(r=>r[10]&1);
+    if(md.includes('nowait'))a=a.filter(r=>!((r[10]&1)||(r[10]&2)));
+    if(md.includes('local'))a=a.filter(r=>r[11]&&2026-r[11]>=10);
+  }
   if(S.f.cur) a=a.filter(r=>((r[10]>>8)&7)>0||((r[10]>>11)&3)>0||((r[10]>>13)&7)>0);
   if(S.situ==='date') a=a.filter(r=>{const f=flagsOf(r);return r[9]>=60&&(f.book||f.mi>0||f.bb>0)});
   if(S.situ==='solo') a=a.filter(r=>[0,1,2,4,7].includes(r[1])&&(!r[7]||r[7]<=2));
@@ -671,7 +780,7 @@ function drawMap(){
   if(S.view!=='home')return;
   const box=cv.parentElement, wide=window.innerWidth>900;
   const W=Math.max(280,Math.round(box.clientWidth));
-  const H=wide?Math.max(320,Math.min(410,Math.round(window.innerHeight*0.37))):Math.max(236,Math.min(292,Math.round(window.innerHeight*0.33)));
+  const H=wide?Math.max(320,Math.min(410,Math.round(window.innerHeight*0.37))):Math.max(224,Math.min(282,Math.round(window.innerHeight*0.305)));
   const dpr=Math.min(2,window.devicePixelRatio||1);
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';
   const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
@@ -973,7 +1082,7 @@ function shareBlock(){
   }
   const arr=ranked().slice(0,5);
   if(!arr.length)return '';
-  return `[MÉNU] ${summaryText()}\n감도 높은 순 5곳\n\n`+arr.map((r,i)=>lineFor(r,`${i+1}. `)).join('\n\n');
+  return `[맛.zip] ${summaryText()}\n감도 높은 순 5곳\n\n`+arr.map((r,i)=>lineFor(r,`${i+1}. `)).join('\n\n');
 }
 function copyText(t,msg){
   if(!t){toast('복사할 후보가 없습니다');return}
@@ -1018,6 +1127,7 @@ function summaryText(){
   if(S.situ){const s=SITU.find(x=>x.id===S.situ);p.push(s?s.k:S.situ)}
   if(S.genre>=0)p.push(GENRES[S.genre]);
   if(S.price)p.push(PRICE[S.price]);
+  if(S.ai)p.push('AI 추천');
   if(S.f.cur)p.push('큐레이션');
   if(S.f.book)p.push('예약');
   if(S.f.wait)p.push('웨이팅');
@@ -1170,18 +1280,19 @@ $('#fbtn').onclick=()=>S.sheet?closeSheet():openSheet();
 $('#fx').onclick=closeSheet;$('#fapply').onclick=closeSheet;$('#scrim').onclick=closeSheet;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sheet)closeSheet()});
 $$('#vtabs button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
-$('#sido').onchange=()=>{S.dongSel=[];S.station=null;S.neigh='';S.neighDongs=null;S.favOnly=false;renderNeigh();fillSigungu();loadRegion()};
-$('#sigungu').onchange=()=>{S.dongSel=[];S.station=null;S.neigh='';S.neighDongs=null;S.favOnly=false;renderNeigh();loadRegion()};
-$('#q').oninput=e=>{S.q=e.target.value.trim();S.listLimit=40;$('#qclear').classList.toggle('hide',!S.q);render()};
+$('#sido').onchange=()=>{S.ai=null;S.dongSel=[];S.station=null;S.neigh='';S.neighDongs=null;S.favOnly=false;renderNeigh();fillSigungu();loadRegion()};
+$('#sigungu').onchange=()=>{S.ai=null;S.dongSel=[];S.station=null;S.neigh='';S.neighDongs=null;S.favOnly=false;renderNeigh();loadRegion()};
+$('#q').oninput=e=>{S.ai=null;S.q=e.target.value.trim();S.listLimit=40;$('#qclear').classList.toggle('hide',!S.q);render()};
 $('#qclear').onclick=()=>{S.q='';$('#q').value='';$('#qclear').classList.add('hide');render()};
 $('#freset').onclick=()=>{
-  S.q='';$('#q').value='';$('#qclear').classList.add('hide');S.genre=-1;S.preset='default';S.quad='all';S.dongSel=[];S.station=null;S.neigh='';S.neighDongs=null;S.dongAll=false;S.situ='';S.favOnly=false;
+  S.ai=null;S.q='';$('#q').value='';$('#qclear').classList.add('hide');S.genre=-1;S.preset='default';S.quad='all';S.dongSel=[];S.station=null;S.neigh='';S.neighDongs=null;S.dongAll=false;S.situ='';S.favOnly=false;
   S.f={cur:false,book:false,wait:false,nofr:true,priced:false};
   $('#sido').value='';fillSigungu();S.price=0;
   renderNeigh();syncToggles();loadRegion();
 };
 $('#neigh').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  S.ai=null;
   if(b.dataset.k){
     const n=NEIGH.find(x=>x.k===b.dataset.k),on=S.neigh===n.k;
     S.neigh=on?'':n.k;S.station=null;S.dongSel=[];S.situ='';S.favOnly=false;
@@ -1208,6 +1319,7 @@ $('#neigh').addEventListener('click',e=>{
 });
 $('#dongs').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  S.ai=null;
   if(b.dataset.more){S.dongAll=true;buildDongStrip();return}
   const d=b.dataset.d;
   if(!d)S.dongSel=[];else if(S.dongSel.includes(d))S.dongSel=S.dongSel.filter(x=>x!==d);else S.dongSel=S.dongSel.concat([d]);
@@ -1215,13 +1327,14 @@ $('#dongs').addEventListener('click',e=>{
 });
 $('#stations').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  S.ai=null;
   const i=+b.dataset.s;
   S.station=i<0?null:{n:S.stations[i].n,lat:S.stations[i].lat,lon:S.stations[i].lon,lines:S.stations[i].l};
   S.listLimit=40;S.sel=null;buildStationStrip();render();
 });
-$('#genres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.genre=+b.dataset.g;S.listLimit=40;buildGenres();render()});
-$('#priceRow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.price=+b.dataset.p2;S.listLimit=40;buildPriceRow();render()});
-$('#toggles').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;S.f[b.dataset.f]=!S.f[b.dataset.f];b.classList.toggle('on',S.f[b.dataset.f]);S.listLimit=40;render()});
+$('#genres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.ai=null;S.genre=+b.dataset.g;S.listLimit=40;buildGenres();render()});
+$('#priceRow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.ai=null;S.price=+b.dataset.p2;S.listLimit=40;buildPriceRow();render()});
+$('#toggles').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;S.ai=null;S.f[b.dataset.f]=!S.f[b.dataset.f];b.classList.toggle('on',S.f[b.dataset.f]);S.listLimit=40;render()});
 $('#preset').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;S.preset=b.dataset.p;syncToggles();render()});
 $('#quads').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.quad=b.dataset.q;render()});
 
@@ -1319,6 +1432,450 @@ async function boot(){
     if(location.hash==='#map')setView('map');
   }catch(e){console.error(e);$('#notelist').innerHTML='<div class="empty">데이터를 불러오지 못했습니다. 새로고침해 주세요.</div>'}
 }
+/* ---------- AI natural-language recommender (way A: no server, no key) ---------- */
+const SIDO_NAMES=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
+const AI_MOODS=[
+  {id:'nowait',k:'웨이팅 없음',re:/(웨이팅\s*(?:이\s*)?없\S*|대기\s*(?:가\s*)?없\S*|줄\s*(?:이\s*)?없\S*|안\s*기다\S*|바로\s*들어|예약\s*없이)/},
+  {id:'date',k:'분위기·데이트',re:/(데이트|기념일|분위기|조용\S*|소개팅|로맨\S*|프로포즈|접대|생일|특별한\s*날|야경|뷰\s*좋\S*)/},
+  {id:'solo',k:'혼밥·간편',re:/(혼밥|혼자|간편\S*|빠르\S*|빨리|점심\s*간단|1인|일인)/},
+  {id:'local',k:'노포·로컬',re:/(노포|로컬|숨은|숨겨\S*|단골|오래된|전통|현지인|동네\s*맛집)/},
+  {id:'book',k:'예약 가능',re:/(예약|자리\s*(?:를\s*)?잡\S*)/},
+  {id:'value',k:'가성비',re:/(가성비|저렴\S*|싸게|가볍게|합리적|착한\s*가격)/}
+];
+const AI_GENRE_KW=[
+ ['스시오마카세',1],['오마카세',1],['초밥',1],['스시',1],['사시미',1],['라멘',1],['돈카츠',1],['돈까스',1],['우동',1],['소바',1],['일식',1],
+ ['이탈리안',3],['이태리',3],['스테이크',3],['브런치',3],['리조또',3],['파스타',3],['프렌치',3],['프랑스',3],['피자',3],['양식',3],['비스트로',3],['햄버거',3],['버거',3],['샐러드',3],
+ ['마라탕',2],['딤섬',2],['짬뽕',2],['중식',2],['중화',2],['훠궈',2],['탕수육',2],['마라',2],
+ ['쌀국수',4],['베트남',4],['태국',4],['아시안',4],['인도',4],['커리',4],['팟타이',4],
+ ['삼겹살',5],['소고기',5],['한우',5],['곱창',5],['양꼬치',5],['바베큐',5],['숯불',5],['갈비',5],['구이',5],['고기',5],
+ ['해산물',6],['조개',6],['해물',6],['횟집',6],['랍스터',6],['굴',6],
+ ['치킨',7],['닭갈비',7],['삼계탕',7],['닭발',7],['통닭',7],
+ ['베이커리',8],['디저트',8],['카페',8],['커피',8],['케이크',8],['빙수',8],['도넛',8],['마카롱',8],
+ ['이자카야',9],['칵테일',9],['하이볼',9],['와인',9],['포차',9],['호프',9],['맥주',9],['사케',9],['주점',9],['술집',9],['펍',9],
+ ['뷔페',10],['호텔',10],
+ ['분식',0],['김밥',0],['떡볶이',0],['국밥',0],['찌개',0],['백반',0],['한정식',0],['칼국수',0],['냉면',0],['비빔밥',0],['순대',0],['보쌈',0],['족발',0],['감자탕',0],['해장국',0],['한식',0]
+].sort((a,b)=>b[0].length-a[0].length);
+const AI_STOP=['오늘','저녁','점심','아침','밤','뭐','뭘','먹고','먹을','싶어','싶은','싶','곳','집','집에서','맛집','추천','해줘','해주세요','근처','쪽','에서','에는','이','가','은','는','을','를','좀','있는','하는','좋은','좋고','괜찮은','가고','갈','만한','어디','어떤','한끼','한','끼','메뉴','음식','식당','정도','같은','하고','번','내','외','대','둘','같이','저녁에','점심에','좀','골라','골라줘','보여','보여줘','전국','전체','아무데나','아무곳']; 
+const AI_EXAMPLES=['성수 분위기 좋은 파스타 5만원 이하','강남역 혼밥 가성비','을지로 노포 웨이팅 없는 곳','잠실 기념일 예약'];
+const AI_BUCKET_LO=[0,0,10000,30000,60000,100000];
+const AI_BUCKET_REP=[0,8000,20000,45000,80000,150000];
+const AI={gaz:null,gazP:null,stMap:null,cache:{},intent:null,res:null,busy:false,seq:0};
+const aiNorm=s=>(s==null?'':String(s)).replace(/[\u200b\u200c\u200d]/g,'').replace(/\s+/g,' ').trim();
+const aiMoneyTxt=v=>v>=10000&&v%10000===0?(v/10000)+'만원':(v>=1000&&v%1000===0&&v<10000?(v/1000)+'천원':fmt(v)+'원');
+function aiBucketOf(v){for(let i=5;i>=1;i--){if(v>=AI_BUCKET_LO[i])return i}return 1}
+function aiBuckets(p){
+  if(p.bucket)return [p.bucket];
+  if(p.max==null&&p.min==null)return null;
+  const b=[1,2,3,4,5].filter(i=>(p.max==null||AI_BUCKET_REP[i]<=p.max)&&(p.min==null||AI_BUCKET_REP[i]>=p.min));
+  return b.length?b:null;
+}
+function aiParsePrice(text){
+  const p={max:null,min:null,bucket:null,label:'',word:''};
+  let work=text,span=null;
+  const re=/(\d+(?:\.\d+)?)\s*(만\s*원?|천\s*원?|원)\s*(이하|이내|미만|안쪽|정도|대|이상|넘게|넘|부터|초과|위쪽|위)?/;
+  const m=work.match(re);
+  if(m){
+    const v=parseFloat(m[1]),unit=m[2].replace(/\s/g,''),qual=m[3]||'';
+    const won=unit.indexOf('만')===0?v*10000:unit.indexOf('천')===0?v*1000:v;
+    if(!(unit==='원'&&won<1000)){
+      if(/대/.test(qual))p.bucket=aiBucketOf(won);
+      else if(/이상|넘|부터|초과|위/.test(qual))p.min=won;
+      else p.max=won;
+      span=[m.index,m.index+m[0].length];
+      work=work.slice(0,span[0])+' '+work.slice(span[1]);
+    }
+  }
+  if(p.max==null&&p.min==null&&p.bucket==null){
+    if(/(가성비|저렴|싸게|가볍게|합리적|착한\s*가격)/.test(text)){p.max=30000;p.word='가성비'}
+    else if(/(적당한|무난|부담\s*없|중간\s*가격)/.test(text)){p.max=60000;p.word='적당한 가격'}
+    else if(/(고급|파인\s*다이닝|럭셔리|비싼|호화)/.test(text)){p.min=60000;p.word='고급'}
+  }
+  if(p.bucket)p.label=PRICE[p.bucket]+'대';
+  else if(p.min!=null&&p.max!=null)p.label=aiMoneyTxt(p.min)+'~'+aiMoneyTxt(p.max);
+  else if(p.min!=null)p.label=aiMoneyTxt(p.min)+' 이상';
+  else if(p.max!=null)p.label=aiMoneyTxt(p.max)+' 이하';
+  return {p,work};
+}
+function aiLoadGaz(){
+  if(AI.gazP)return AI.gazP;
+  AI.gazP=fetch('data/dongs.json').then(r=>r.ok?r.json():{}).then(j=>{AI.gaz=j||{};return AI.gaz}).catch(()=>{AI.gaz={};return AI.gaz});
+  return AI.gazP;
+}
+function aiStationMap(){
+  if(AI.stMap)return AI.stMap;
+  const regs=[];
+  if(S.index)S.index.sidos.forEach(s=>s.regions.forEach(r=>regs.push({sido:s.name,sg:r.sg,id:r.id,lat:r.lat,lon:r.lon,n:r.n})));
+  AI.stMap=(S.stAll||[]).map(s=>{
+    let best=null,bd=1e9;
+    regs.forEach(r=>{const d=distKm(s.lat,s.lon,r.lat,r.lon);if(d<bd){bd=d;best=r}});
+    return {n:s.n,lat:s.lat,lon:s.lon,l:s.l,r:s.r,sido:best?best.sido:'',sg:best?best.sg:'',rid:best?best.id:'',rn:best?best.n:0};
+  });
+  return AI.stMap;
+}
+function aiRegionHits(text,sido){
+  const out=[];
+  if(!S.index)return out;
+  S.index.sidos.forEach(s=>{
+    if(sido&&s.name!==sido&&!(s.name==='전남광주'&&(sido==='전남'||sido==='광주')))return;
+    s.regions.forEach(r=>{
+      const aliases=[r.sg];
+      const parts=r.sg.split(' ');
+      if(parts.length>1){aliases.push(parts[0],parts[parts.length-1])}
+      else aliases.push(r.sg.replace(/(시|군|구)$/,''));
+      for(const a of aliases){
+        if(a.length>=2&&text.indexOf(a)>=0){out.push({sido:s.name,sg:r.sg,id:r.id,alias:a,n:r.n});break}
+      }
+    });
+  });
+  return out;
+}
+function aiDongHits(text,sido,sg){
+  const g=AI.gaz||{},out=[];
+  for(const d in g){
+    if(text.indexOf(d)<0)continue;
+    g[d].forEach(a=>{
+      if(sido&&a[0]!==sido)return;
+      if(sg&&a[1]!==sg)return;
+      out.push({dong:d,sido:a[0],sg:a[1],id:a[2],n:a[3]});
+    });
+  }
+  out.sort((a,b)=>b.dong.length-a.dong.length||b.n-a.n);
+  return out;
+}
+async function aiParse(raw){
+  const text=aiNorm(raw);
+  await aiLoadGaz();
+  let work=text;
+  const cut=s=>{if(s)work=work.split(s).join(' ')};
+  const it={raw:text,sido:'',sg:'',neigh:'',dongs:[],station:null,genres:[],buckets:null,price:{max:null,min:null,bucket:null,label:''},moods:[],kw:'',tags:[],areaLabel:'전국'};
+  let si=-1,ss='';
+  SIDO_NAMES.forEach(s=>{const i=text.indexOf(s);if(i>=0&&(si<0||i<si||(i===si&&s.length>ss.length))){si=i;ss=s}});
+  if(ss)it.sido=ss;
+  let stations=[];
+  if(S.stAll&&S.stAll.length){
+    aiStationMap().forEach(s=>{
+      if(s.n.length<2)return;
+      if(text.indexOf(s.n+'역')<0)return;
+      if(it.sido&&s.sido!==it.sido)return;
+      stations.push(s);
+    });
+  }
+  const regions=aiRegionHits(text,it.sido);
+  let region=null;
+  if(regions.length){regions.sort((a,b)=>(b.alias.length-a.alias.length)||(b.n-a.n));region=regions[0]}
+  let dongHits=aiDongHits(text,it.sido,region?region.sg:'');
+  if(!dongHits.length&&region)dongHits=aiDongHits(text,it.sido,'');
+  let neigh=null;
+  if(!stations.length){for(const n of NEIGH){if(text.indexOf(n.k)>=0){neigh=n;break}}}
+  const dong=dongHits.length&&(!region||dongHits[0].sg===region.sg||!stations.length)?dongHits[0]:null;
+  if(stations.length){
+    const st=stations.sort((a,b)=>b.r-a.r)[0];
+    it.station=st;it.sido=st.sido;it.sg=st.sg;it.areaLabel=st.n+'역';cut(st.n+'역');cut(st.n);
+  }else if(dong&&(!neigh||dong.dong.length>=neigh.k.length)){
+    it.dongs=[dong.dong];it.sido=dong.sido;it.sg=dong.sg;it.areaLabel=dong.dong;cut(dong.dong);
+  }else if(neigh){
+    it.neigh=neigh.k;it.sido=neigh.sido;it.sg=neigh.sg;it.dongs=neigh.dongs.slice();it.areaLabel=neigh.k;cut(neigh.k);
+  }else if(region){
+    it.sido=region.sido;it.sg=region.sg;it.areaLabel=(region.sido&&region.sido!==region.sg?region.sido+' ':'')+region.sg;cut(region.alias);
+  }else if(it.sido){
+    it.areaLabel=it.sido;cut(it.sido);
+  }
+  if(it.sido)cut(it.sido);
+  const gm=[];
+  AI_GENRE_KW.forEach(([kw,g])=>{
+    const i=work.indexOf(kw);
+    if(i<0)return;
+    gm.push({g,i});
+    work=work.split(kw).join(' ');
+  });
+  gm.sort((a,b)=>a.i-b.i);
+  const seen=new Set();
+  gm.forEach(x=>{if(!seen.has(x.g)){seen.add(x.g);it.genres.push(x.g)}});
+  const pr=aiParsePrice(work);
+  it.price=pr.p;it.buckets=aiBuckets(pr.p);work=pr.work;
+  AI_MOODS.forEach(m=>{if(m.re.test(work)){it.moods.push(m.id);work=work.replace(m.re,' ')}});
+  const toks=work.replace(/[^0-9A-Za-z가-힣\s]/g,' ').split(/\s+/).filter(t=>t.length>=2&&!AI_STOP.includes(t));
+  it.kw=toks.slice(0,2).join(' ').slice(0,12);
+  if(it.station)it.tags.push({id:'station',label:it.station.n+'역'});
+  else if(it.neigh)it.tags.push({id:'region',label:it.neigh});
+  else if(it.dongs.length)it.tags.push({id:'region',label:it.dongs[0]});
+  else if(it.sg)it.tags.push({id:'region',label:it.sg});
+  else if(it.sido)it.tags.push({id:'region',label:it.sido+' 전체'});
+  if(it.genres.length)it.tags.push({id:'genre',label:GENRES[it.genres[0]]});
+  if(it.price.label)it.tags.push({id:'price',label:it.price.label});
+  it.moods.forEach(m=>{const o=AI_MOODS.find(x=>x.id===m);if(o)it.tags.push({id:'mood:'+m,label:o.k})});
+  if(it.kw)it.tags.push({id:'kw',label:'“'+it.kw+'”'});
+  if(!it.tags.length)it.tags.push({id:'region',label:'전국'});
+  it.label=it.areaLabel;
+  return it;
+}
+async function aiPool(it){
+  if(!it.sido)return S.featured||[];
+  const key=it.sido+'|'+(it.sg||'');
+  if(AI.cache[key])return AI.cache[key];
+  let url='';
+  if(it.sg){
+    const s=S.index&&S.index.sidos.find(x=>x.name===it.sido);
+    const r=s&&s.regions.find(x=>x.sg===it.sg);
+    if(!r)return S.featured||[];
+    url='data/'+r.id+'.json';
+  }else{
+    const si=S.sidoIdx&&S.sidoIdx[it.sido];
+    if(!si)return S.featured||[];
+    url='data/'+si.f;
+  }
+  try{
+    const d=await fetch(url).then(r=>r.json());
+    const ks=Object.keys(AI.cache);
+    if(ks.length>=3)delete AI.cache[ks[0]];
+    AI.cache[key]=d;
+    return d;
+  }catch(e){console.error('aiPool',url,e);return S.featured||[]}
+}
+function aiScore(r,it){
+  const f=flagsOf(r);
+  let s=r[9]+Math.min(14,Math.log10(1+r[6])*3.2);
+  if(r[5]>=4.6)s+=7;else if(r[5]>=4.3)s+=4;else if(r[5]>=4.0)s+=2;
+  if(it.moods.includes('date')){if(f.book)s+=10;if(f.mi)s+=8;if(f.bb)s+=6;if(r[9]>=70)s+=6;if(r[7]>=3)s+=4;if([1,3,10].includes(r[1]))s+=5}
+  if(it.moods.includes('solo')){if(r[7]&&r[7]<=2)s+=8;if([0,1,2,4,7].includes(r[1]))s+=5;if(r[6]>1500)s+=3}
+  if(it.moods.includes('local')){const y=r[11]?2026-r[11]:0;s+=y>=20?14:y>=12?9:y>=6?4:0;s-=Math.min(10,r[8]*0.12)}
+  if(it.moods.includes('value')){if(r[7]===1)s+=8;else if(r[7]===2)s+=6}
+  if(it.kw){const k=it.kw;if(r[0].includes(k))s+=18;else if((r[12]||'').includes(k))s+=8;else if((r[2]||'').includes(k)||(r[13]||'').includes(k))s+=5}
+  return s;
+}
+function aiRank(pool,it,st,area){
+  const out=[];
+  for(const r of pool){
+    if(area.station&&distKm(r[3],r[4],area.station.lat,area.station.lon)>R_KM)continue;
+    if(area.dongs&&area.dongs.length){const d=r[2]||'';if(!area.dongs.some(p=>d.startsWith(p)))continue}
+    if(st.genre&&it.genres.length&&r[1]!==it.genres[0])continue;
+    if(st.price&&it.buckets&&it.buckets.length&&!it.buckets.includes(r[7]))continue;
+    if(S.f.nofr&&(r[10]&4))continue;
+    if((((r[10]>>8)&7)>0)&&r[6]===0&&!(r[10]&(16|32|64)))continue;
+    if(!(r[5]>0||r[6]>0||((r[10]>>13)&7)>0||((r[10]>>8)&7)>0||((r[10]>>11)&3)>0))continue;
+    if(st.mood&&it.moods.includes('book')&&!(r[10]&1))continue;
+    if(st.mood&&it.moods.includes('nowait')&&((r[10]&1)||(r[10]&2)))continue;
+    if(st.mood&&it.moods.includes('local')){const y=r[11]?2026-r[11]:0;if(y<10)continue}
+    out.push({r,s:aiScore(r,it)});
+  }
+  out.sort((a,b)=>b.s-a.s||b.r[9]-a.r[9]);
+  const picked=[],cnt={};
+  for(const o of out){
+    if(picked.length>=5)break;
+    if(!it.genres.length&&out.length>=12&&(cnt[o.r[1]]||0)>=2)continue;
+    picked.push(o);cnt[o.r[1]]=(cnt[o.r[1]]||0)+1;
+  }
+  for(const o of out){if(picked.length>=5)break;if(picked.indexOf(o)<0)picked.push(o)}
+  return {list:picked,total:out.length};
+}
+function aiStages(pool,it,area){
+  const stages=[{genre:true,price:true,mood:true},{genre:true,price:false,mood:true},{genre:false,price:true,mood:true},{genre:false,price:false,mood:true},{genre:false,price:false,mood:false}];
+  let best=null;
+  for(const st of stages){
+    const r=aiRank(pool,it,st,area);
+    if(!best||r.total>best.total)best={list:r.list,total:r.total,stage:st};
+    if(r.list.length>=5)break;
+  }
+  return best||{list:[],total:0,stage:{}};
+}
+async function aiSearch(it){
+  const variants=[
+    {station:it.station,dongs:it.dongs.slice(),sido:it.sido,sg:it.sg,level:0},
+    {station:null,dongs:[],sido:it.sido,sg:it.sg,level:1},
+    {station:null,dongs:[],sido:it.sido,sg:'',level:2},
+    {station:null,dongs:[],sido:'',sg:'',level:3}
+  ];
+  let best=null;
+  for(const v of variants){
+    if(v.level===1&&!it.station&&!it.dongs.length)continue;
+    if(v.level===2&&(!it.sido||!it.sg))continue;
+    if(v.level===3&&!it.sido)continue;
+    const pool=await aiPool({sido:v.sido,sg:v.sg});
+    if(!pool||!pool.length)continue;
+    const r=aiStages(pool,it,v);
+    if(!r.list.length)continue;
+    if(!best||r.list.length>best.list.length)best={list:r.list,stage:r.stage,variant:v,total:r.total};
+    if(r.list.length>=5)break;
+  }
+  if(!best)best={list:[],stage:{},variant:null,total:0};
+  return best;
+}
+function aiWhy(r,it,i,used){
+  const f=flagsOf(r),g0=GENRES[r[1]],g=(g0==='기타'?'':g0),dong=r[2]||'',p=r[7]?PRICE[r[7]]:'';
+  const bits=[];
+  if(f.mi>=3)bits.push('미쉐린 '+['','선정','빕','1스타','2스타','3스타'][f.mi]);
+  else if(f.bb>=2)bits.push('블루리본 '+f.bb+'리본');
+  else if(f.cu>=3)bits.push('큐레이션 '+f.cu+'개 리스트');
+  if(r[5]>=4.4)bits.push('평점 '+r[5].toFixed(1));
+  if(r[6]>=200)bits.push('리뷰 '+fmt(r[6])+'건');
+  const desc=[dong,g,p].filter(Boolean).join(' · ');
+  const head=bits.length?bits.join(' · ')+'. ':(desc?desc+'. ':'');
+  const y=r[11]?2026-r[11]:0;
+  const closers=[];
+  if(f.mi>=3)closers.push('한 번은 제대로 가볼 만한 곳입니다.');
+  if(f.bb>=2)closers.push('리본이 붙은 집이라 실패 확률이 낮습니다.');
+  if(f.cu>=2)closers.push('리스트를 만드는 사람들이 반복해 넣은 집입니다.');
+  if(r[6]>=1000)closers.push('리뷰가 많아 대중 검증이 끝난 곳입니다.');
+  if(y>=12)closers.push('오래 자리를 지킨 집이라 기본은 합니다.');
+  if(it.moods.includes('local')&&y>=30)closers.push('30년 넘게 같은 자리를 지킨 노포입니다.');
+  else if(it.moods.includes('local')&&y>=15)closers.push('15년 넘게 단골을 지켜 온 집입니다.');
+  if(f.book)closers.push('예약이 되니 시간 맞춰 잡아 두세요.');
+  else if(f.wait)closers.push('웨이팅을 걸어야 하지만 그만한 집입니다.');
+  if(it.moods.includes('date'))closers.push('저녁 자리로 잡아 두면 무난합니다.');
+  if(it.moods.includes('solo'))closers.push('혼자 들어가도 어색하지 않습니다.');
+  if(r[8]>=50)closers.push('동네에서 이미 인기를 얻은 집입니다.');
+  if(r[12])closers.push('대표 메뉴가 있어 처음 가도 고르기 쉽습니다.');
+  closers.push('감도 '+r[9]+'로 지금 조건의 상위권입니다.');
+  const start=((i||0)+r[0].length)%closers.length;
+  let close=closers[start];
+  for(let k=0;k<closers.length;k++){
+    const c=closers[(start+k)%closers.length];
+    if(!used||!used.has(c)){close=c;if(used)used.add(c);break}
+  }
+  return head+close;
+}
+function aiWidenNote(it,res){
+  const st=res.stage||{},parts=[];
+  if(st.genre===false&&it.genres.length)parts.push('음식 종류');
+  if(st.price===false&&it.buckets&&it.buckets.length)parts.push('예산');
+  if(st.mood===false){
+    const md=[];
+    if(it.moods.includes('book'))md.push('예약');
+    if(it.moods.includes('nowait'))md.push('웨이팅');
+    if(it.moods.includes('local'))md.push('노포');
+    if(md.length)parts.push(md.join('·'));
+  }
+  if(res.variant&&res.variant.level>0)parts.push('동네 범위');
+  return parts;
+}
+function renderAIExamples(){
+  const box=$('#aiChips');if(!box)return;
+  box.innerHTML='<span class="ailab">EXAMPLES</span>'+AI_EXAMPLES.map(x=>'<button type="button" data-ex="'+esc(x)+'">'+esc(x)+'</button>').join('');
+}
+function renderAIPanel(it,res){
+  const p=$('#aiPanel');if(!p)return;
+  const list=(res.list||[]).map(o=>o.r);
+  const st=res.stage||{},rlx={};
+  if(st.price===false&&it.buckets&&it.buckets.length)rlx.price=1;
+  if(st.genre===false&&it.genres.length)rlx.genre=1;
+  if(st.mood===false)it.moods.forEach(m=>{rlx['mood:'+m]=1});
+  if(res.variant&&res.variant.level>0){rlx.region=1;rlx.station=1}
+  const tags=it.tags.map(t=>'<span class="aitag'+(rlx[t.id]?' rlx':'')+'"'+(rlx[t.id]?' title="정확히 맞는 곳이 적어 이 조건은 넓혀서 골랐습니다"':'')+'><b>'+esc(t.label)+'</b><button data-rm="'+esc(t.id)+'" aria-label="이 조건 빼기">×</button></span>').join('');
+  const widen=aiWidenNote(it,res);
+  const scope=(widen.length?'넓힌 조건에서 ':'같은 조건에서 ');
+  const note=(widen.length?widen.join(' · ')+' 조건을 한 단계 넓혀 골랐습니다. ':'')+(res.total>list.length?scope+res.total+'곳이 맞아 상위 '+list.length+'곳만 담았습니다.':'');
+  if(!list.length){
+    p.innerHTML='<div class="aiph"><div><span class="k">AI PICK</span><h2>조건을 조금 바꿔 볼까요</h2><div class="q">“'+esc(it.raw)+'”</div></div><button class="aix" aria-label="닫기">×</button></div>'
+      +'<div class="aitags">'+tags+'</div>'
+      +'<div class="aiempty">이 조건에 맞는 집을 찾지 못했습니다. 지역이나 예산을 조금 넓히거나, 아래 예시로 다시 시도해 보세요.</div>';
+    return;
+  }
+  const used=new Set();
+  const cards=list.map((r,i)=>{
+    const f=flagsOf(r);
+    return '<button class="aicard" data-ai="'+i+'" aria-label="'+esc(r[0])+' 상세 보기">'
+      +thumb(rImg(r),'',r[0])
+      +'<div class="aiin"><div class="nm"><i class="rank">0'+(i+1)+'</i>'+esc(r[0])+'</div>'
+      +'<div class="mt">'+esc((r[2]||'')+' · '+GENRES[r[1]]+' · '+priceTxt(r)+(r[5]?' · ★'+r[5].toFixed(1):''))+'</div>'
+      +'<div class="rs">'+esc(aiWhy(r,it,i,used))+'</div>'
+      +'<div class="sc">감도 '+r[9]+(f.book?' · 예약':f.wait?' · 웨이팅':'')+'</div></div></button>';
+  }).join('');
+  p.innerHTML='<div class="aiph"><div><span class="k">AI PICK · '+list.length+'곳</span><h2>이런 곳은 어떠세요</h2><div class="q">“'+esc(it.raw)+'” — '+esc(it.tags.map(t=>t.label).join(' · '))+'</div></div><button class="aix" aria-label="닫기">×</button></div>'
+    +'<div class="aitags">'+tags+(note?'<span class="ainote">'+esc(note)+'</span>':'')+'</div>'
+    +'<div class="aicards">'+cards+'</div>'
+    +'<div class="aifoot"><span class="note">카드를 누르면 사진·메뉴·예약 링크가 열리고, 지도·리스트·비서 노트도 같은 조건으로 맞춰 두었습니다.</span>'
+    +'<button data-aiview="map">지도에서 보기</button><button data-aiview="list">리스트로 보기</button><button class="dark" data-aiview="reset">조건 초기화</button></div>';
+}
+async function aiSync(it,res){
+  const area=(res&&res.variant)?res.variant:{station:it.station,dongs:it.dongs,sido:it.sido,sg:it.sg};
+  S.favOnly=false;S.situ='';S.neigh='';S.neighDongs=null;S.q='';S.genre=-1;S.price=0;S.dongSel=[];S.ai=null;
+  $('#q').value='';$('#qclear').classList.add('hide');
+  $('#sido').value=area.sido||'';
+  fillSigungu();
+  $('#sigungu').value=area.sg||'';
+  if(it.neigh&&!it.station){const n=NEIGH.find(x=>x.k===it.neigh);if(n)S.neighDongs=n.dongs.slice()}
+  const stg=(res&&res.stage)||{};
+  S.ai={buckets:(stg.price!==false&&it.buckets&&it.buckets.length)?it.buckets:null,
+        moods:(stg.mood!==false)?it.moods.slice():[],label:it.label};
+  await loadRegion(true);
+  if(it.dongs.length&&!it.neigh){
+    const set=new Set();
+    S.all.forEach(r=>{const d=r[2]||'';if(it.dongs.some(p=>d.startsWith(p)))set.add(d)});
+    S.dongSel=[...set];
+  }
+  S.station=it.station?{n:it.station.n,lat:it.station.lat,lon:it.station.lon,lines:it.station.l}:null;
+  if(it.genres.length&&stg.genre!==false)S.genre=it.genres[0];
+  S.sel=(res.list&&res.list.length)?res.list[0].r:null;
+  renderNeigh();renderStrips();
+  if(S.view!=='home')setView('home');else render();
+}
+async function aiRunQuery(raw,opt){
+  if(AI.busy)return;
+  const q=aiNorm(raw);
+  if(!q){toast('먹고 싶은 걸 한 문장으로 적어 주세요');$('#aiq').focus();return}
+  AI.busy=true;$('#aiq').value=q;$('#aigo').disabled=true;$('#aigo').textContent='찾는 중';
+  const p=$('#aiPanel');p.classList.add('on');p.innerHTML='<div class="aibusy">문장에서 지역·음식·가격·분위기를 읽고 있습니다…</div>';
+  try{
+    const it=(opt&&opt.intent)?opt.intent:await aiParse(q);
+    AI.intent=it;
+    const res=await aiSearch(it);
+    AI.res=res;
+    await aiSync(it,res);
+    renderAIPanel(it,res);
+    toast(res.list.length?'AI가 '+res.list.length+'곳을 골랐습니다':'조건을 넓혀 다시 찾았습니다');
+  }catch(e){
+    console.error('aiRun',e);
+    p.innerHTML='<div class="aiempty">추천을 만들지 못했습니다. 잠시 후 다시 시도해 주세요.</div>';
+  }
+  AI.busy=false;$('#aigo').disabled=false;$('#aigo').textContent='추천받기';
+}
+function aiRemoveTag(id){
+  const it=AI.intent;if(!it)return;
+  const c={...it,moods:it.moods.slice(),genres:it.genres.slice(),dongs:it.dongs.slice(),tags:it.tags.filter(t=>t.id!==id)};
+  if(id==='region'){c.neigh='';c.dongs=[];c.sido='';c.sg='';c.station=null;c.areaLabel='전국';c.tags=c.tags.filter(t=>t.id!=='station')}
+  else if(id==='station'){c.station=null}
+  else if(id==='genre'){c.genres=[]}
+  else if(id==='price'){c.price={max:null,min:null,bucket:null,label:''};c.buckets=null}
+  else if(id==='kw'){c.kw=''}
+  else if(id.indexOf('mood:')===0){const m=id.slice(5);c.moods=c.moods.filter(x=>x!==m)}
+  if(!c.genres.length)c.tags=c.tags.filter(t=>t.id!=='genre');
+  if(!c.price.label)c.tags=c.tags.filter(t=>t.id!=='price');
+  AI.intent=c;
+  aiRunQuery(c.raw,{intent:c});
+}
+function aiReset(){
+  S.ai=null;AI.intent=null;AI.res=null;
+  $('#aiq').value='';$('#aiPanel').classList.remove('on');
+  $('#freset').onclick();
+}
+(function aiBind(){
+  renderAIExamples();
+  const form=$('#aiForm');
+  if(form)form.addEventListener('submit',e=>{e.preventDefault();aiRunQuery($('#aiq').value)});
+  const chips=$('#aiChips');
+  if(chips)chips.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;aiRunQuery(b.dataset.ex)});
+  const p=$('#aiPanel');
+  if(p)p.addEventListener('click',e=>{
+    if(e.target.closest('.aix')){p.classList.remove('on');return}
+    const rm=e.target.closest('[data-rm]');
+    if(rm){aiRemoveTag(rm.dataset.rm);return}
+    const card=e.target.closest('.aicard[data-ai]');
+    if(card){
+      const i=+card.dataset.ai,r=AI.res&&AI.res.list[i]?AI.res.list[i].r:null;
+      if(!r)return;
+      if(S.view!=='home')setView('home');
+      select(r,'note');
+      const el=$('#detail');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    const v=e.target.closest('[data-aiview]');
+    if(v){
+      const k=v.dataset.aiview;
+      if(k==='reset')aiReset();
+      else setView(k);
+    }
+  });
+})();
 let rT=null;
 window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(S.view==='home'){renderSummary();drawMap()}},180)});
 window.addEventListener('load',boot);

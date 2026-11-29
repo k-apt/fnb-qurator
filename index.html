@@ -142,10 +142,10 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
 
 /* ---------- right dock ---------- */
 .dock{position:sticky;top:18px;display:flex;flex-direction:column;gap:2px;padding-top:6px}
-.dock button{background:none;border:1px solid var(--line-2);border-bottom:0;width:56px;height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:16px 0 18px;cursor:pointer;color:var(--muted);overflow:visible}
+.dock button{background:none;border:1px solid var(--line-2);border-bottom:0;width:58px;height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:20px 0;cursor:pointer;color:var(--muted);overflow:visible}
 .dock button:last-child{border-bottom:1px solid var(--line-2)}
 .dock button i{font-family:var(--lat);font-style:italic;font-size:11px;color:#A99C82}
-.dock button span{font-family:var(--serif);font-size:12px;writing-mode:vertical-rl;letter-spacing:.1em;line-height:1.3;color:#5C564A;white-space:nowrap}
+.dock button span{font-family:var(--serif);font-size:11.5px;letter-spacing:.04em;line-height:1.3;color:#5C564A;white-space:nowrap;flex:0 0 auto}
 .dock button:hover,.dock button.on{background:var(--navy);border-color:var(--navy);color:#F6EFE2}
 body.sheet-open .dock{position:fixed;right:calc(min(620px,92vw) + 10px);top:50%;transform:translateY(-50%);z-index:62}
 body.sheet-open .dock button{background:var(--paper)}
@@ -537,10 +537,12 @@ function drawMap(){
   ctx.strokeRect(padL+.5,padT+.5,pw-1,ph-1);
 
   /* points */
-  pts=arr.map(r=>{
+  pts=[];
+  arr.forEach(r=>{
     const [x,y]=pos(r);
+    if(x<x0||x>x1||y<y0||y>y1)return;
     const hx=(hash(r[0])%100)/100-.5, hy=(hash(r[0]+'y')%100)/100-.5;
-    return {r,px:X(x)+hx*6,py:Y(y)+hy*9};
+    pts.push({r,px:X(x)+hx*6,py:Y(y)+hy*11});
   });
   /* dots: candidate pool */
   pts.forEach(o=>{

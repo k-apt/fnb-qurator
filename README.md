@@ -64,7 +64,7 @@
 
 부분 재배포(빠른 경로): 바뀐 파일만 `tar czf patchN.tar.gz public/index.html public/og-banner.png`로 묶어 Cloud Shell `~/`에 업로드 → `cd ~ && tar xzf patchN.tar.gz -C site && cd site && firebase deploy --only hosting -P fnb-curator`. Cloud Shell 홈의 `~/site`(158MB 청크 포함)가 유지되므로 전체 재업로드는 필요 없다.
 
-전체 재배포: `tar czf fnb_site_full.tar.gz public firebase.json` (~40MB) → `split -b 8M -d -a 2 fnbdata.part` → Cloud Shell 업로드 메뉴로 part00~04를 하나씩 업로드 → `cat fnbdata.part* > fnbdata.tar.gz && md5sum` 대조 → `rm -rf ~/site/public/data && tar xzf fnbdata.tar.gz -C ~/site && cd ~/site && firebase deploy --only hosting -P fnb-curator`.
+전체 재배포: `tar czf fnb_site_full.tar.gz public firebase.json` (~56MB, public 184MB) → `split -b 8M -d -a 2 fnbdata.part` → Cloud Shell 업로드 메뉴로 part00~06을 하나씩 업로드 → `cat fnbdata.part* > fnbdata.tar.gz && md5sum` 대조 → `rm -rf ~/site/public/data && tar xzf fnbdata.tar.gz -C ~/site && cd ~/site && firebase deploy --only hosting -P fnb-curator`.
 
 
 ## 4-2. GitHub Pages 배포 (2026-11-29 추가)
@@ -215,3 +215,7 @@
 - `qa_v5_2.py` — 1440×900 / 390×844(DPR2). 결과: 3문장 모두 5곳·태그 정확, 조립 칩이 입력창만 채우고 패널은 닫힌 채 유지, 인원·예산 교체, 예시 문장 즉시 실행, `+ 가성비` 재검색 5곳, 포스터 PNG 1080×1350(166KB/146KB)·상세 97KB, 미리보기 오픈·다운로드 1건, 공유 시트 스텁 호출 인자 확인, 미지원 폴백 토스트 문구 확인, 콘솔 에러 0, 가로 오버플로 0.
 - 회귀: `qa_v5.py` 8쿼리(전부 5곳) + `qa_v5_1.py` 로테이션(20곳 중복 0·겹침 0) 통과. 두 스크립트는 v5.2 셀렉터(`#aiChips [data-fill]`, `#aiGuide [data-ex]`)로 갱신.
 - 스크린샷: `qa_shots/v5_2-desktop-specific.png`, `v5_2-mobile-home.png`, `v5_2-mobile-specific.png`, `v5_2-mobile-specific-full.png`, `v5_2-desktop-image.png`, `v5_2-mobile-image.png`, `v5_2-mobile-share.png`, 카드 원본 `v5_2-poster-ai.png`·`v5_2-poster-detail.png`. 결과 JSON `qa_shots/v5_2.json`.
+
+### 9-6. v5.2 배포
+- `cp index.html public/index.html`(MD5 `0f21e352…`) → `main` 푸시(`dd023c6`) → `https://k-apt.github.io/fnb-qurator/` **HTTP 200 · index.html MD5 일치** 확인.
+- `patch6.tar.gz`(1.1MB: index·og-banner·og-banner-matzip·dongs·featured·stats·stations)와 `fnb_site_full.tar.gz`(56MB, public 184MB · 724개 파일, 8MB 분할 시 part00~06) 최신화.

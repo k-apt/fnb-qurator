@@ -295,6 +295,7 @@ body.sheet-open .dock button{background:var(--paper)}
     <div class="crow">
       <div class="selwrap"><select id="sido" aria-label="시도"><option value="">전국</option></select></div>
       <div class="selwrap"><select id="sigungu" aria-label="시군구"><option value="">시·군·구 전체</option></select></div>
+      <div class="selwrap"><select id="price" aria-label="가격대"><option value="0">가격대 전체</option><option value="1">1만 이하</option><option value="2">1~3만</option><option value="3">3~6만</option><option value="4">6~10만</option><option value="5">10만+</option></select></div>
       <input class="search" id="q" placeholder="지역·상호·메뉴 검색" autocomplete="off" aria-label="검색">
       <div class="presets" id="preset">
         <button class="on" data-p="default">대중성 × 감도</button>
@@ -394,7 +395,7 @@ const NEIGH=[
   {k:'종로',sido:'서울',sg:'종로구',dongs:['익선동','관철동','관훈동','인사동','청진동','낙원동']}
 ];
 const S={sido:'',sg:'',dongs:[],q:'',genre:-1,preset:'default',quad:'all',neigh:'',
-  f:{cur:false,book:false,wait:false,nofr:true,priced:false},
+  f:{cur:false,book:false,wait:false,nofr:true,priced:false},price:0,
   index:null,sidoIdx:null,all:[],featured:null,sel:null,listLimit:40,
   sheet:'',course:[],vsA:0,vsB:1,hover:null};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -443,6 +444,7 @@ function baseFiltered(){
   if(S.f.book) a=a.filter(r=>r[10]&1);
   if(S.f.wait) a=a.filter(r=>r[10]&2);
   if(S.f.priced) a=a.filter(r=>r[7]>0);
+  if(S.price>0) a=a.filter(r=>r[7]===S.price);
   if(S.f.cur) a=a.filter(r=>((r[10]>>8)&7)>0||((r[10]>>11)&3)>0||((r[10]>>13)&7)>0);
   if(S.q){const q=S.q.toLowerCase();a=a.filter(r=>r[0].toLowerCase().includes(q)||(r[2]||'').toLowerCase().includes(q)||(r[12]||'').toLowerCase().includes(q))}
   return a;
@@ -857,6 +859,7 @@ function buildGenres(){
 $('#sido').onchange=()=>{S.dongs=[];S.neigh='';$$('#neigh .chip').forEach(x=>x.classList.remove('on'));fillSigungu();loadRegion()};
 $('#sigungu').onchange=()=>{S.dongs=[];S.neigh='';$$('#neigh .chip').forEach(x=>x.classList.remove('on'));loadRegion()};
 $('#q').oninput=e=>{S.q=e.target.value.trim();S.listLimit=40;render()};
+$('#price').onchange=e=>{S.price=+e.target.value;S.listLimit=40;render()};
 $$('#preset button').forEach(b=>b.onclick=()=>{
   $$('#preset button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.preset=b.dataset.p;render();
 });
@@ -865,7 +868,7 @@ $$('#quads .qb').forEach(b=>b.onclick=()=>{$$('#quads .qb').forEach(x=>x.classLi
 $('#reset').onclick=()=>{
   S.q='';$('#q').value='';S.genre=-1;S.preset='default';S.quad='all';S.dongs=[];S.neigh='';
   S.f={cur:false,book:false,wait:false,nofr:true,priced:false};
-  $('#sido').value='';fillSigungu();
+  $('#sido').value='';fillSigungu();S.price=0;$('#price').value='0';
   $$('#preset button').forEach(x=>x.classList.toggle('on',x.dataset.p==='default'));
   $$('#toggles .chip[data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f==='nofr'));
   $$('#quads .qb').forEach(x=>x.classList.toggle('on',x.dataset.q==='all'));

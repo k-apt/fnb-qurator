@@ -161,17 +161,23 @@ a{color:inherit}
 .aifoot button.act{border-color:var(--line-2)}
 .aifoot button.act:hover{border-color:var(--burgundy);color:var(--burgundy)}
 /* image preview + share */
-.shprev{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(14,20,34,.72);padding:18px}
+.shprev{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(14,20,34,.76);padding:12px;-webkit-overflow-scrolling:touch}
 .shprev.on{display:flex}
-.shprev-in{background:var(--paper);border:1px solid var(--line-2);max-width:min(92vw,430px);max-height:92vh;overflow:auto;padding:12px 12px 10px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
-.shprev-in img{display:block;width:100%;height:auto;border:1px solid var(--line)}
-.shprev-hd{padding:10px 2px 0;display:flex;flex-direction:column;gap:3px}
+.shprev-in{background:var(--paper);border:1px solid var(--line-2);max-width:min(94vw,430px);max-height:92vh;overflow:auto;padding:10px 10px 8px;box-shadow:0 18px 50px rgba(0,0,0,.4);-webkit-overflow-scrolling:touch}
+.shprev-tip{background:#F4EAD7;border:1px solid #E0D2B6;color:var(--burgundy);font-size:11.5px;line-height:1.5;padding:8px 10px;margin:0 0 8px;letter-spacing:.01em}
+.shprev-tip b{font-weight:700}
+.shprev-tip .small{display:block;margin-top:3px;color:#8A6A55;font-size:10.5px;font-weight:400}
+.shprev-in img{display:block;width:100%;height:auto;border:1px solid var(--line);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;cursor:default}
+.shprev-hd{padding:9px 2px 0;display:flex;flex-direction:column;gap:3px}
 .shprev-hd b{font-family:var(--serif);font-size:13.5px;font-weight:600}
 .shprev-hd span{font-size:10.5px;color:#8A8272;line-height:1.55}
-.shprev-act{display:flex;gap:6px;margin-top:9px}
-.shprev-act a,.shprev-act button{flex:1 1 0;text-align:center;background:var(--navy);border:1px solid var(--navy);color:#F4EFE4;font-size:11px;padding:6px 8px;text-decoration:none;cursor:pointer;letter-spacing:.03em}
-.shprev-act button{background:var(--paper);border-color:var(--line-2);color:#4A443A}
-.shprev-act button:hover{border-color:var(--burgundy);color:var(--burgundy)}
+.shprev-act{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.shprev-act a,.shprev-act button{flex:1 1 130px;text-align:center;border:1px solid var(--line-2);background:var(--paper);color:#4A443A;font-size:11px;padding:8px 8px;text-decoration:none;cursor:pointer;letter-spacing:.03em;line-height:1.35}
+.shprev-act #shprevShare{background:var(--burgundy);border-color:var(--burgundy);color:#FFF9EE;font-weight:600}
+.shprev-act #shprevShare:hover{background:#5A1723;border-color:#5A1723}
+.shprev-act a:hover,.shprev-act button:hover{border-color:var(--burgundy);color:var(--burgundy)}
+.shprev-act #shprevShare:hover{color:#FFF9EE}
+.shprev-close{display:block;width:100%;margin-top:4px;background:none;border:0;color:#8A8272;font-size:11px;padding:7px;cursor:pointer;letter-spacing:.04em}
 .aibusy{font-size:11px;color:#8A8272;padding:14px 0 4px;letter-spacing:.02em}
 .aiempty{font-size:12px;color:#5C564A;line-height:1.7;padding:12px 0 4px}
 
@@ -1340,17 +1346,66 @@ function canvasToBlobP(c){
     setTimeout(function(){fin(null)},7000);
   });
 }
-function showImgPreview(url,fname){
+function isIOSDevice(){
+  try{
+    const ua=navigator.userAgent||'';
+    if(/iPad|iPhone|iPod/.test(ua))return true;
+    return navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+  }catch(e){return false}
+}
+function canShareFile(file){
+  if(!file||!navigator.share)return false;
+  try{return navigator.canShare?!!navigator.canShare({files:[file]}):true}catch(e){return false}
+}
+function shareImgFile(file){
+  /* 원칙 A: title/text/url 없이 files만 전달해야 iOS Safari 공유 시트에 '이미지 저장'이 뜬다 */
+  if(!canShareFile(file))return false;
+  let p;
+  try{p=navigator.share({files:[file]})}catch(e){return false}
+  if(p&&p.catch)p.catch(function(e){if(e&&e.name!=='AbortError')console.warn('share failed',e)});
+  return true;
+}
+function blobToDataURLP(blob){
+  return new Promise(function(res){
+    try{
+      const fr=new FileReader();
+      let done=false;const fin=v=>{if(done)return;done=true;res(v||'')};
+      fr.onload=function(){fin(String(fr.result||''))};
+      fr.onerror=function(){fin('')};
+      fr.readAsDataURL(blob);
+      setTimeout(function(){fin('')},8000);
+    }catch(e){res('')}
+  });
+}
+function showImgPreview(url,fname,file){
   let el=$('#shprev');
   if(!el){
     el=document.createElement('div');el.id='shprev';el.className='shprev';
-    el.innerHTML='<div class="shprev-in" role="dialog" aria-label="저장용 이미지 미리보기"><img id="shprevImg" alt="맛.zip 카드 미리보기"><div class="shprev-hd"><b>이미지를 만들었습니다</b><span>아이폰은 이미지를 길게 눌러 “사진에 저장”을 누르고, PC는 아래 다운로드를 누르세요.</span></div><div class="shprev-act"><a id="shprevDl" download="matzip-card.png">PNG 다운로드</a><button type="button" data-shprev="close">닫기</button></div></div>';
+    el.innerHTML='<div class="shprev-in" role="dialog" aria-modal="true" aria-label="이미지 저장">'
+      +'<div class="shprev-tip" id="shprevTip">📱 아이폰: 아래 이미지를 길게 눌러 ‘사진 앱에 저장’하세요.<span class="small">사진 앱 → 앨범으로 바로 들어갑니다.</span></div>'
+      +'<img id="shprevImg" alt="맛.zip 카드 이미지">'
+      +'<div class="shprev-hd"><b>이미지를 만들었습니다</b><span>위 이미지를 길게 눌러 ‘사진 앱에 저장’하세요 · 아래 버튼도 같은 이미지입니다.</span></div>'
+      +'<div class="shprev-act"><button type="button" id="shprevShare">📤 공유 시트로 이미지 저장</button><a id="shprevDl" download="matzip-card.png">💾 파일로 다운로드</a></div>'
+      +'<button type="button" class="shprev-close" data-shprev="close">닫기</button>'
+      +'</div>';
     document.body.appendChild(el);
     el.addEventListener('click',function(e){if(e.target===el||e.target.closest('[data-shprev]'))el.classList.remove('on')});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')el.classList.remove('on')});
   }
-  $('#shprevImg').src=url;
+  const ios=isIOSDevice();
+  const tip=$('#shprevTip');
+  if(tip)tip.innerHTML=ios
+    ? '📱 아이폰: 아래 이미지를 길게 눌러 ‘사진 앱에 저장’하세요.<span class="small">사진 앱 → 앨범으로 바로 들어갑니다.</span>'
+    : '💻 PC: 아래 ‘파일로 다운로드’를 누르면 됩니다.<span class="small">아이폰에서는 아래 이미지를 길게 눌러 ‘사진 앱에 저장’하세요.</span>';
+  const im=$('#shprevImg');im.src=url;
   const dl=$('#shprevDl');dl.href=url;dl.setAttribute('download',fname||'matzip-card.png');
+  const sh=$('#shprevShare');
+  const can=canShareFile(file);
+  sh.style.display=can?'':'none';
+  sh.onclick=function(){if(!shareImgFile(file))toast('이 브라우저에서는 공유 시트를 쓸 수 없습니다 · 이미지를 길게 눌러 저장하세요')};
+  const box=el.querySelector('.shprev-in');if(box)box.scrollTop=0;
   el.classList.add('on');
+  return el;
 }
 async function saveShareImage(scope){
   const model=posterModel(scope);
@@ -1371,18 +1426,15 @@ async function saveShareImage(scope){
   const fname='matzip-'+model.fileTag+'-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'.png';
   let file=null;
   try{file=new File([blob],fname,{type:'image/png'})}catch(e){file=null}
-  if(file&&navigator.canShare){
-    let ok=false;try{ok=navigator.canShare({files:[file]})}catch(e){ok=false}
-    if(ok){
-      try{await navigator.share({files:[file],title:model.title});toast('공유 시트에서 사진으로 저장하세요');return}
-      catch(e){if(e&&e.name==='AbortError')return}
-    }
-  }
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(url)},120000);
-  showImgPreview(url,fname);
-  toast('PNG 카드를 만들었습니다 · 미리보기에서 저장하세요');
+  /* 원칙 B: 자동 다운로드(파일 앱行) 없이 고해상도 미리보기 모달을 먼저 띄운다 */
+  let url='';
+  try{url=await blobToDataURLP(blob)}catch(e){url=''}
+  let objUrl='';
+  if(!url){try{objUrl=URL.createObjectURL(blob);url=objUrl}catch(e){url=''}}
+  if(!url){toast('이미지를 만들지 못했습니다 · 잠시 후 다시 시도해 주세요');return}
+  showImgPreview(url,fname,file);
+  toast('이미지 준비 완료 · 길게 눌러 사진 앱에 저장하세요');
+  setTimeout(function(){if(objUrl)URL.revokeObjectURL(objUrl)},600000);
 }
 function shareScope(el){
   if(el&&el.closest('#aiPanel'))return 'ai';

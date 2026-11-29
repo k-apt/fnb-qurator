@@ -7,12 +7,12 @@ import json, glob, os, shutil
 from collections import defaultdict
 
 ROOT = '/workspace/fnb-curator'
-tg = json.load(open(f'{ROOT}/work/pt2_targets.json'))
+tg = json.load(open(os.environ.get('TG') or f'{ROOT}/work/pt2_targets.json'))
 
 ok = {}
 key_used = {}
 sha_used = {}
-for line in open(f'{ROOT}/work/pt2_raw.jsonl'):
+for line in open(os.environ.get('RAWF') or f'{ROOT}/work/pt2_raw.jsonl'):
     try:
         o = json.loads(line)
     except Exception:

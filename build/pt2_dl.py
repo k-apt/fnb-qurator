@@ -19,7 +19,7 @@ PUBDIR = f'{ROOT}/public/img'
 RAW = f'{ROOT}/work/pt2_raw.jsonl'
 os.makedirs(IMGDIR, exist_ok=True)
 os.makedirs(PUBDIR, exist_ok=True)
-tg = json.load(open(f'{ROOT}/work/pt2_targets.json'))
+tg = json.load(open(os.environ.get('TG') or f'{ROOT}/work/pt2_targets.json'))
 
 # 기존 이미지 sha (공용 로고 재사용 차단)
 known_sha = set()
@@ -96,7 +96,8 @@ def save(im, key, **meta):
 
 def one(p):
     t = tg[p['tid']]
-    key0 = p['pid'] if p['kind'] == 'nv' else ('d2' if p['kind'] == 'dc' else 'k2') + str(p['tid'])
+    pfx = os.environ.get('KEYPFX', '')
+    key0 = p['pid'] if p['kind'] == 'nv' else ('d2' if p['kind'] == 'dc' else 'k2') + pfx + str(p['tid'])
     fp = f'{IMGDIR}/{key0}.webp'
     if os.path.exists(fp):
         data = open(fp, 'rb').read()
@@ -133,7 +134,7 @@ def one(p):
             break
         return dict(p, key=key, err='reject:' + ','.join(sorted(set(tried)))[:60])
 
-    key = ('d2' if p['kind'] == 'dc' else 'k2') + str(p['tid'])
+    key = ('d2' if p['kind'] == 'dc' else 'k2') + os.environ.get('KEYPFX', '') + str(p['tid'])
     url = p['img']
     if any(b in p['img'].lower() for b in BAD + ('dcicons', 'icon/', '/icon')):
         return dict(p, key=key, err='placeholder url')

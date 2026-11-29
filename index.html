@@ -120,7 +120,7 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
 #tip b{display:block;font-family:var(--serif);font-size:12.5px;font-weight:600;margin-bottom:2px}
 
 /* ---------- notes column ---------- */
-.notes{min-width:0;border-left:1px solid var(--line);padding-left:24px;padding-bottom:20px}
+.notes{min-width:0;border-left:1px solid var(--line);padding-left:24px;padding-right:16px;padding-bottom:20px}
 .nhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .nhead .k{font-size:9.5px;letter-spacing:.22em;color:var(--faint);font-weight:600;display:block;margin-bottom:5px}
 .nhead h2{font-family:var(--serif);font-size:19px;margin:0;font-weight:400}
@@ -139,6 +139,31 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
 .nsig{font-size:10.5px;color:#8A6A55;margin-top:5px;letter-spacing:.01em}
 .nnote{font-size:11.8px;color:#4A443A;margin-top:5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nmore{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;font-size:11.5px;color:var(--burgundy);cursor:pointer;letter-spacing:.06em;text-align:left}
+
+/* ---------- thumbs ---------- */
+.thumb{position:relative;display:block;overflow:hidden;background:#EDE6D7;flex:0 0 auto}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.97);position:relative;z-index:1}
+.thumb i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:normal;color:#B9AD97;font-size:14px;letter-spacing:.02em}
+.nrow{display:flex;gap:11px;align-items:flex-start}
+.nmain{flex:1;min-width:0}
+.ncard .thumb{width:64px;height:64px;border:1px solid #E7DFCF}
+.ncard.on .thumb{border-color:#E0D3BB}
+.dcover{display:block;width:100%;height:206px;border:1px solid var(--line);margin-top:13px}
+.dgal{display:grid;grid-template-columns:1.6fr 1fr;gap:6px;margin-top:13px}
+.dgal .thumb{height:206px;border:1px solid var(--line)}
+.dgal2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.dgal2 .thumb{height:92px;border:1px solid var(--line)}
+.dcap{font-size:9.5px;letter-spacing:.14em;color:var(--faint);margin-top:6px}
+.cmpc .cimg{width:100%;height:118px;border:1px solid var(--line);margin-bottom:9px}
+.cstep .crow2{display:flex;gap:12px;align-items:flex-start;margin-top:2px}
+.cstep .crow2 .thumb{width:62px;height:62px;border:1px solid var(--line)}
+.cstep .crow2 .cin{flex:1;min-width:0}
+.lrow .lname{display:flex;gap:9px;align-items:center;min-width:0}
+.lrow .thumb{width:34px;height:34px;border:1px solid var(--line)}
+.lrow .lname>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip .chip em{font-style:normal;font-size:9.5px;color:#A79F90;margin-left:4px;letter-spacing:.02em}
+.strip.off{display:none}
+.strip .chip.on em{color:#B08A66}
 
 /* ---------- right dock ---------- */
 .dock{position:sticky;top:18px;display:flex;flex-direction:column;gap:2px;padding-top:6px}
@@ -166,7 +191,7 @@ body.sheet-open .dock button{background:var(--paper)}
 .dfoot{display:none}
 
 /* list */
-.lrow{display:grid;grid-template-columns:1.45fr 1fr .85fr .55fr .7fr;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px;cursor:pointer}
+.lrow{display:grid;grid-template-columns:1.75fr 1fr .8fr .5fr .7fr;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px;cursor:pointer}
 .lrow:hover{background:#FCF7ED}
 .lrow.h{border-bottom:1px solid var(--line-2);font-size:9.5px;letter-spacing:.16em;color:var(--faint);cursor:default;padding-bottom:6px}
 .lrow .rn{font-family:var(--serif);font-size:14.5px;font-weight:600;line-height:1.35}
@@ -222,7 +247,8 @@ body.sheet-open .dock button{background:var(--paper)}
   .topbar{padding:11px 16px}
   .brand{font-size:19px;letter-spacing:.26em}
   .brand small{font-size:8px;letter-spacing:.2em}
-  .topright{font-size:9px}
+  .topright{font-size:9px;max-width:52%;line-height:1.45}
+  .brand small{display:none}
   .hero{height:148px}
   .hero-in{padding:0 18px 16px}
   .hero h1{font-size:21px;line-height:1.32}
@@ -242,7 +268,7 @@ body.sheet-open .dock button{background:var(--paper)}
   .chip.tog{font-size:11px;margin-right:12px}
   .stage{grid-template-columns:1fr;padding:16px 16px 96px;display:block}
   .mapcol{padding-right:0}
-  .notes{border-left:0;border-top:1px solid var(--line);padding-left:0;margin-top:22px;padding-top:0}
+  .notes{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-right:0;margin-top:22px;padding-top:0}
   .maphd h2{font-size:17px}
   .detail .dn{font-size:19px}
   .detail .drow{font-size:10.5px}
@@ -304,6 +330,8 @@ body.sheet-open .dock button{background:var(--paper)}
       </div>
     </div>
     <div class="strip" id="neigh"><span class="lab">권역</span></div>
+    <div class="strip off" id="dongs"><span class="lab">동</span></div>
+    <div class="strip off" id="stations"><span class="lab">역</span></div>
     <div class="strip" id="genres"><span class="lab">장르</span></div>
     <div class="crow" style="padding-top:2px">
       <div class="strip" id="toggles" style="border-top:0;margin-top:0;padding-top:6px">
@@ -367,6 +395,7 @@ body.sheet-open .dock button{background:var(--paper)}
 </main>
 
 <footer class="foot">
+  <b>이미지</b> — 다이닝코드·카카오맵 등록 사진을 매장 단위로 붙였습니다(동일 상호·반경 150m 내 매칭). 사진이 없는 매장은 첫 글자 모노그램으로 대체됩니다.<br>
   <b>MÉNU 데이터 노트</b> — 카카오맵 요식업 612,056 · 네이버플레이스 846,583 · 다이닝코드 621,521 · 캐치테이블 11,889 · 테이블링 4,699 · 큐레이션 61,897 · 미쉐린 2026 244 · 블루리본 164 · 공정위 프랜차이즈 9,779 브랜드를 상호·좌표 기준으로 결합했습니다.<br>
   가격대는 캐치테이블·테이블링·네이버 결제 데이터가 있는 14,036곳의 실측값을 쓰고, 나머지는 장르별 중앙값으로 추정합니다. 업력은 지방행정 인허가 개업일 기준입니다. 평점·리뷰는 플랫폼 공개값의 합산입니다.
 </footer>
@@ -394,7 +423,7 @@ const NEIGH=[
   {k:'홍대',sido:'서울',sg:'마포구',dongs:['서교동','동교동','합정동','연남동','상수동']},
   {k:'종로',sido:'서울',sg:'종로구',dongs:['익선동','관철동','관훈동','인사동','청진동','낙원동']}
 ];
-const S={sido:'',sg:'',dongs:[],q:'',genre:-1,preset:'default',quad:'all',neigh:'',
+const S={sido:'',sg:'',dongs:[],dongSel:[],station:null,stations:[],stAll:null,dongAll:false,q:'',genre:-1,preset:'default',quad:'all',neigh:'',
   f:{cur:false,book:false,wait:false,nofr:true,priced:false},price:0,
   index:null,sidoIdx:null,all:[],featured:null,sel:null,listLimit:40,
   sheet:'',course:[],vsA:0,vsB:1,hover:null};
@@ -436,9 +465,13 @@ function sigFor(r){
 const sigText=r=>sigFor(r).slice(0,4).join(' · ');
 
 /* ---------- filters ---------- */
+const R_KM=0.72;
+function distKm(la1,lo1,la2,lo2){const d1=(la2-la1)*Math.PI/180,d2=(lo2-lo1)*Math.PI/180;const x=Math.sin(d1/2)**2+Math.cos(la1*Math.PI/180)*Math.cos(la2*Math.PI/180)*Math.sin(d2/2)**2;return 2*6371*Math.asin(Math.sqrt(x))}
+function stationDist(r){return S.station?distKm(r[3],r[4],S.station.lat,S.station.lon):null}
 function baseFiltered(){
   let a=S.all;
-  if(S.dongs.length) a=a.filter(r=>S.dongs.some(d=>(r[2]||'').startsWith(d)));
+  if(S.dongSel.length) a=a.filter(r=>S.dongSel.includes(r[2]));
+  if(S.station) a=a.filter(r=>stationDist(r)<=R_KM);
   if(S.genre>=0) a=a.filter(r=>r[1]===S.genre);
   if(S.f.nofr) a=a.filter(r=>!(r[10]&4));
   if(S.f.book) a=a.filter(r=>r[10]&1);
@@ -607,12 +640,15 @@ function renderDetail(){
     return;
   }
   const sig=sigFor(r);
+  const ns=nearestStation(r);
+  const stTxt=ns?(ns.s.n+'역 '+(ns.d<1?Math.max(10,Math.round(ns.d*1000/10)*10)+'m':ns.d.toFixed(1)+'km')):'';
   $('#detail').innerHTML=`<div class="dk">SELECTED ${r[5]?'· ★ '+r[5].toFixed(1):''}${r[6]?' · '+fmt(r[6])+' 리뷰':''}</div>
     <div class="dn">${esc(r[0])}</div>
-    <div class="dm">${esc(r[2]||'')} ${r[2]?'· ':''}${GENRES[r[1]]} · ${priceLabel(r[7])}${r[11]?' · '+(2026-r[11])+'년차':''}${r[13]?' · '+esc(r[13]):''}</div>
+    <div class="dm">${esc(r[2]||'')} ${r[2]?'· ':''}${GENRES[r[1]]} · ${priceLabel(r[7])}${r[11]?' · '+(2026-r[11])+'년차':''}${stTxt?' · '+esc(stTxt):''}</div>
+    ${rCover(r)?(r[16]?`<div class="dgal">${thumb(rCover(r),'','')}${thumb(r[16],'','')}</div>`:`<span class="thumb dcover"><img src="${esc(rCover(r))}" alt="${esc(r[0])}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'"><i>${esc(r[0].slice(0,1))}</i></span>`):''}
     <div class="dnote">${noteFor(r)}</div>
     <div class="drow">${sig.length?sig.map(t=>`<span>${t}</span>`).join(''):'<span>별도 큐레이션 신호 없음</span>'}</div>
-    ${r[12]?`<div class="dmenu">대표 ${esc(r[12])}</div>`:''}`;
+    ${r[12]?`<div class="dmenu">대표 메뉴 — ${esc(r[12])}</div>`:''}`;
 }
 function renderNotes(){
   const arr=ranked();
@@ -624,10 +660,13 @@ function renderNotes(){
   if(!list.length){box.innerHTML='<div class="empty">이 조건에 맞는 집이 없습니다.<br>조건을 조금 넓혀 보세요.</div>';return}
   box.innerHTML=list.map((r,i)=>{
     return `<button class="ncard ${S.sel===r?'on':''}" data-i="${S.all.indexOf(r)}">
+      <div class="nrow">${thumb(rImg(r),'',r[0])}
+      <div class="nmain">
       <div class="ntop"><div><div class="nnum">${String(i+1).padStart(2,'0')}</div><div class="nname">${esc(r[0])}</div></div>
       <div class="nrate">${r[5]?r[5].toFixed(1):'—'}${r[6]?`<small>· ${fmt(r[6])}</small>`:''}</div></div>
       <div class="nmeta">${esc(r[2]||'')} ${r[2]?'· ':''}${GENRES[r[1]]} · ${priceLabel(r[7])}${r[11]?' · '+(2026-r[11])+'년차':''}</div>
       <div class="nsig">${sigText(r)||'—'}</div>
+      </div></div>
       <div class="nnote">${noteFor(r)}</div>
     </button>`}).join('');
   [...box.querySelectorAll('.ncard')].forEach(el=>el.onclick=()=>{
@@ -672,7 +711,7 @@ function renderList(arr){
   const rows=arr.slice(0,S.listLimit);
   $('#dbody').innerHTML=`<div class="lrow h"><div>상호</div><div>동</div><div class="hide2">장르</div><div>평점</div><div>리뷰</div></div>`+
     (rows.map(r=>`<div class="lrow" data-i="${S.all.indexOf(r)}">
-      <div><div class="rn">${esc(r[0])}</div><div class="sg">${sigText(r).split(' · ')[0]||''}</div></div>
+      <div class="lname">${thumb(rImg(r),'',r[0])}<span><span class="rn">${esc(r[0])}</span><br><span class="sg">${sigText(r).split(' · ')[0]||''}</span></span></div>
       <div>${esc(r[2]||'—')}</div><div class="hide2">${GENRES[r[1]]}</div>
       <div class="rr">${r[5]?r[5].toFixed(1):'—'}</div><div>${r[6]?fmt(r[6]):'—'}</div></div>`).join('')||'<div class="empty">결과가 없습니다.</div>')+
     (arr.length>S.listLimit?`<button class="more" id="moreBtn">더 보기 +40</button>`:'');
@@ -694,6 +733,7 @@ function cmpCard(r,side){
   const revScore=Math.min(100,(Math.log10(1+r[6])/4)*100);
   return `<div class="cmpc ${side}">
     <div class="clab">${side==='a'?'A':'B'}</div>
+    ${thumb(rImg(r),'cimg',r[0])}
     <div class="cname">${esc(r[0])}</div>
     <div class="cmeta">${esc(r[2]||'')} ${r[2]?'· ':''}${GENRES[r[1]]} · ${priceLabel(r[7])}${years!=null?' · '+years+'년차':''}</div>
     <div class="cnote">${noteFor(r)}</div>
@@ -745,9 +785,10 @@ function renderCourse(arr){
   let out='',walk=0;
   S.course.forEach((r,i)=>{
     if(i>0)walk+=hav(S.course[i-1],r);
-    out+=`<div class="cstep"><div class="st">${labels[i]}</div><h3>${esc(r[0])}</h3>
+    out+=`<div class="cstep"><div class="st">${labels[i]}</div>
+      <div class="crow2">${thumb(rImg(r),'',r[0])}<div class="cin"><h3>${esc(r[0])}</h3>
       <div class="cm">${esc(r[2]||'')} ${r[2]?'· ':''}${GENRES[r[1]]} · ${priceLabel(r[7])} · ${esc(sigText(r)||'')}</div>
-      <div class="cn">${noteFor(r)}</div>
+      <div class="cn">${noteFor(r)}</div></div></div>
       <div class="cr"><div class="cs">${r[5]?r[5].toFixed(1):'—'}${r[6]?' · '+fmt(r[6]):''}</div><button data-swap="${i}">다른 곳으로</button></div>
       ${i<S.course.length-1?`<div class="carrow">↓ 도보 ${distTxt(hav(r,S.course[i+1]))}</div>`:''}</div>`;
   });
@@ -763,7 +804,18 @@ function renderCourse(arr){
 function scopeLabel(){
   const sido=$('#sido')?$('#sido').value:'', sg=$('#sigungu')?$('#sigungu').value:'';
   if(!sido) return '전국 큐레이션 '+fmt(S.all.length)+'선';
-  return sido+(sg?' '+sg:' 전체')+(S.dongs.length?' · '+S.dongs.join('·'):'');
+  let s=sido+(sg?' '+sg:' 전체');
+  if(S.dongSel.length) s+=' · '+S.dongSel.slice(0,3).join('·')+(S.dongSel.length>3?' 외 '+(S.dongSel.length-3):'');
+  if(S.station) s+=' · '+S.station.n+'역 '+Math.round(R_KM*1000)+'m';
+  return s;
+}
+function scopeShort(){
+  const sido=$('#sido')?$('#sido').value:'', sg=$('#sigungu')?$('#sigungu').value:'';
+  if(!sido) return '전국 큐레이션';
+  let s=sg||sido;
+  if(S.dongSel.length) s+=' '+S.dongSel[0]+(S.dongSel.length>1?' 외 '+(S.dongSel.length-1):'');
+  if(S.station) s+=' · '+S.station.n+'역';
+  return s;
 }
 function renderSummary(){
   const arr=filtered();
@@ -771,7 +823,7 @@ function renderSummary(){
   $('#mapTitle').textContent=S.preset==='budget'?'가격 × 감도':S.preset==='tenure'?'업력 × 인기':'대중성 × 감도';
   $('#axX').textContent=S.preset==='budget'?'← 1인 가격대 (왼쪽이 저렴)':S.preset==='tenure'?'← 개업 연차 (왼쪽이 신규)':'← 리뷰 적음 · 대중성 · 많음 →';
   $('#axY').textContent=S.preset==='budget'?'↑ 감도·큐레이션':S.preset==='tenure'?'↑ 리뷰·인기':'↑ 감도·큐레이션';
-  $('#topScope').textContent=scopeLabel()+' · '+['대중성 × 감도','예산 × 감도','업력 × 인기'][S.preset==='budget'?1:S.preset==='tenure'?2:0];
+  $('#topScope').textContent=scopeShort()+' · '+['대중성 × 감도','예산 × 감도','업력 × 인기'][S.preset==='budget'?1:S.preset==='tenure'?2:0];
 }
 function render(){renderSummary();drawMap();renderNotes();renderDetail();if(S.sheet)renderSheet();}
 
@@ -782,13 +834,14 @@ async function boot(){
       fetch('data/index.json').then(r=>r.json()),
       fetch('data/stats.json').then(r=>r.json()),
       fetch('data/featured.json').then(r=>r.json()),
+      fetch('data/stations.json').then(r=>r.json()).then(j=>{S.stAll=j}).catch(()=>null),
       fetch('data/sido_index.json').then(r=>r.json()).then(j=>{S.sidoIdx=j}).catch(()=>null)
     ]);
     S.index=idx;
     S.featured=feat.map(f=>[f.n,f.g,f.dong,f.lat,f.lon,f.r,f.rc,f.p,f.pop,f.sens,
       (f.bk?1:0)|(f.wt?2:0)|(f.mi?8:0)|(f.bb?16:0)|(f.cu?32:0)|(f.ct?64:0)|(f.tb?128:0)|
       (Math.min(f.mi,5)<<8)|(Math.min(f.bb,3)<<11)|(Math.min(f.cu,7)<<13),
-      0,f.menu,f.addr]);
+      0,f.menu,f.addr,f.img||'',f.ib||'',(f.gal&&f.gal[0])||'']);
     S.all=S.featured;
     computeStats();
     $('#hTotal').textContent=fmt(idx.total); $('#topCount').textContent='전국 '+fmt(idx.total)+'곳';
@@ -813,9 +866,9 @@ function fillSigungu(){
     });
   }
 }
-async function loadRegion(){
+async function loadRegion(keepDong){
   const sido=$('#sido').value, sg=$('#sigungu').value;
-  if(!sido){S.all=S.featured||[];S.sel=null;computeStats();render();return}
+  if(!sido){S.all=S.featured||[];S.sel=null;if(!keepDong){S.dongSel=[];S.station=null;S.neighDongs=null}computeStats();syncStrips();render();return}
   showLoad(true);
   try{
     let raw=[];
@@ -826,14 +879,93 @@ async function loadRegion(){
       const si=S.sidoIdx&&S.sidoIdx[sido];
       if(si){raw=await fetch('data/'+si.f).then(r=>r.json())}
     }
-    S.all=raw; S.sel=null; S.listLimit=40; S.course=[]; computeStats();
-    render();
-  }catch(e){console.error(e);S.all=[];render()}
+    S.all=raw; S.sel=null; S.listLimit=40; S.course=[];
+    if(!keepDong){S.dongSel=[];S.station=null;S.neighDongs=null}
+    else if(S.neighDongs&&S.neighDongs.length){
+      const set=new Set();
+      S.all.forEach(r=>{const d=r[2]||'';if(S.neighDongs.some(p=>d.startsWith(p)))set.add(d)});
+      S.dongSel=[...set];
+    }
+    computeStats(); syncStrips(); render();
+  }catch(e){console.error(e);S.all=[];syncStrips();render()}
   showLoad(false);
 }
 function showLoad(on){$('#loader').classList.toggle('on',!!on)}
 
 /* ---------- controls ---------- */
+/* ---------- thumbs ---------- */
+function thumb(url,cls,label){
+  const ch=esc((label||'·').trim().slice(0,1)||'·');
+  if(!url) return `<span class="thumb ${cls} none"><i>${ch}</i></span>`;
+  return `<span class="thumb ${cls}"><img src="${esc(url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'"><i>${ch}</i></span>`;
+}
+const rImg=r=>r&&r[14]||'';
+const rCover=r=>r&&r[15]||r&&r[14]||'';
+
+/* ---------- dong / station strips ---------- */
+function syncStrips(){buildDongStrip();buildStationStrip();}
+function buildDongStrip(){
+  const box=$('#dongs');
+  if(!S.all.length){box.classList.add('off');box.innerHTML='<span class="lab">동</span>';return}
+  const cnt=new Map();
+  S.all.forEach(r=>{const d=r[2]||'';if(d)cnt.set(d,(cnt.get(d)||0)+1)});
+  if(cnt.size<2){box.classList.add('off');box.innerHTML='<span class="lab">동</span>';return}
+  const items=[...cnt.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  const sel=new Set(S.dongSel);
+  const limit=S.dongAll?items.length:24;
+  let parts=items.slice(0,limit);
+  const seen=new Set(parts.map(p=>p[0]));
+  items.forEach(p=>{if(sel.has(p[0])&&!seen.has(p[0]))parts.push(p)});
+  box.classList.remove('off');
+  let html='<span class="lab">동 洞</span><button class="chip '+(!sel.size?'on':'')+'" data-d="">전체</button>';
+  html+=parts.map(([d,c])=>`<button class="chip ${sel.has(d)?'on':''}" data-d="${esc(d)}">${esc(d)}<em>${fmt(c)}</em></button>`).join('');
+  if(items.length>limit) html+=`<button class="chip" data-more="1" style="color:#8A8272">＋${fmt(items.length-limit)}</button>`;
+  box.innerHTML=html;
+  [...box.querySelectorAll('.chip')].forEach(b=>b.onclick=()=>{
+    if(b.dataset.more){S.dongAll=true;buildDongStrip();return}
+    const d=b.dataset.d;
+    if(!d){S.dongSel=[]}else if(S.dongSel.includes(d)){S.dongSel=S.dongSel.filter(x=>x!==d)}
+    else{S.dongSel=S.dongSel.concat([d])}
+    S.listLimit=40;S.sel=null;buildDongStrip();render();
+  });
+}
+function stationCounts(list){
+  return list.map(s=>{
+    let n=0;
+    for(let i=0;i<S.all.length;i++){const r=S.all[i];if(distKm(r[3],r[4],s.lat,s.lon)<=R_KM)n++}
+    return {n:s.n,lat:s.lat,lon:s.lon,l:s.l,r:s.r,c:n};
+  }).filter(s=>s.c>=2).sort((a,b)=>b.c-a.c);
+}
+function buildStationStrip(){
+  const box=$('#stations');
+  if(!S.stAll||!S.all.length||!$('#sido').value){box.classList.add('off');box.innerHTML='<span class="lab">역</span>';S.stations=[];return}
+  let la0=99,la1=-99,lo0=999,lo1=-999;
+  for(let i=0;i<S.all.length;i++){const r=S.all[i];if(r[3]<la0)la0=r[3];if(r[3]>la1)la1=r[3];if(r[4]<lo0)lo0=r[4];if(r[4]>lo1)lo1=r[4]}
+  const cand=S.stAll.filter(s=>s.lat>=la0-0.012&&s.lat<=la1+0.012&&s.lon>=lo0-0.012&&s.lon<=lo1+0.012);
+  if(!cand.length){box.classList.add('off');box.innerHTML='<span class="lab">역</span>';S.stations=[];return}
+  const all=stationCounts(cand);
+  if(!all.length){box.classList.add('off');box.innerHTML='<span class="lab">역</span>';S.stations=[];return}
+  let top=all.slice(0,18);
+  if(S.station&&!top.some(s=>s.n===S.station.n)){const cur=all.find(s=>s.n===S.station.n);if(cur)top=[cur].concat(top)}
+  S.stations=top;
+  box.classList.remove('off');
+  let html='<span class="lab">역 驛</span><button class="chip '+(!S.station?'on':'')+'" data-s="-1">전체</button>';
+  html+=top.map((s,i)=>`<button class="chip ${S.station&&S.station.n===s.n?'on':''}" data-s="${i}">${esc(s.n)}<em>${fmt(s.c)}</em></button>`).join('');
+  html+=`<span style="flex:0 0 auto;font-size:10px;color:#A79F90;margin-left:6px;letter-spacing:.02em">반경 ${Math.round(R_KM*1000)}m</span>`;
+  box.innerHTML=html;
+  [...box.querySelectorAll('.chip')].forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.s;
+    S.station=i<0?null:{n:S.stations[i].n,lat:S.stations[i].lat,lon:S.stations[i].lon,lines:S.stations[i].l};
+    S.listLimit=40;S.sel=null;buildStationStrip();render();
+  });
+}
+function nearestStation(r){
+  if(!S.stAll||!S.stAll.length)return null;
+  let best=null,bd=9;
+  for(const s of S.stAll){const d=distKm(r[3],r[4],s.lat,s.lon);if(d<bd){bd=d;best=s}}
+  return best?{s:best,d:bd}:null;
+}
+
 function buildNeigh(){
   const box=$('#neigh');
   box.innerHTML='<span class="lab">권역</span>'+NEIGH.map(n=>`<button class="chip" data-k="${n.k}">${n.k}</button>`).join('');
@@ -841,11 +973,11 @@ function buildNeigh(){
     const n=NEIGH.find(x=>x.k===b.dataset.k);
     const on=b.classList.contains('on');
     [...box.querySelectorAll('.chip')].forEach(x=>x.classList.remove('on'));
-    if(on){S.dongs=[];S.neigh='';render();return}
-    b.classList.add('on');S.neigh=n.k;
+    if(on){S.dongSel=[];S.station=null;S.neigh='';render();return}
+    b.classList.add('on');S.neigh=n.k;S.station=null;
     $('#sido').value=n.sido;fillSigungu();$('#sigungu').value=n.sg;
-    S.dongs=n.dongs.slice();
-    loadRegion();
+    S.neighDongs=n.dongs.slice();
+    loadRegion(true);
   });
 }
 function buildGenres(){
@@ -856,22 +988,22 @@ function buildGenres(){
     b.classList.add('on');S.genre=+b.dataset.g;S.listLimit=40;render();
   });
 }
-$('#sido').onchange=()=>{S.dongs=[];S.neigh='';$$('#neigh .chip').forEach(x=>x.classList.remove('on'));fillSigungu();loadRegion()};
-$('#sigungu').onchange=()=>{S.dongs=[];S.neigh='';$$('#neigh .chip').forEach(x=>x.classList.remove('on'));loadRegion()};
+$('#sido').onchange=()=>{S.dongSel=[];S.station=null;S.neigh='';S.neighDongs=null;$$('#neigh .chip').forEach(x=>x.classList.remove('on'));fillSigungu();loadRegion()};
+$('#sigungu').onchange=()=>{S.dongSel=[];S.station=null;S.neigh='';S.neighDongs=null;$$('#neigh .chip').forEach(x=>x.classList.remove('on'));loadRegion()};
 $('#q').oninput=e=>{S.q=e.target.value.trim();S.listLimit=40;render()};
 $('#price').onchange=e=>{S.price=+e.target.value;S.listLimit=40;render()};
 $$('#preset button').forEach(b=>b.onclick=()=>{
   $$('#preset button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.preset=b.dataset.p;render();
 });
 $$('#toggles .chip[data-f]').forEach(b=>b.onclick=()=>{S.f[b.dataset.f]=!S.f[b.dataset.f];b.classList.toggle('on');S.listLimit=40;render()});
-$$('#quads .qb').forEach(b=>b.onclick=()=>{$$('#quads .qb').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.quad=b.dataset.q;render()});
+$$('#quads button[data-q]').forEach(b=>b.onclick=()=>{$$('#quads button[data-q]').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.quad=b.dataset.q;render()});
 $('#reset').onclick=()=>{
-  S.q='';$('#q').value='';S.genre=-1;S.preset='default';S.quad='all';S.dongs=[];S.neigh='';
+  S.q='';$('#q').value='';S.genre=-1;S.preset='default';S.quad='all';S.dongs=[];S.dongSel=[];S.station=null;S.neigh='';S.neighDongs=null;S.dongAll=false;
   S.f={cur:false,book:false,wait:false,nofr:true,priced:false};
   $('#sido').value='';fillSigungu();S.price=0;$('#price').value='0';
   $$('#preset button').forEach(x=>x.classList.toggle('on',x.dataset.p==='default'));
   $$('#toggles .chip[data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f==='nofr'));
-  $$('#quads .qb').forEach(x=>x.classList.toggle('on',x.dataset.q==='all'));
+  $$('#quads button[data-q]').forEach(x=>x.classList.toggle('on',x.dataset.q==='all'));
   $$('#genres .chip').forEach(x=>x.classList.toggle('on',x.dataset.g==='-1'));
   $$('#neigh .chip').forEach(x=>x.classList.remove('on'));
   loadRegion();

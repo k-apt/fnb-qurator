@@ -760,7 +760,7 @@ function renderCourse(arr){
 /* ---------- summary ---------- */
 function scopeLabel(){
   const sido=$('#sido')?$('#sido').value:'', sg=$('#sigungu')?$('#sigungu').value:'';
-  if(!sido) return '전국 표본 '+fmt(S.all.length)+'곳';
+  if(!sido) return '전국 큐레이션 '+fmt(S.all.length)+'선';
   return sido+(sg?' '+sg:' 전체')+(S.dongs.length?' · '+S.dongs.join('·'):'');
 }
 function renderSummary(){

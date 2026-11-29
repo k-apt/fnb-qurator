@@ -11,7 +11,8 @@
 <meta property="og:url" content="https://k-apt.github.io/fnb-qurator/">
 <meta property="og:title" content="맛.zip — 오늘의 한 끼를, 데이터로 고릅니다">
 <meta property="og:description" content="전국 요식업 124만 곳 × 미쉐린·블루리본·큐레이션 10선·예약·웨이팅 교차 큐레이션. 자연어로 물으면 TOP 5를 골라 드립니다.">
-<meta property="og:image" content="https://k-apt.github.io/fnb-qurator/og-banner.png">
+<meta property="og:image" content="https://k-apt.github.io/fnb-qurator/og-banner-matzip.png?v=20261129">
+<meta property="og:image:secure_url" content="https://k-apt.github.io/fnb-qurator/og-banner-matzip.png?v=20261129">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="맛.zip — 오늘의 한 끼를, 데이터로 고릅니다">
 <meta name="twitter:description" content="전국 요식업 124만 곳 × 미쉐린·블루리본·큐레이션 10선·예약·웨이팅 교차 큐레이션. 자연어로 물으면 TOP 5를 골라 드립니다.">
-<meta name="twitter:image" content="https://k-apt.github.io/fnb-qurator/og-banner.png">
+<meta name="twitter:image" content="https://k-apt.github.io/fnb-qurator/og-banner-matzip.png?v=20261129">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -131,6 +132,14 @@ a{color:inherit}
 .aifoot button:hover{border-color:var(--burgundy);color:var(--burgundy)}
 .aifoot button.dark{background:var(--navy);border-color:var(--navy);color:#F4EFE4}
 .aifoot button.dark:hover{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.aiph-act{flex:0 0 auto;display:flex;align-items:center;gap:6px}
+.airot{background:var(--paper);border:1px solid var(--line-2);padding:5px 10px;font-size:10.5px;color:#4A443A;cursor:pointer;letter-spacing:.03em;white-space:nowrap;transition:border-color .15s,color .15s}
+.airot:hover{border-color:var(--burgundy);color:var(--burgundy)}
+.aifoot button.rot{border-color:var(--burgundy);color:var(--burgundy)}
+.aifoot button.rot:hover{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.aifoot button.rot em{font-style:normal;color:#A99C82;margin-left:6px;font-family:var(--lat);letter-spacing:.02em}
+.aifoot button.rot:hover em{color:#F4EFE4}
+.aipg{font-size:10px;color:#8A8272;align-self:center;margin-left:2px;letter-spacing:.04em;font-family:var(--lat)}
 .aibusy{font-size:11px;color:#8A8272;padding:14px 0 4px;letter-spacing:.02em}
 .aiempty{font-size:12px;color:#5C564A;line-height:1.7;padding:12px 0 4px}
 
@@ -380,6 +389,9 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
   .aiph{padding-top:9px}
   .aiph h2{font-size:16px}
   .aiph .q{font-size:10px}
+  .aiph-act{gap:5px}
+  .airot{padding:4px 7px;font-size:9.5px;letter-spacing:.01em}
+  .aipg{font-size:9.5px}
   .aitags{padding:8px 0 2px;gap:5px}
   .aicards{grid-template-columns:1fr;margin-top:7px}
   .aicard{flex-direction:row;align-items:center;gap:10px;padding:8px 0}
@@ -1459,7 +1471,8 @@ const AI_STOP=['오늘','저녁','점심','아침','밤','뭐','뭘','먹고','�
 const AI_EXAMPLES=['성수 분위기 좋은 파스타 5만원 이하','강남역 혼밥 가성비','을지로 노포 웨이팅 없는 곳','잠실 기념일 예약'];
 const AI_BUCKET_LO=[0,0,10000,30000,60000,100000];
 const AI_BUCKET_REP=[0,8000,20000,45000,80000,150000];
-const AI={gaz:null,gazP:null,stMap:null,cache:{},intent:null,res:null,busy:false,seq:0};
+const AI_PAGE=5,AI_POOL_MAX=40;
+const AI={gaz:null,gazP:null,stMap:null,cache:{},intent:null,res:null,busy:false,seq:0,page:0,pages:1,view:null,avoid:null,avoidOn:false,avoidPen:9,lastTags:'',lastRaw:'',seenSig:'',seen:null};
 const aiNorm=s=>(s==null?'':String(s)).replace(/[\u200b\u200c\u200d]/g,'').replace(/\s+/g,' ').trim();
 const aiMoneyTxt=v=>v>=10000&&v%10000===0?(v/10000)+'만원':(v>=1000&&v%1000===0&&v<10000?(v/1000)+'천원':fmt(v)+'원');
 function aiBucketOf(v){for(let i=5;i>=1;i--){if(v>=AI_BUCKET_LO[i])return i}return 1}
@@ -1547,7 +1560,7 @@ async function aiParse(raw){
   await aiLoadGaz();
   let work=text;
   const cut=s=>{if(s)work=work.split(s).join(' ')};
-  const it={raw:text,sido:'',sg:'',neigh:'',dongs:[],station:null,genres:[],buckets:null,price:{max:null,min:null,bucket:null,label:''},moods:[],kw:'',tags:[],areaLabel:'전국'};
+  const it={raw:text,sido:'',sg:'',neigh:'',dongs:[],station:null,genres:[],gkws:[],buckets:null,price:{max:null,min:null,bucket:null,label:''},moods:[],kw:'',kws:[],tags:[],areaLabel:'전국'};
   let si=-1,ss='';
   SIDO_NAMES.forEach(s=>{const i=text.indexOf(s);if(i>=0&&(si<0||i<si||(i===si&&s.length>ss.length))){si=i;ss=s}});
   if(ss)it.sido=ss;
@@ -1585,16 +1598,18 @@ async function aiParse(raw){
   AI_GENRE_KW.forEach(([kw,g])=>{
     const i=work.indexOf(kw);
     if(i<0)return;
-    gm.push({g,i});
+    gm.push({g,i,kw});
     work=work.split(kw).join(' ');
   });
   gm.sort((a,b)=>a.i-b.i);
   const seen=new Set();
   gm.forEach(x=>{if(!seen.has(x.g)){seen.add(x.g);it.genres.push(x.g)}});
+  it.gkws=gm.map(x=>x.kw).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
   const pr=aiParsePrice(work);
   it.price=pr.p;it.buckets=aiBuckets(pr.p);work=pr.work;
   AI_MOODS.forEach(m=>{if(m.re.test(work)){it.moods.push(m.id);work=work.replace(m.re,' ')}});
   const toks=work.replace(/[^0-9A-Za-z가-힣\s]/g,' ').split(/\s+/).filter(t=>t.length>=2&&!AI_STOP.includes(t));
+  it.kws=toks.slice(0,4).map(t=>t.slice(0,12));
   it.kw=toks.slice(0,2).join(' ').slice(0,12);
   if(it.station)it.tags.push({id:'station',label:it.station.n+'역'});
   else if(it.neigh)it.tags.push({id:'region',label:it.neigh});
@@ -1640,7 +1655,24 @@ function aiScore(r,it){
   if(it.moods.includes('solo')){if(r[7]&&r[7]<=2)s+=8;if([0,1,2,4,7].includes(r[1]))s+=5;if(r[6]>1500)s+=3}
   if(it.moods.includes('local')){const y=r[11]?2026-r[11]:0;s+=y>=20?14:y>=12?9:y>=6?4:0;s-=Math.min(10,r[8]*0.12)}
   if(it.moods.includes('value')){if(r[7]===1)s+=8;else if(r[7]===2)s+=6}
-  if(it.kw){const k=it.kw;if(r[0].includes(k))s+=18;else if((r[12]||'').includes(k))s+=8;else if((r[2]||'').includes(k)||(r[13]||'').includes(k))s+=5}
+  const kws=(it.kws&&it.kws.length)?it.kws:(it.kw?[it.kw]:[]);
+  if(kws.length){
+    let kb=0;
+    const nm=r[0]||'',mn=r[12]||'',ad=r[13]||'',dg=r[2]||'',gn=(GENRES[r[1]]||'');
+    for(const k of kws){
+      if(nm.indexOf(k)>=0)kb+=26;
+      else if(mn.indexOf(k)>=0)kb+=22;
+      else if(dg.indexOf(k)>=0)kb+=12;
+      else if(gn.indexOf(k)>=0)kb+=10;
+      else if(ad.indexOf(k)>=0)kb+=8;
+      else kb-=9;
+    }
+    s+=kb;
+  }
+  if(it.gkws&&it.gkws.length){
+    for(const k of it.gkws){if((r[0]||'').indexOf(k)>=0||(r[12]||'').indexOf(k)>=0)s+=12}
+  }
+  if(AI.avoidOn&&AI.avoid&&AI.avoid.has(r[0]))s-=(AI.avoidPen||9);
   return s;
 }
 function aiRank(pool,it,st,area){
@@ -1659,24 +1691,26 @@ function aiRank(pool,it,st,area){
     out.push({r,s:aiScore(r,it)});
   }
   out.sort((a,b)=>b.s-a.s||b.r[9]-a.r[9]);
-  const picked=[],cnt={};
-  for(const o of out){
-    if(picked.length>=5)break;
-    if(!it.genres.length&&out.length>=12&&(cnt[o.r[1]]||0)>=2)continue;
-    picked.push(o);cnt[o.r[1]]=(cnt[o.r[1]]||0)+1;
+  const uniq=[],seen=new Set();
+  for(const o of out){if(seen.has(o.r[0]))continue;seen.add(o.r[0]);uniq.push(o)}
+  const ordered=[],cnt={};
+  for(const o of uniq){
+    if(ordered.length>=AI_POOL_MAX)break;
+    if(!it.genres.length&&uniq.length>=12&&(cnt[o.r[1]]||0)>=2)continue;
+    ordered.push(o);cnt[o.r[1]]=(cnt[o.r[1]]||0)+1;
   }
-  for(const o of out){if(picked.length>=5)break;if(picked.indexOf(o)<0)picked.push(o)}
-  return {list:picked,total:out.length};
+  for(const o of uniq){if(ordered.length>=AI_POOL_MAX)break;if(ordered.indexOf(o)<0)ordered.push(o)}
+  return {list:ordered.slice(0,AI_PAGE),all:ordered,total:uniq.length};
 }
 function aiStages(pool,it,area){
   const stages=[{genre:true,price:true,mood:true},{genre:true,price:false,mood:true},{genre:false,price:true,mood:true},{genre:false,price:false,mood:true},{genre:false,price:false,mood:false}];
   let best=null;
   for(const st of stages){
     const r=aiRank(pool,it,st,area);
-    if(!best||r.total>best.total)best={list:r.list,total:r.total,stage:st};
+    if(!best||r.total>best.total)best={list:r.list,all:r.all,total:r.total,stage:st};
     if(r.list.length>=5)break;
   }
-  return best||{list:[],total:0,stage:{}};
+  return best||{list:[],all:[],total:0,stage:{}};
 }
 async function aiSearch(it){
   const variants=[
@@ -1694,10 +1728,10 @@ async function aiSearch(it){
     if(!pool||!pool.length)continue;
     const r=aiStages(pool,it,v);
     if(!r.list.length)continue;
-    if(!best||r.list.length>best.list.length)best={list:r.list,stage:r.stage,variant:v,total:r.total};
+    if(!best||r.list.length>best.list.length)best={list:r.list,all:r.all,stage:r.stage,variant:v,total:r.total};
     if(r.list.length>=5)break;
   }
-  if(!best)best={list:[],stage:{},variant:null,total:0};
+  if(!best)best={list:[],all:[],stage:{},variant:null,total:0};
   return best;
 }
 function aiWhy(r,it,i,used){
@@ -1752,9 +1786,31 @@ function renderAIExamples(){
   const box=$('#aiChips');if(!box)return;
   box.innerHTML='<span class="ailab">EXAMPLES</span>'+AI_EXAMPLES.map(x=>'<button type="button" data-ex="'+esc(x)+'">'+esc(x)+'</button>').join('');
 }
-function renderAIPanel(it,res){
+function aiPageSlice(res,page){
+  const all=(res&&res.all&&res.all.length)?res.all:((res&&res.list)||[]);
+  if(!all.length)return [];
+  const n=Math.min(AI_PAGE,all.length),out=[];
+  for(let k=0;k<n;k++)out.push(all[(page*AI_PAGE+k)%all.length]);
+  return out;
+}
+function aiRotate(){
+  const res=AI.res;if(!res)return;
+  const all=(res.all&&res.all.length)?res.all:(res.list||[]);
+  if(all.length<=AI_PAGE){toast('이 조건에 맞는 곳이 '+all.length+'곳뿐입니다');return}
+  const pages=Math.max(1,Math.ceil(all.length/AI_PAGE));
+  AI.page=(AI.page+1)%pages;
+  renderAIPanel(AI.intent,res,AI.page);
+  if(AI.seen)for(const o of (AI.view||[]))AI.seen.add(o.r[0]);
+  toast(AI.page===0?'처음 '+Math.min(AI_PAGE,all.length)+'곳으로 돌아왔습니다 · 1 / '+pages+' 묶음':'새로운 '+Math.min(AI_PAGE,all.length)+'곳 · '+(AI.page+1)+' / '+pages+' 묶음');
+}
+function renderAIPanel(it,res,page){
   const p=$('#aiPanel');if(!p)return;
-  const list=(res.list||[]).map(o=>o.r);
+  page=page||0;
+  const slice=aiPageSlice(res,page);
+  const list=slice.map(o=>o.r);
+  AI.view=slice;
+  const allN=(res.all&&res.all.length)?res.all.length:list.length;
+  const pages=Math.max(1,Math.ceil(allN/AI_PAGE));
   const st=res.stage||{},rlx={};
   if(st.price===false&&it.buckets&&it.buckets.length)rlx.price=1;
   if(st.genre===false&&it.genres.length)rlx.genre=1;
@@ -1763,7 +1819,7 @@ function renderAIPanel(it,res){
   const tags=it.tags.map(t=>'<span class="aitag'+(rlx[t.id]?' rlx':'')+'"'+(rlx[t.id]?' title="정확히 맞는 곳이 적어 이 조건은 넓혀서 골랐습니다"':'')+'><b>'+esc(t.label)+'</b><button data-rm="'+esc(t.id)+'" aria-label="이 조건 빼기">×</button></span>').join('');
   const widen=aiWidenNote(it,res);
   const scope=(widen.length?'넓힌 조건에서 ':'같은 조건에서 ');
-  const note=(widen.length?widen.join(' · ')+' 조건을 한 단계 넓혀 골랐습니다. ':'')+(res.total>list.length?scope+res.total+'곳이 맞아 상위 '+list.length+'곳만 담았습니다.':'');
+  const note=(widen.length?widen.join(' · ')+' 조건을 한 단계 넓혀 골랐습니다. ':'')+(res.total>allN?scope+res.total+'곳이 맞아 상위 '+allN+'곳을 '+AI_PAGE+'곳씩 돌려 보여 드립니다.':(pages>1?scope+allN+'곳을 '+AI_PAGE+'곳씩 돌려 보여 드립니다.':''));
   if(!list.length){
     p.innerHTML='<div class="aiph"><div><span class="k">AI PICK</span><h2>조건을 조금 바꿔 볼까요</h2><div class="q">“'+esc(it.raw)+'”</div></div><button class="aix" aria-label="닫기">×</button></div>'
       +'<div class="aitags">'+tags+'</div>'
@@ -1773,17 +1829,21 @@ function renderAIPanel(it,res){
   const used=new Set();
   const cards=list.map((r,i)=>{
     const f=flagsOf(r);
+    const no=String(page*AI_PAGE+i+1).padStart(2,'0');
     return '<button class="aicard" data-ai="'+i+'" aria-label="'+esc(r[0])+' 상세 보기">'
       +thumb(rImg(r),'',r[0])
-      +'<div class="aiin"><div class="nm"><i class="rank">0'+(i+1)+'</i>'+esc(r[0])+'</div>'
+      +'<div class="aiin"><div class="nm"><i class="rank">'+no+'</i>'+esc(r[0])+'</div>'
       +'<div class="mt">'+esc((r[2]||'')+' · '+GENRES[r[1]]+' · '+priceTxt(r)+(r[5]?' · ★'+r[5].toFixed(1):''))+'</div>'
       +'<div class="rs">'+esc(aiWhy(r,it,i,used))+'</div>'
       +'<div class="sc">감도 '+r[9]+(f.book?' · 예약':f.wait?' · 웨이팅':'')+'</div></div></button>';
   }).join('');
-  p.innerHTML='<div class="aiph"><div><span class="k">AI PICK · '+list.length+'곳</span><h2>이런 곳은 어떠세요</h2><div class="q">“'+esc(it.raw)+'” — '+esc(it.tags.map(t=>t.label).join(' · '))+'</div></div><button class="aix" aria-label="닫기">×</button></div>'
-    +'<div class="aitags">'+tags+(note?'<span class="ainote">'+esc(note)+'</span>':'')+'</div>'
+  const rotBtn=pages>1?'<button class="rot" data-airot="1" aria-label="다른 추천 보기">↻ 다른 추천 보기<em>'+(page+1)+'/'+pages+'</em></button>':'';
+  p.innerHTML='<div class="aiph"><div><span class="k">AI PICK · '+list.length+'곳</span><h2>이런 곳은 어떠세요</h2><div class="q">“'+esc(it.raw)+'” — '+esc(it.tags.map(t=>t.label).join(' · '))+'</div></div>'
+    +'<div class="aiph-act">'+(pages>1?'<button class="airot" data-airot="1" aria-label="다른 추천 보기">↻ 다른 추천 보기</button>':'')+'<button class="aix" aria-label="닫기">×</button></div></div>'
+    +'<div class="aitags">'+tags+(note?'<span class="ainote">'+esc(note)+'</span>':'')+(pages>1?'<span class="aipg">'+(page+1)+' / '+pages+' 묶음</span>':'')+'</div>'
     +'<div class="aicards">'+cards+'</div>'
     +'<div class="aifoot"><span class="note">카드를 누르면 사진·메뉴·예약 링크가 열리고, 지도·리스트·비서 노트도 같은 조건으로 맞춰 두었습니다.</span>'
+    +rotBtn
     +'<button data-aiview="map">지도에서 보기</button><button data-aiview="list">리스트로 보기</button><button class="dark" data-aiview="reset">조건 초기화</button></div>';
 }
 async function aiSync(it,res){
@@ -1817,11 +1877,24 @@ async function aiRunQuery(raw,opt){
   const p=$('#aiPanel');p.classList.add('on');p.innerHTML='<div class="aibusy">문장에서 지역·음식·가격·분위기를 읽고 있습니다…</div>';
   try{
     const it=(opt&&opt.intent)?opt.intent:await aiParse(q);
+    const curTags=it.tags.map(t=>t.label).join('|');
+    const sameIntent=!!(AI.lastTags&&AI.lastTags===curTags);
+    const changed=!!(AI.lastRaw&&AI.lastRaw!==it.raw);
+    if(AI.seenSig!==curTags){AI.seenSig=curTags;AI.seen=new Set()}
+    if(sameIntent&&changed){
+      for(const o of (AI.view||[]))AI.seen.add(o.r[0]);
+      AI.avoidOn=AI.seen.size>0;AI.avoid=AI.seen;AI.avoidPen=34;
+    }else if(!sameIntent&&changed&&AI.view&&AI.view.length){
+      AI.avoidOn=true;AI.avoid=new Set(AI.view.map(o=>o.r[0]));AI.avoidPen=9;
+    }else{
+      AI.avoidOn=false;AI.avoid=null;
+    }
     AI.intent=it;
     const res=await aiSearch(it);
-    AI.res=res;
+    AI.res=res;AI.page=0;
     await aiSync(it,res);
-    renderAIPanel(it,res);
+    renderAIPanel(it,res,0);
+    AI.lastTags=curTags;AI.lastRaw=it.raw;
     toast(res.list.length?'AI가 '+res.list.length+'곳을 골랐습니다':'조건을 넓혀 다시 찾았습니다');
   }catch(e){
     console.error('aiRun',e);
@@ -1831,12 +1904,12 @@ async function aiRunQuery(raw,opt){
 }
 function aiRemoveTag(id){
   const it=AI.intent;if(!it)return;
-  const c={...it,moods:it.moods.slice(),genres:it.genres.slice(),dongs:it.dongs.slice(),tags:it.tags.filter(t=>t.id!==id)};
+  const c={...it,moods:it.moods.slice(),genres:it.genres.slice(),gkws:(it.gkws||[]).slice(),kws:(it.kws||[]).slice(),dongs:it.dongs.slice(),tags:it.tags.filter(t=>t.id!==id)};
   if(id==='region'){c.neigh='';c.dongs=[];c.sido='';c.sg='';c.station=null;c.areaLabel='전국';c.tags=c.tags.filter(t=>t.id!=='station')}
   else if(id==='station'){c.station=null}
-  else if(id==='genre'){c.genres=[]}
+  else if(id==='genre'){c.genres=[];c.gkws=[]}
   else if(id==='price'){c.price={max:null,min:null,bucket:null,label:''};c.buckets=null}
-  else if(id==='kw'){c.kw=''}
+  else if(id==='kw'){c.kw='';c.kws=[]}
   else if(id.indexOf('mood:')===0){const m=id.slice(5);c.moods=c.moods.filter(x=>x!==m)}
   if(!c.genres.length)c.tags=c.tags.filter(t=>t.id!=='genre');
   if(!c.price.label)c.tags=c.tags.filter(t=>t.id!=='price');
@@ -1844,7 +1917,7 @@ function aiRemoveTag(id){
   aiRunQuery(c.raw,{intent:c});
 }
 function aiReset(){
-  S.ai=null;AI.intent=null;AI.res=null;
+  S.ai=null;AI.intent=null;AI.res=null;AI.view=null;AI.page=0;AI.lastTags='';AI.lastRaw='';AI.avoidOn=false;AI.avoid=null;AI.seenSig='';AI.seen=null;
   $('#aiq').value='';$('#aiPanel').classList.remove('on');
   $('#freset').onclick();
 }
@@ -1857,11 +1930,12 @@ function aiReset(){
   const p=$('#aiPanel');
   if(p)p.addEventListener('click',e=>{
     if(e.target.closest('.aix')){p.classList.remove('on');return}
+    if(e.target.closest('[data-airot]')){aiRotate();return}
     const rm=e.target.closest('[data-rm]');
     if(rm){aiRemoveTag(rm.dataset.rm);return}
     const card=e.target.closest('.aicard[data-ai]');
     if(card){
-      const i=+card.dataset.ai,r=AI.res&&AI.res.list[i]?AI.res.list[i].r:null;
+      const i=+card.dataset.ai,r=(AI.view&&AI.view[i])?AI.view[i].r:null;
       if(!r)return;
       if(S.view!=='home')setView('home');
       select(r,'note');

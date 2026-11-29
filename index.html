@@ -143,8 +143,7 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
 /* ---------- thumbs ---------- */
 .thumb{position:relative;display:block;overflow:hidden;background:#EDE6D7;flex:0 0 auto}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.97);position:relative;z-index:1}
-.thumb i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:normal;color:#B9AD97;font-size:14px;letter-spacing:.02em}
-.nrow{display:flex;gap:11px;align-items:flex-start}
+.thumb i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:normal;color:#B9AD97;font-size:14px;letter-spacing:.02em}.nrow{display:flex;gap:11px;align-items:flex-start}
 .nmain{flex:1;min-width:0}
 .ncard .thumb{width:64px;height:64px;border:1px solid #E7DFCF}
 .ncard.on .thumb{border-color:#E0D3BB}
@@ -645,7 +644,7 @@ function renderDetail(){
   $('#detail').innerHTML=`<div class="dk">SELECTED ${r[5]?'· ★ '+r[5].toFixed(1):''}${r[6]?' · '+fmt(r[6])+' 리뷰':''}</div>
     <div class="dn">${esc(r[0])}</div>
     <div class="dm">${esc(r[2]||'')} ${r[2]?'· ':''}${GENRES[r[1]]} · ${priceLabel(r[7])}${r[11]?' · '+(2026-r[11])+'년차':''}${stTxt?' · '+esc(stTxt):''}</div>
-    ${rCover(r)?(r[16]?`<div class="dgal">${thumb(rCover(r),'','')}${thumb(r[16],'','')}</div>`:`<span class="thumb dcover"><img src="${esc(rCover(r))}" alt="${esc(r[0])}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'"><i>${esc(r[0].slice(0,1))}</i></span>`):''}
+    ${rCover(r)?(r[16]?`<div class="dgal">${thumb(rCover(r),'','')}${thumb(r[16],'','')}</div>`:`<span class="thumb dcover"><img src="${esc(rCover(r))}" alt="${esc(r[0])}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'"><i aria-hidden="true">${esc(r[0].slice(0,1))}</i></span>`):''}
     <div class="dnote">${noteFor(r)}</div>
     <div class="drow">${sig.length?sig.map(t=>`<span>${t}</span>`).join(''):'<span>별도 큐레이션 신호 없음</span>'}</div>
     ${r[12]?`<div class="dmenu">대표 메뉴 — ${esc(r[12])}</div>`:''}`;
@@ -896,8 +895,8 @@ function showLoad(on){$('#loader').classList.toggle('on',!!on)}
 /* ---------- thumbs ---------- */
 function thumb(url,cls,label){
   const ch=esc((label||'·').trim().slice(0,1)||'·');
-  if(!url) return `<span class="thumb ${cls} none"><i>${ch}</i></span>`;
-  return `<span class="thumb ${cls}"><img src="${esc(url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'"><i>${ch}</i></span>`;
+  if(!url) return `<span class="thumb ${cls} none"><i aria-hidden="true">${ch}</i></span>`;
+  return `<span class="thumb ${cls}"><img src="${esc(url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'"><i aria-hidden="true">${ch}</i></span>`;
 }
 const rImg=r=>r&&r[14]||'';
 const rCover=r=>r&&r[15]||r&&r[14]||'';
@@ -907,8 +906,10 @@ function syncStrips(){buildDongStrip();buildStationStrip();}
 function buildDongStrip(){
   const box=$('#dongs');
   if(!S.all.length){box.classList.add('off');box.innerHTML='<span class="lab">동</span>';return}
+  const SIDO=new Set(['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주']);
   const cnt=new Map();
-  S.all.forEach(r=>{const d=r[2]||'';if(d)cnt.set(d,(cnt.get(d)||0)+1)});
+  S.all.forEach(r=>{const d=(r[2]||'').trim();if(d&&d.indexOf(' ')<0&&!SIDO.has(d))cnt.set(d,(cnt.get(d)||0)+1)});
+  for(const [d,c] of [...cnt]){if(c<5)cnt.delete(d)}
   if(cnt.size<2){box.classList.add('off');box.innerHTML='<span class="lab">동</span>';return}
   const items=[...cnt.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
   const sel=new Set(S.dongSel);

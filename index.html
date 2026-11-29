@@ -90,11 +90,25 @@ a{color:inherit}
 .aigo{flex:0 0 auto;background:var(--navy);border:0;color:#F4EFE4;font-size:11.5px;letter-spacing:.1em;padding:0 19px;cursor:pointer;white-space:nowrap;font-weight:500;transition:background .15s}
 .aigo:hover{background:var(--burgundy)}
 .aigo[disabled]{opacity:.55;cursor:default}
-.aichips{display:flex;align-items:center;gap:0;margin-top:7px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,#000 95%,transparent 100%)}
+.aiguide{display:flex;align-items:center;gap:9px;margin-top:7px;font-size:10px;line-height:1.2;color:#8A8272;white-space:nowrap;overflow:hidden;letter-spacing:.01em}
+.aiguide .aglab{flex:0 0 auto;color:#5C564A}
+.aiguide .aglab b{font-weight:600;color:var(--burgundy)}
+.aiguide .agtail{flex:0 1 auto;color:#A79F90;border-left:1px solid var(--line-2);padding-left:9px;overflow:hidden;text-overflow:ellipsis}
+.aiguide .aghint{flex:0 0 auto;color:var(--burgundy);font-weight:600;opacity:0;transition:opacity .18s;max-width:0;overflow:hidden}
+.aiguide .aghint.on{opacity:1;max-width:none}
+.aiguide .agrun{flex:0 0 auto;margin-left:auto;background:none;border:0;border-bottom:1px dotted #CFC4AC;color:#7A7466;font-size:10px;padding:1px 0 2px;cursor:pointer;letter-spacing:.01em}
+.aiguide .agrun:hover{color:var(--burgundy);border-bottom-color:var(--burgundy)}
+.aichips{display:flex;align-items:center;gap:0;margin-top:6px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,#000 96%,transparent 100%)}
 .aichips::-webkit-scrollbar{display:none}
-.aichips .ailab{flex:0 0 auto;font-size:8.5px;letter-spacing:.16em;color:var(--faint);font-weight:600;margin-right:10px}
-.aichips button{flex:0 0 auto;background:none;border:0;border-bottom:1px dotted #CFC4AC;color:#7A7466;font-size:11px;padding:2px 0 3px;margin-right:17px;cursor:pointer;letter-spacing:.005em}
-.aichips button:hover{color:var(--burgundy);border-bottom-color:var(--burgundy)}
+.aichips .ailab{flex:0 0 auto;font-size:8.5px;letter-spacing:.16em;color:var(--faint);font-weight:600;margin-right:9px}
+.aichips button{flex:0 0 auto;background:none;border:0;color:#7A7466;font-size:11px;padding:2px 0 3px;margin-right:15px;cursor:pointer;letter-spacing:.005em}
+.aichips button:hover{color:var(--burgundy)}
+.aichips button.f{background:#F6F0E4;border:1px solid #E4D8C2;color:#4A443A;font-size:10.5px;padding:2px 8px 3px;margin-right:5px;letter-spacing:.01em;transition:background .12s,color .12s,border-color .12s}
+.aichips button.f:hover{background:var(--burgundy);border-color:var(--burgundy);color:#FFF9EE}
+.aichips button.f.on{background:var(--burgundy);border-color:var(--burgundy);color:#FFF9EE}
+.aichips .aiseg{flex:0 0 auto;width:1px;height:11px;background:var(--line-2);margin:0 9px 0 4px}
+.aichips button.ex{border-bottom:1px dotted #CFC4AC;padding-bottom:2px;margin-left:2px}
+.aichips button.ex:hover{color:var(--burgundy);border-bottom-color:var(--burgundy)}
 
 /* ---------- ai result panel ---------- */
 .aipanel{display:none;max-width:1320px;margin:0 auto;padding:0 28px 17px}
@@ -140,6 +154,24 @@ a{color:inherit}
 .aifoot button.rot em{font-style:normal;color:#A99C82;margin-left:6px;font-family:var(--lat);letter-spacing:.02em}
 .aifoot button.rot:hover em{color:#F4EFE4}
 .aipg{font-size:10px;color:#8A8272;align-self:center;margin-left:2px;letter-spacing:.04em;font-family:var(--lat)}
+.aiquick{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:7px 0 0;font-size:10px;color:#8A8272}
+.aiquick .qk{flex:0 0 auto;color:#A79F90;margin-right:2px}
+.aiquick button{background:none;border:1px solid #E4D8C2;border-radius:0;color:#4A443A;font-size:10px;padding:2px 7px 3px;cursor:pointer;letter-spacing:.01em;transition:background .12s,color .12s,border-color .12s}
+.aiquick button:hover{background:var(--burgundy);border-color:var(--burgundy);color:#FFF9EE}
+.aifoot button.act{border-color:var(--line-2)}
+.aifoot button.act:hover{border-color:var(--burgundy);color:var(--burgundy)}
+/* image preview + share */
+.shprev{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(14,20,34,.72);padding:18px}
+.shprev.on{display:flex}
+.shprev-in{background:var(--paper);border:1px solid var(--line-2);max-width:min(92vw,430px);max-height:92vh;overflow:auto;padding:12px 12px 10px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.shprev-in img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.shprev-hd{padding:10px 2px 0;display:flex;flex-direction:column;gap:3px}
+.shprev-hd b{font-family:var(--serif);font-size:13.5px;font-weight:600}
+.shprev-hd span{font-size:10.5px;color:#8A8272;line-height:1.55}
+.shprev-act{display:flex;gap:6px;margin-top:9px}
+.shprev-act a,.shprev-act button{flex:1 1 0;text-align:center;background:var(--navy);border:1px solid var(--navy);color:#F4EFE4;font-size:11px;padding:6px 8px;text-decoration:none;cursor:pointer;letter-spacing:.03em}
+.shprev-act button{background:var(--paper);border-color:var(--line-2);color:#4A443A}
+.shprev-act button:hover{border-color:var(--burgundy);color:var(--burgundy)}
 .aibusy{font-size:11px;color:#8A8272;padding:14px 0 4px;letter-spacing:.02em}
 .aiempty{font-size:12px;color:#5C564A;line-height:1.7;padding:12px 0 4px}
 
@@ -382,11 +414,20 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
   .aifield{padding:0 4px 0 10px}
   #aiq{font-size:12px}
   .aigo{font-size:11px;padding:0 12px;letter-spacing:.04em}
-  .aichips{margin-top:5px}
-  .aichips .ailab{margin-right:8px}
-  .aichips button{font-size:10.5px;margin-right:13px}
+  .aiguide{margin-top:5px;font-size:9px;gap:7px}
+  .aiguide .agtail,.aiguide .agrun{display:none}
+  .aichips{margin-top:4px}
+  .aichips .ailab{margin-right:7px}
+  .aichips button{font-size:10.5px;margin-right:12px}
+  .aichips button.f{font-size:10px;padding:1px 7px 2px;margin-right:4px}
+  .aichips .aiseg{margin:0 7px 0 2px}
+  .aiquick{gap:4px;padding-top:6px;font-size:9.5px}
+  .aiquick button{font-size:9.5px;padding:2px 6px 2px}
+  .aifoot button.act{font-size:10px;padding:4px 8px}
   .aipanel{padding:0 14px 13px}
-  .aiph{padding-top:9px}
+  .aiph{padding-top:9px;flex-wrap:wrap;gap:6px}
+  .aiph .q{max-width:100%}
+  .aiph-act{width:100%;justify-content:flex-end}
   .aiph h2{font-size:16px}
   .aiph .q{font-size:10px}
   .aiph-act{gap:5px}
@@ -484,10 +525,16 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
   <div class="ask-in">
     <form class="aif" id="aiForm" autocomplete="off" role="search">
       <span class="aik"><b>맛.zip</b>AI PICK</span>
-      <label class="aifield"><input id="aiq" type="text" placeholder="오늘 뭐 먹고 싶으세요?" enterkeyhint="search" aria-label="자연어 추천 요청 — 지역·음식·가격·분위기를 한 문장으로"></label>
+      <label class="aifield"><input id="aiq" type="text" placeholder="예) 성수 저녁 2인 5만원 이하 조용한 파스타, 예약 되는 곳" enterkeyhint="search" aria-label="자연어 추천 요청 — 지역·음식·인원·예산·분위기를 한 문장으로"></label>
       <button class="aigo" id="aigo" type="submit">추천받기</button>
     </form>
-    <div class="aichips" id="aiChips"><span class="ailab">EXAMPLES</span></div>
+    <div class="aiguide" id="aiGuide">
+      <span class="aglab"><b>지역</b> · <b>메뉴</b> · <b>인원/예산</b> · <b>분위기</b></span>
+      <span class="agtail">이 순서로 쓰면 그대로 찾아 드립니다</span>
+      <span class="aghint" id="aiHint" aria-live="polite"></span>
+      <button type="button" class="agrun" data-ex="오늘 저녁 성수 2인 5만원 이하 조용한 파스타, 예약 되는 곳">예시 문장 그대로 ▸</button>
+    </div>
+    <div class="aichips" id="aiChips" aria-label="조건 조립 칩 — 누르면 입력창에 담깁니다"></div>
   </div>
   <div class="aipanel" id="aiPanel" aria-live="polite" aria-label="AI 추천 결과"></div>
 </section>
@@ -543,7 +590,7 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
     <div class="pane">
       <div class="panehd">
         <div><span class="k">LIST · 01</span><h2>전수 리스트</h2><div class="sub" id="listSub">—</div></div>
-        <div class="paneacts"><button class="btn" id="listCopy">카톡 공유용 복사</button></div>
+        <div class="paneacts"><button class="btn" data-share="1">💬 카톡으로 보내기</button><button class="btn" data-saveimg="1">📷 이미지 저장</button><button class="btn" id="listCopy">공유 문구 복사</button></div>
       </div>
       <div id="listBody"></div>
     </div>
@@ -565,7 +612,7 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
     <div class="pane">
       <div class="panehd">
         <div><span class="k">BALANCE · 04</span><h2>비교</h2><div class="sub" id="vsSub">—</div></div>
-        <div class="paneacts"><button class="btn" id="vsCopy">카톡 공유용 복사</button></div>
+        <div class="paneacts"><button class="btn" data-share="1">💬 카톡으로 보내기</button><button class="btn" data-saveimg="1">📷 이미지 저장</button><button class="btn" id="vsCopy">공유 문구 복사</button></div>
       </div>
       <div id="vsBody"></div>
     </div>
@@ -575,7 +622,7 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
     <div class="pane">
       <div class="panehd">
         <div><span class="k">COURSE · 05</span><h2>1 · 2 · 3차 코스</h2><div class="sub" id="courseSub">—</div></div>
-        <div class="paneacts"><button class="btn" id="courseCopy">카톡 공유용 복사</button></div>
+        <div class="paneacts"><button class="btn" data-share="1">💬 카톡으로 보내기</button><button class="btn" data-saveimg="1">📷 코스 이미지</button><button class="btn" id="courseCopy">공유 문구 복사</button></div>
       </div>
       <div id="courseBody"></div>
     </div>
@@ -894,7 +941,9 @@ function linksFor(r){
   h+=`<a href="${esc(kakao)}" target="_blank" rel="noopener">카카오맵 길찾기</a>`;
   if(ct) h+=`<a class="primary" href="${esc(ct)}" target="_blank" rel="noopener">캐치테이블 예약</a>`;
   h+=`<button class="fav ${isFav(r)?'on':''}" data-k="${esc(kKey(r))}" data-fav="1" aria-pressed="${isFav(r)?'true':'false'}">찜</button>`;
-  h+=`<button data-copy="1">카톡 복사</button>`;
+  h+=`<button data-copy="1">복사</button>`;
+  h+=`<button data-share="1">💬 카톡</button>`;
+  h+=`<button data-saveimg="1">📷 이미지</button>`;
   h+='</div>';
   return h;
 }
@@ -1108,6 +1157,279 @@ function fallbackCopy(t,done){
   document.body.appendChild(ta);ta.select();
   try{document.execCommand('copy');done()}catch(e){toast('복사에 실패했습니다')}
   ta.remove();
+}
+const PW=1080,PH=1350;
+const POSTER_SERIF='"MaruBuri","Noto Serif KR",serif';
+const POSTER_SANS='"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif';
+function aiImgSafe(url){
+  return new Promise(function(res){
+    if(!url)return res(null);
+    const im=new Image();im.referrerPolicy='no-referrer';
+    let done=false;const fin=v=>{if(done)return;done=true;res(v)};
+    setTimeout(function(){fin(null)},3500);
+    im.onload=function(){
+      try{
+        const t=document.createElement('canvas');t.width=8;t.height=8;
+        const tc=t.getContext('2d');tc.drawImage(im,0,0,8,8);tc.getImageData(0,0,1,1);
+        fin(im);
+      }catch(e){fin(null)}
+    };
+    im.onerror=function(){fin(null)};
+    im.src=url;
+  });
+}
+function wrapLines(x,t,maxW,maxLines){
+  const words=String(t==null?'':t).split(/\s+/).filter(Boolean);const out=[];let cur='';
+  for(const w of words){
+    const nxt=cur?cur+' '+w:w;
+    if(x.measureText(nxt).width>maxW&&cur){out.push(cur);cur=w;if(out.length>=maxLines)break}
+    else cur=nxt;
+  }
+  if(cur&&out.length<maxLines)out.push(cur);
+  return out.length?out:[String(t||'')];
+}
+function drawCoverImg(x,im,dx,dy,dw,dh){
+  const s=Math.max(dw/im.width,dh/im.height);
+  const w=im.width*s,h=im.height*s;
+  x.save();x.beginPath();x.rect(dx,dy,dw,dh);x.clip();
+  x.drawImage(im,dx+(dw-w)/2,dy+(dh-h)/2,w,h);x.restore();
+}
+function posterModel(scope){
+  const d=new Date();
+  const dateTxt=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+  if(scope==='detail'&&S.sel){
+    const r=S.sel;
+    return {fileTag:'pick',kicker:'AI PICK · 한 곳',title:r[0],
+      sub:[r[13]||r[2]||'',GENRES[r[1]],priceTxt(r),r[5]?'★ '+r[5].toFixed(1):'',r[6]?'리뷰 '+fmt(r[6]):''].filter(Boolean).join(' · '),
+      note:noteFor(r),photo:rCover(r),rows:[],date:dateTxt,sigs:sigFor(r),
+      memo:'방문 전 예약·웨이팅·영업시간을 확인하세요. 지도에서 “'+r[0]+'”을 검색하면 바로 길찾기가 됩니다.'};
+  }
+  if(scope==='ai'&&AI.res&&AI.intent){
+    const list=aiPageSlice(AI.res,AI.page).map(o=>o.r),it=AI.intent;
+    const allN=(AI.res.all&&AI.res.all.length)?AI.res.all.length:list.length;
+    return {fileTag:'ai',kicker:'AI PICK · TOP '+list.length,title:'“'+it.raw+'”',
+      sub:it.tags.map(t=>t.label).join(' · '),photo:'',note:'',
+      memo:'같은 조건에서 '+(AI.res.total||allN)+'곳이 맞았습니다. 상위 '+allN+'곳을 5곳씩 돌려 보여 주는 중 '+(AI.page+1)+'번째 묶음입니다. 감도는 미쉐린·블루리본·큐레이션 교차 밀도와 리뷰 모수로 계산합니다.',
+      rows:list.map((r,i)=>({n:String(AI.page*AI_PAGE+i+1).padStart(2,'0'),name:r[0],
+        meta:[r[2]||'',GENRES[r[1]],priceTxt(r),r[5]?'★'+r[5].toFixed(1):''].filter(Boolean).join(' · '),score:'감도 '+r[9]})),date:dateTxt};
+  }
+  if(scope==='course'&&S.course.length){
+    const labels=['1차','2차','3차'];
+    return {fileTag:'course',kicker:'COURSE · 도보 한 바퀴',title:'오늘의 코스',sub:summaryText()||'1차 저녁 → 2차 한 잔 → 3차 마무리',photo:'',note:'',
+      memo:'도보 3km 안에서 1차 식사 → 2차 한 잔 → 3차 마무리로 이어지는 동선입니다. 영업일과 예약 가능 여부를 먼저 확인하세요.',
+      rows:S.course.map((r,i)=>({n:labels[i]||String(i+1),name:r[0],
+        meta:[r[2]||'',GENRES[r[1]],priceTxt(r)].filter(Boolean).join(' · '),score:r[5]?'★'+r[5].toFixed(1):''})),date:dateTxt};
+  }
+  const arr=ranked().slice(0,5);
+  return {fileTag:'list',kicker:'TABLE NOTE · TOP 5',title:'오늘의 한 끼',sub:summaryText()||'맛.zip 감도 순 상위 5곳',photo:'',note:'',
+    memo:'지금 조건 후보 '+fmt(filtered().length)+'곳 중 감도 상위 5곳입니다. 카드를 눌러 상세에서 예약·지도 링크까지 확인하세요.',
+    rows:arr.map((r,i)=>({n:String(i+1).padStart(2,'0'),name:r[0],
+      meta:[r[2]||'',GENRES[r[1]],priceTxt(r)].filter(Boolean).join(' · '),score:r[5]?'★'+r[5].toFixed(1):''})),date:dateTxt};
+}
+function drawPoster(m){
+  const c=document.createElement('canvas');c.width=PW;c.height=PH;
+  const x=c.getContext('2d');
+  x.textBaseline='alphabetic';
+  x.fillStyle='#FBF7EE';x.fillRect(0,0,PW,PH);
+  x.fillStyle='#162138';x.fillRect(0,0,PW,16);
+  x.strokeStyle='#D9CDB6';x.lineWidth=3;x.strokeRect(40,40,PW-80,PH-80);
+  x.fillStyle='#6D1D2A';x.font='600 66px '+POSTER_SERIF;
+  x.fillText('맛',96,184);
+  const bw=x.measureText('맛').width;
+  x.fillStyle='#A98757';x.font='400 42px '+POSTER_SERIF;
+  x.fillText('.zip',96+bw+3,181);
+  x.textAlign='right';
+  x.fillStyle='#8A6A55';x.font='600 20px '+POSTER_SANS;
+  x.fillText(m.kicker,984,150);
+  x.fillStyle='#A99C82';x.font='400 19px '+POSTER_SANS;
+  x.fillText(m.date,984,182);
+  x.textAlign='left';
+  x.strokeStyle='#D9CDB6';x.lineWidth=2;x.beginPath();x.moveTo(96,214);x.lineTo(984,214);x.stroke();
+  let y=296;
+  x.fillStyle='#1B1A18';x.font='600 45px '+POSTER_SERIF;
+  const tl=wrapLines(x,m.title,880,2);
+  tl.forEach((t,i)=>x.fillText(t,96,y+i*58));
+  y+=tl.length*58+10;
+  if(m.sub){
+    x.fillStyle='#6F6A60';x.font='400 22px '+POSTER_SANS;
+    const sl=wrapLines(x,m.sub,880,2);
+    sl.forEach((t,i)=>x.fillText(t,96,y+i*33));
+    y+=sl.length*33+30;
+  }
+  if(m.rows&&m.rows.length){
+    const rowH=m.rows.length>=5?108:118;
+    m.rows.forEach((r,i)=>{
+      const ry=y+i*rowH;
+      x.fillStyle='#6D1D2A';x.font='italic 400 30px "Instrument Serif",'+POSTER_SERIF;
+      x.fillText(r.n,96,ry+32);
+      x.fillStyle='#1B1A18';x.font='600 33px '+POSTER_SERIF;
+      const nm=(x.measureText(r.name).width>620?r.name.slice(0,16)+'…':r.name);
+      x.fillText(nm,168,ry+32);
+      x.fillStyle='#6F6A60';x.font='400 20px '+POSTER_SANS;
+      x.fillText((x.measureText(r.meta).width>640?r.meta.slice(0,34)+'…':r.meta),168,ry+64);
+      if(r.score){x.textAlign='right';x.fillStyle='#A98757';x.font='400 20px '+POSTER_SANS;x.fillText(r.score,984,ry+32);x.textAlign='left'}
+      if(i<m.rows.length-1){x.strokeStyle='#E4DCCD';x.lineWidth=1;x.beginPath();x.moveTo(96,ry+rowH-18);x.lineTo(984,ry+rowH-18);x.stroke()}
+    });
+    y+=m.rows.length*rowH;
+  }
+  if(m.photo){
+    const ph=330;
+    if(m._img){drawCoverImg(x,m._img,96,y,888,ph)}
+    else{
+      x.fillStyle='#162138';x.fillRect(96,y,888,ph);
+      x.fillStyle='#FBF7EE';x.font='600 150px '+POSTER_SERIF;x.textAlign='center';
+      x.fillText(String(m.title||'맛').trim().slice(0,1)||'맛',540,y+ph/2+52);
+      x.fillStyle='#8A8272';x.font='400 18px '+POSTER_SANS;
+      x.fillText('M A T Z I P   T A B L E   N O T E',540,y+ph-28);
+      x.textAlign='left';
+    }
+    y+=ph+34;
+  }
+  if(m.note){
+    x.fillStyle='#4A443A';x.font='400 24px '+POSTER_SANS;
+    const nl=wrapLines(x,m.note,880,4);
+    nl.forEach((t,i)=>x.fillText(t,96,y+i*38));
+    y+=nl.length*38;
+  }
+  if(m.sigs&&m.sigs.length){
+    x.font='600 18px '+POSTER_SANS;
+    let sx=96;const sy=y+8;
+    m.sigs.slice(0,5).forEach(t=>{
+      const w=x.measureText(t).width+26;
+      if(sx+w>984)return;
+      x.fillStyle='#F6F0E4';x.fillRect(sx,sy,w,36);
+      x.strokeStyle='#D9CDB6';x.lineWidth=1;x.strokeRect(sx,sy,w,36);
+      x.fillStyle='#6D1D2A';x.fillText(t,sx+13,sy+25);
+      sx+=w+8;
+    });
+    y+=58;
+  }
+  if(m.memo){
+    const avail=PH-168-y;
+    if(avail>=180){
+      x.fillStyle='#4A443A';x.font='400 22px '+POSTER_SANS;
+      const ml=wrapLines(x,m.memo,824,4);
+      const bh=74+ml.length*34;
+      const by=y+22;
+      x.fillStyle='#F5EEE0';x.fillRect(96,by,888,bh);
+      x.strokeStyle='#E4D8C2';x.lineWidth=1;x.strokeRect(96,by,888,bh);
+      x.fillStyle='#8A6A55';x.font='600 17px '+POSTER_SANS;
+      x.fillText('N O T E',128,by+44);
+      x.fillStyle='#4A443A';x.font='400 22px '+POSTER_SANS;
+      ml.forEach((t,i)=>x.fillText(t,128,by+86+i*34));
+    }else if(avail>=58){
+      x.fillStyle='#8A8272';x.font='400 20px '+POSTER_SANS;
+      const ml=wrapLines(x,m.memo,880,2);
+      ml.forEach((t,i)=>x.fillText(t,96,y+22+i*30));
+    }
+  }
+  x.strokeStyle='#D9CDB6';x.lineWidth=2;x.beginPath();x.moveTo(96,PH-132);x.lineTo(984,PH-132);x.stroke();
+  x.fillStyle='#6D1D2A';x.font='600 23px '+POSTER_SERIF;
+  x.fillText('맛.zip',96,PH-86);
+  x.fillStyle='#8A8272';x.font='400 18px '+POSTER_SANS;
+  x.fillText('전국 요식업 124만 곳 × 미쉐린·블루리본 교차',190,PH-86);
+  x.textAlign='right';x.fillStyle='#A99C82';x.font='400 18px '+POSTER_SANS;
+  x.fillText('k-apt.github.io/fnb-qurator',984,PH-86);
+  x.textAlign='left';
+  return c;
+}
+function canvasToBlobP(c){
+  return new Promise(function(res){
+    let done=false;const fin=b=>{if(done)return;done=true;res(b)};
+    try{c.toBlob(function(b){fin(b)},'image/png')}catch(e){fin(null)}
+    setTimeout(function(){fin(null)},7000);
+  });
+}
+function showImgPreview(url,fname){
+  let el=$('#shprev');
+  if(!el){
+    el=document.createElement('div');el.id='shprev';el.className='shprev';
+    el.innerHTML='<div class="shprev-in" role="dialog" aria-label="저장용 이미지 미리보기"><img id="shprevImg" alt="맛.zip 카드 미리보기"><div class="shprev-hd"><b>이미지를 만들었습니다</b><span>아이폰은 이미지를 길게 눌러 “사진에 저장”을 누르고, PC는 아래 다운로드를 누르세요.</span></div><div class="shprev-act"><a id="shprevDl" download="matzip-card.png">PNG 다운로드</a><button type="button" data-shprev="close">닫기</button></div></div>';
+    document.body.appendChild(el);
+    el.addEventListener('click',function(e){if(e.target===el||e.target.closest('[data-shprev]'))el.classList.remove('on')});
+  }
+  $('#shprevImg').src=url;
+  const dl=$('#shprevDl');dl.href=url;dl.setAttribute('download',fname||'matzip-card.png');
+  el.classList.add('on');
+}
+async function saveShareImage(scope){
+  const model=posterModel(scope);
+  if(!model.title){toast('저장할 후보가 없습니다');return}
+  try{if(document.fonts&&document.fonts.ready)await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))])}catch(e){}
+  let blob=null;
+  try{
+    if(model.photo){model._img=await aiImgSafe(model.photo)}
+    let canvas=drawPoster(model);
+    blob=await canvasToBlobP(canvas);
+    if(!blob&&model._img){
+      model._img=null;model.photo='';
+      canvas=drawPoster(model);
+      blob=await canvasToBlobP(canvas);
+    }
+  }catch(e){console.error('poster',e)}
+  if(!blob){toast('이미지를 만들지 못했습니다 · 잠시 후 다시 시도해 주세요');return}
+  const fname='matzip-'+model.fileTag+'-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'.png';
+  let file=null;
+  try{file=new File([blob],fname,{type:'image/png'})}catch(e){file=null}
+  if(file&&navigator.canShare){
+    let ok=false;try{ok=navigator.canShare({files:[file]})}catch(e){ok=false}
+    if(ok){
+      try{await navigator.share({files:[file],title:model.title});toast('공유 시트에서 사진으로 저장하세요');return}
+      catch(e){if(e&&e.name==='AbortError')return}
+    }
+  }
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},120000);
+  showImgPreview(url,fname);
+  toast('PNG 카드를 만들었습니다 · 미리보기에서 저장하세요');
+}
+function shareScope(el){
+  if(el&&el.closest('#aiPanel'))return 'ai';
+  if(el&&el.closest('.detail'))return 'detail';
+  const v=el&&el.closest('#view-course,#view-vs,#view-list');
+  if(v){if(v.id==='view-course')return 'course';if(v.id==='view-vs')return 'vs';return 'list'}
+  if(S.view==='course')return 'course';
+  if(S.view==='vs')return 'vs';
+  return 'list';
+}
+function aiShareLines(){
+  const list=aiPageSlice(AI.res,AI.page||0).map(o=>o.r);
+  return list.map((r,i)=>{
+    const f=flagsOf(r);
+    return (AI.page*AI_PAGE+i+1)+'. '+r[0]+' — '+(r[2]||'')+' '+GENRES[r[1]]+(r[7]?' · '+PRICE[r[7]]:'')+(r[5]?' · ★'+r[5].toFixed(1):'')+(f.book?' · 예약':f.wait?' · 웨이팅':'');
+  });
+}
+function sharePayload(scope){
+  const url=(location.origin&&location.origin!=='null'?location.origin:location.href)+location.pathname;
+  if(scope==='detail'&&S.sel){
+    const r=S.sel;
+    return {title:'[맛.zip] '+r[0],url:url,text:'[맛.zip] '+r[0]+'\n'+[r[13]||r[2]||'',GENRES[r[1]],priceTxt(r)].filter(Boolean).join(' · ')+'\n'+noteFor(r)+'\n'+mapLink(r)+'\n'+url};
+  }
+  if(scope==='ai'&&AI.intent&&AI.res){
+    const it=AI.intent,lines=aiShareLines();
+    return {title:'[맛.zip] AI PICK',url:url,text:'[맛.zip] AI PICK — “'+it.raw+'”\n'+it.tags.map(t=>t.label).join(' · ')+'\n\n'+lines.join('\n')+'\n\n'+url};
+  }
+  if(scope==='vs'){
+    const arr=ranked();
+    if(arr.length>=2){
+      const A=arr[S.vsA]||arr[0],B=arr[S.vsB]||arr[1];
+      const row=(x,lab)=>lab+' '+x[0]+' — '+(x[2]||'')+' '+GENRES[x[1]]+' · '+priceTxt(x)+' · 감도 '+x[9]+'\n'+noteFor(x)+'\n'+mapLink(x);
+      return {title:'[맛.zip] 비교',url:url,text:'[맛.zip] 비교 — '+summaryText()+'\n\n'+row(A,'A')+'\n\n'+row(B,'B')+'\n\n'+url};
+    }
+  }
+  const t=shareBlock();
+  const title=scope==='course'?'[맛.zip] 코스':scope==='vs'?'[맛.zip] 비교':'[맛.zip] '+summaryText();
+  return {title:title,url:url,text:t?(t+'\n\n'+url):''};
+}
+async function shareKakao(scope){
+  const pl=sharePayload(scope);
+  if(!pl.text||pl.text.length<12){toast('공유할 후보가 없습니다');return}
+  if(navigator.share){
+    try{await navigator.share({title:pl.title,text:pl.text,url:pl.url});return}
+    catch(e){if(e&&e.name==='AbortError')return}
+  }
+  copyText(pl.text,'공유 시트 미지원 환경이라 카톡용 문구를 복사했습니다 · 카톡에 붙여넣기');
 }
 let toastT=null;
 function toast(msg){
@@ -1367,6 +1689,10 @@ document.addEventListener('click',e=>{
   }
   const cp=e.target.closest('[data-copy]');
   if(cp){e.preventDefault();const d=cp.closest('.detail');const r=S.sel;if(r)copyText(lineFor(r,'')+'',"한 곳을 복사했습니다");return}
+  const sh=e.target.closest('[data-share]');
+  if(sh){e.preventDefault();shareKakao(shareScope(sh));return}
+  const sv=e.target.closest('[data-saveimg]');
+  if(sv){e.preventDefault();saveShareImage(shareScope(sv));return}
   const card=e.target.closest('.ncard');
   if(card){const r=S.all[+card.dataset.i];if(r)select(r,'note');return}
   const row=e.target.closest('.lrow[data-i]');
@@ -1447,11 +1773,21 @@ async function boot(){
 /* ---------- AI natural-language recommender (way A: no server, no key) ---------- */
 const SIDO_NAMES=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
 const AI_MOODS=[
-  {id:'nowait',k:'웨이팅 없음',re:/(웨이팅\s*(?:이\s*)?없\S*|대기\s*(?:가\s*)?없\S*|줄\s*(?:이\s*)?없\S*|안\s*기다\S*|바로\s*들어|예약\s*없이)/},
-  {id:'date',k:'분위기·데이트',re:/(데이트|기념일|분위기|조용\S*|소개팅|로맨\S*|프로포즈|접대|생일|특별한\s*날|야경|뷰\s*좋\S*)/},
+  {id:'nowait',k:'웨이팅 없음',re:/(웨이팅\s*(?:이\s*)?없\S*|대기\s*(?:가\s*)?없\S*|줄\s*(?:이\s*)?없\S*|안\s*기다\S*|바로\s*들어\S*|예약\s*(?:이\s*)?(?:안\s*되|없|불가)\S*|예약\s*없이)/},
+  {id:'room',k:'룸·프라이빗',re:/(룸|프라이빗|개별\s*실|별실|세미나|단독\s*실)/},
+  {id:'book',k:'예약 가능',re:/(예약\s*(?:가능|되는|되고|할\s*수|해\s*두|해줘|해\s*줘)?|자리\s*(?:를\s*)?잡\S*)/},
+  {id:'quiet',k:'조용한',re:/(조용\S*|한적\S*|차분\S*|정숙\S*|대화\s*(?:하기|나누기|하는)\s*(?:좋|편)\S*|대화\s*좋\S*|말소리\s*작\S*)/},
+  {id:'mood',k:'분위기 좋은',re:/(느낌\s*(?:이\s*)?좋\S*|분위기|무드|감성|인테리어|아늑\S*|멋스\S*|세련\S*)/},
+  {id:'view',k:'뷰·야경',re:/(뷰\s*(?:좋|맛집|있는|보이는|가\s*좋)|통창|야경|전망|루프탑|오션\s*뷰|한강\s*뷰|리버\s*뷰)/},
+  {id:'outdoor',k:'야장·테라스',re:/(야장|노상|야외\S*|바깥\s*자리|테라스|정원|마당)/},
+  {id:'group',k:'회식·단체',re:/(회식|단체|모임|상견례|접대|송년\S*|신년\S*)/},
+  {id:'parents',k:'부모님·가족',re:/(부모님|어머니|아버지|장인|장모|시부모|가족\s*(?:모임|식사|외식|나들이)|효도)/},
+  {id:'blind',k:'소개팅',re:/(소개팅|미팅|썸|첫\s*만남|선\s*자리)/},
+  {id:'drink',k:'혼술·한잔',re:/(혼술|혼자\s*(?:한\s*잔|술)|한\s*잔\s*(?:하|마시)|술\s*한잔|가볍게\s*한\s*잔)/},
+  {id:'date',k:'데이트·기념일',re:/(데이트|기념일|로맨\S*|프로포즈|생일|특별한\s*날|애인|커플)/},
   {id:'solo',k:'혼밥·간편',re:/(혼밥|혼자|간편\S*|빠르\S*|빨리|점심\s*간단|1인|일인)/},
   {id:'local',k:'노포·로컬',re:/(노포|로컬|숨은|숨겨\S*|단골|오래된|전통|현지인|동네\s*맛집)/},
-  {id:'book',k:'예약 가능',re:/(예약|자리\s*(?:를\s*)?잡\S*)/},
+  {id:'new',k:'신상·핫플',re:/(신상|새로\s*(?:생긴|오픈|연)|오픈\s*한\s*지|핫플|요즘\s*뜨는|오픈런|뉴오픈)/},
   {id:'value',k:'가성비',re:/(가성비|저렴\S*|싸게|가볍게|합리적|착한\s*가격)/}
 ];
 const AI_GENRE_KW=[
@@ -1467,8 +1803,18 @@ const AI_GENRE_KW=[
  ['뷔페',10],['호텔',10],
  ['분식',0],['김밥',0],['떡볶이',0],['국밥',0],['찌개',0],['백반',0],['한정식',0],['칼국수',0],['냉면',0],['비빔밥',0],['순대',0],['보쌈',0],['족발',0],['감자탕',0],['해장국',0],['한식',0]
 ].sort((a,b)=>b[0].length-a[0].length);
-const AI_STOP=['오늘','저녁','점심','아침','밤','뭐','뭘','먹고','먹을','싶어','싶은','싶','곳','집','집에서','맛집','추천','해줘','해주세요','근처','쪽','에서','에는','이','가','은','는','을','를','좀','있는','하는','좋은','좋고','괜찮은','가고','갈','만한','어디','어떤','한끼','한','끼','메뉴','음식','식당','정도','같은','하고','번','내','외','대','둘','같이','저녁에','점심에','좀','골라','골라줘','보여','보여줘','전국','전체','아무데나','아무곳']; 
-const AI_EXAMPLES=['성수 분위기 좋은 파스타 5만원 이하','강남역 혼밥 가성비','을지로 노포 웨이팅 없는 곳','잠실 기념일 예약'];
+const AI_STOP=['오늘','내일','모레','주말','평일','주중','저녁','점심','아침','밤','낮','뭐','뭘','먹고','먹을','먹','싶어','싶은','싶','곳','집','집에서','맛집','맛있는','맛있는곳','맛집좀','추천','추천해','추천좀','추천해줘','해줘','해주세요','해','근처','주변','쪽','에서','에는','이','가','은','는','을','를','좀','있는','하는','좋은','좋고','괜찮은','괜찮은곳','가고','갈','갈만한','만한','어디','어떤','한끼','한','끼','메뉴','음식','식당','음식점','레스토랑','가게','식사','정도','같은','하고','번','내','외','대','둘','같이','저녁에','점심에','골라','골라줘','보여','보여줘','전국','전체','아무데나','아무곳','총','합계','이하','이내','미만','안쪽','이상','넘게','원','만원','천원','인원','사람','명','분','모시고','데리고','함께','먹으러','먹으로','방문','예정','이서','한번','한번쯤','지금','당장','추천받','찾아','찾아줘','알려줘','알려','데려가','가자','어때','어떠세요','괜찮아','좋겠','할만한','저녁먹','두명','세명','네명'];
+function aiCleanTok(t){
+  return String(t||'').replace(/(에서는|에서도|에서|에게|한테|으로는|으로|로는|로|보다|처럼|까지|부터|라고|라는|이라는|이랑|랑|와|과|의|에|도|만|은|는|이|가|을|를)$/,'');
+}
+const AI_EXAMPLES=['오늘 저녁 성수 2인 5만원 이하 조용한 파스타, 예약 되는 곳','강남역 4인 회식 룸 예약','잠실 부모님 모시고 갈 한식 5만원 이하','을지로 노포 웨이팅 없는 곳'];
+const AI_BUILD=[
+  {seg:'지역',items:[['성수','fill'],['강남역','fill'],['잠실','fill'],['을지로','fill']]},
+  {seg:'메뉴',items:[['파스타','fill'],['한식','fill'],['초밥','fill'],['고기','fill']]},
+  {seg:'인원·예산',items:[['2인 5만','party'],['4인 10만','party']]},
+  {seg:'분위기',items:[['조용한','fill'],['예약','fill'],['회식','fill'],['룸','fill'],['부모님','fill'],['혼술','fill'],['야장','fill']]}
+];
+const AI_QUICK=[['quiet','+ 조용한'],['book','+ 예약 가능'],['nowait','+ 웨이팅 없음'],['value','+ 가성비'],['room','+ 룸'],['group','+ 회식']];
 const AI_BUCKET_LO=[0,0,10000,30000,60000,100000];
 const AI_BUCKET_REP=[0,8000,20000,45000,80000,150000];
 const AI_PAGE=5,AI_POOL_MAX=40;
@@ -1482,18 +1828,41 @@ function aiBuckets(p){
   const b=[1,2,3,4,5].filter(i=>(p.max==null||AI_BUCKET_REP[i]<=p.max)&&(p.min==null||AI_BUCKET_REP[i]>=p.min));
   return b.length?b:null;
 }
-function aiParsePrice(text){
-  const p={max:null,min:null,bucket:null,label:'',word:''};
+const AI_PARTY_KO={한:1,두:2,둘:2,세:3,셋:3,네:4,넷:4,다섯:5,여섯:6,일:1,이:2,삼:3,사:4,오:5,육:6};
+function aiParseParty(text){
+  let party=0,hit='';
+  let m=text.match(/(\d{1,2})\s*(?:명|인)(\s*이서|\s*이|\s*에서)?/);
+  if(m&&+m[1]>=1&&+m[1]<=30){party=+m[1];hit=m[0]}
+  if(!party){
+    const k=text.match(/(한|두|둘|세|셋|네|넷|다섯|여섯)\s*(?:명|인)(\s*이서|\s*이|\s*에서)?/);
+    if(k){party=AI_PARTY_KO[k[1]]||0;hit=k[0]}
+  }
+  if(!party&&/(혼자|혼밥|혼술)/.test(text)){party=1;hit=''}
+  if(!party&&/(둘이|단둘|커플|데이트)/.test(text)){party=2;hit=''}
+  return {party:party,hit:hit};
+}
+function aiMoneyShort(v){
+  if(v==null||isNaN(v))return '';
+  if(v>=10000){const n=v/10000;return (n%1===0?n:n.toFixed(1))+'만'}
+  if(v>=1000){const n=v/1000;return (n%1===0?n:n.toFixed(1))+'천'}
+  return Math.round(v)+'원';
+}
+function aiParsePrice(text,party){
+  const p={max:null,min:null,bucket:null,label:'',word:'',total:null,party:party||0};
   let work=text,span=null;
-  const re=/(\d+(?:\.\d+)?)\s*(만\s*원?|천\s*원?|원)\s*(이하|이내|미만|안쪽|정도|대|이상|넘게|넘|부터|초과|위쪽|위)?/;
+  const re=/(\d+(?:\.\d+)?)\s*(만\s*원?|천\s*원?|원|만|천)\s*(이하|이내|미만|안쪽|정도|대|이상|넘게|넘|부터|초과|위쪽|위)?/;
   const m=work.match(re);
   if(m){
     const v=parseFloat(m[1]),unit=m[2].replace(/\s/g,''),qual=m[3]||'';
     const won=unit.indexOf('만')===0?v*10000:unit.indexOf('천')===0?v*1000:v;
     if(!(unit==='원'&&won<1000)){
-      if(/대/.test(qual))p.bucket=aiBucketOf(won);
-      else if(/이상|넘|부터|초과|위/.test(qual))p.min=won;
-      else p.max=won;
+      const perMark=/(1\s*인|인당|한\s*명\s*당|1인당|한명당)/.test(text);
+      const n=party||0;
+      const per=(n>=2&&!perMark)?Math.round(won/n/500)*500:won;
+      if(per!==won)p.total=won;
+      if(/대/.test(qual))p.bucket=aiBucketOf(per);
+      else if(/이상|넘|부터|초과|위/.test(qual))p.min=per;
+      else p.max=per;
       span=[m.index,m.index+m[0].length];
       work=work.slice(0,span[0])+' '+work.slice(span[1]);
     }
@@ -1503,10 +1872,15 @@ function aiParsePrice(text){
     else if(/(적당한|무난|부담\s*없|중간\s*가격)/.test(text)){p.max=60000;p.word='적당한 가격'}
     else if(/(고급|파인\s*다이닝|럭셔리|비싼|호화)/.test(text)){p.min=60000;p.word='고급'}
   }
-  if(p.bucket)p.label=PRICE[p.bucket]+'대';
-  else if(p.min!=null&&p.max!=null)p.label=aiMoneyTxt(p.min)+'~'+aiMoneyTxt(p.max);
-  else if(p.min!=null)p.label=aiMoneyTxt(p.min)+' 이상';
-  else if(p.max!=null)p.label=aiMoneyTxt(p.max)+' 이하';
+  let base='';
+  if(p.bucket)base=PRICE[p.bucket]+'대';
+  else if(p.min!=null&&p.max!=null)base=aiMoneyShort(p.min)+'~'+aiMoneyShort(p.max);
+  else if(p.min!=null)base=aiMoneyShort(p.min)+' 이상';
+  else if(p.max!=null)base=aiMoneyShort(p.max)+' 이하';
+  if(p.total!=null&&p.max!=null)base='1인 ~'+aiMoneyShort(p.max)+'(총 '+aiMoneyShort(p.total)+'↓)';
+  else if(p.total!=null&&p.min!=null)base='1인 '+aiMoneyShort(p.min)+'~(총 '+aiMoneyShort(p.total)+')';
+  p.label=base;
+  if(party&&party>1&&base)p.label=party+'인 · '+base;
   return {p,work};
 }
 function aiLoadGaz(){
@@ -1560,7 +1934,7 @@ async function aiParse(raw){
   await aiLoadGaz();
   let work=text;
   const cut=s=>{if(s)work=work.split(s).join(' ')};
-  const it={raw:text,sido:'',sg:'',neigh:'',dongs:[],station:null,genres:[],gkws:[],buckets:null,price:{max:null,min:null,bucket:null,label:''},moods:[],kw:'',kws:[],tags:[],areaLabel:'전국'};
+  const it={raw:text,sido:'',sg:'',neigh:'',dongs:[],station:null,genres:[],gkws:[],buckets:null,price:{max:null,min:null,bucket:null,label:''},moods:[],kw:'',kws:[],tags:[],party:0,areaLabel:'전국'};
   let si=-1,ss='';
   SIDO_NAMES.forEach(s=>{const i=text.indexOf(s);if(i>=0&&(si<0||i<si||(i===si&&s.length>ss.length))){si=i;ss=s}});
   if(ss)it.sido=ss;
@@ -1594,6 +1968,9 @@ async function aiParse(raw){
     it.areaLabel=it.sido;cut(it.sido);
   }
   if(it.sido)cut(it.sido);
+  const pt=aiParseParty(work);
+  it.party=pt.party||0;
+  if(pt.hit)cut(pt.hit);
   const gm=[];
   AI_GENRE_KW.forEach(([kw,g])=>{
     const i=work.indexOf(kw);
@@ -1605,10 +1982,19 @@ async function aiParse(raw){
   const seen=new Set();
   gm.forEach(x=>{if(!seen.has(x.g)){seen.add(x.g);it.genres.push(x.g)}});
   it.gkws=gm.map(x=>x.kw).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
-  const pr=aiParsePrice(work);
+  const pr=aiParsePrice(work,it.party);
   it.price=pr.p;it.buckets=aiBuckets(pr.p);work=pr.work;
   AI_MOODS.forEach(m=>{if(m.re.test(work)){it.moods.push(m.id);work=work.replace(m.re,' ')}});
-  const toks=work.replace(/[^0-9A-Za-z가-힣\s]/g,' ').split(/\s+/).filter(t=>t.length>=2&&!AI_STOP.includes(t));
+  const rawToks=work.replace(/[^0-9A-Za-z가-힣\s]/g,' ').split(/\s+/);
+  const toks=[];
+  for(const t0 of rawToks){
+    if(t0.length<1)continue;
+    const t=aiCleanTok(t0);
+    if(t.length<2)continue;
+    if(AI_STOP.includes(t)||AI_STOP.includes(t0))continue;
+    if(toks.includes(t))continue;
+    toks.push(t);
+  }
   it.kws=toks.slice(0,4).map(t=>t.slice(0,12));
   it.kw=toks.slice(0,2).join(' ').slice(0,12);
   if(it.station)it.tags.push({id:'station',label:it.station.n+'역'});
@@ -1618,6 +2004,7 @@ async function aiParse(raw){
   else if(it.sido)it.tags.push({id:'region',label:it.sido+' 전체'});
   if(it.genres.length)it.tags.push({id:'genre',label:GENRES[it.genres[0]]});
   if(it.price.label)it.tags.push({id:'price',label:it.price.label});
+  else if(it.party>1)it.tags.push({id:'party',label:it.party+'인'});
   it.moods.forEach(m=>{const o=AI_MOODS.find(x=>x.id===m);if(o)it.tags.push({id:'mood:'+m,label:o.k})});
   if(it.kw)it.tags.push({id:'kw',label:'“'+it.kw+'”'});
   if(!it.tags.length)it.tags.push({id:'region',label:'전국'});
@@ -1655,6 +2042,17 @@ function aiScore(r,it){
   if(it.moods.includes('solo')){if(r[7]&&r[7]<=2)s+=8;if([0,1,2,4,7].includes(r[1]))s+=5;if(r[6]>1500)s+=3}
   if(it.moods.includes('local')){const y=r[11]?2026-r[11]:0;s+=y>=20?14:y>=12?9:y>=6?4:0;s-=Math.min(10,r[8]*0.12)}
   if(it.moods.includes('value')){if(r[7]===1)s+=8;else if(r[7]===2)s+=6}
+  if(it.moods.includes('quiet')){s-=Math.min(9,r[8]*0.07);if([1,3,10].includes(r[1]))s+=4;if(f.book)s+=3;if(r[9]>=60)s+=3}
+  if(it.moods.includes('mood')){if(f.mi>=3||f.bb>=2)s+=6;if(r[9]>=60)s+=4;if([3,8,9,10].includes(r[1]))s+=2}
+  if(it.moods.includes('view')){const t=(r[0]||'')+(r[13]||'');if(/(뷰|전망|루프탑|테라스|한강|야경)/.test(t))s+=14;if([3,10].includes(r[1]))s+=2}
+  if(it.moods.includes('outdoor')){const t=(r[0]||'')+(r[13]||'');if(/(야장|테라스|루프탑|정원|마당|노상)/.test(t))s+=12;if([9,3].includes(r[1]))s+=2}
+  if(it.moods.includes('room')){if(f.book)s+=9;if(r[7]>=3)s+=4;if(f.bb>=2||f.mi>=3)s+=4}
+  if(it.moods.includes('group')){if(f.book)s+=8;if(r[7]>=3)s+=8;if(r[6]>=500)s+=3;if([0,2,5].includes(r[1]))s+=4}
+  if(it.moods.includes('parents')){if([0,2,5].includes(r[1]))s+=10;if(f.book)s+=6;if(r[7]>=3)s+=3;if(r[11]&&2026-r[11]>=15)s+=4;if(f.mi>=3||f.bb>=2)s+=5;if(/(술집|술영장|포차|호프|이자카야|주점|펍|칵테일|와인바)/.test(r[0]||''))s-=9}
+  if(it.moods.includes('blind')){if(f.book)s+=8;if(r[7]>=3)s+=3;if(f.mi>=3||f.bb>=2)s+=4}
+  if(it.moods.includes('drink')){if([9,8].includes(r[1]))s+=10;if(r[7]&&r[7]<=3)s+=3}
+  if(it.moods.includes('new')){if(r[11]&&r[11]>=2023)s+=12;else if(r[11]&&r[11]<2016)s-=7}
+  if(it.party>=3){if(r[7]>=3)s+=5;if(r[6]>=500)s+=2}
   const kws=(it.kws&&it.kws.length)?it.kws:(it.kw?[it.kw]:[]);
   if(kws.length){
     let kb=0;
@@ -1784,7 +2182,32 @@ function aiWidenNote(it,res){
 }
 function renderAIExamples(){
   const box=$('#aiChips');if(!box)return;
-  box.innerHTML='<span class="ailab">EXAMPLES</span>'+AI_EXAMPLES.map(x=>'<button type="button" data-ex="'+esc(x)+'">'+esc(x)+'</button>').join('');
+  let h='<span class="ailab">+ 조건</span>';
+  AI_BUILD.forEach((g,gi)=>{
+    if(gi)h+='<span class="aiseg"></span>';
+    h+=g.items.map(it=>'<button type="button" class="f" data-fill="'+esc(it[0])+'" data-kind="'+it[1]+'" aria-label="'+esc(g.seg+' '+it[0])+' 입력창에 담기">'+esc(it[0])+'</button>').join('');
+  });
+  box.innerHTML=h;
+}
+let aiHintT=null;
+function aiHint(msg){
+  const el=$('#aiHint');if(!el)return;
+  el.textContent=msg;el.classList.add('on');
+  clearTimeout(aiHintT);aiHintT=setTimeout(function(){el.classList.remove('on')},2600);
+}
+function aiFillChip(btn){
+  const inp=$('#aiq');if(!inp||!btn)return;
+  const val=btn.dataset.fill||'',kind=btn.dataset.kind||'';
+  let cur=(inp.value||'').trim();
+  if(kind==='party'){
+    cur=cur.replace(/\d{1,2}\s*(?:인|명)[^,]*?(?:만|천|원)[^,]*/g,' ').replace(/[,\s]+/g,' ').trim();
+  }
+  const has=cur.split(/[,\s]+/).indexOf(val)>=0;
+  if(!has)cur=cur?cur.replace(/[,]+$/,'')+' '+val:val;
+  inp.value=cur;
+  try{inp.focus();inp.setSelectionRange(cur.length,cur.length)}catch(e){}
+  btn.classList.add('on');setTimeout(function(){btn.classList.remove('on')},900);
+  aiHint('입력창에 담았습니다 · 추천받기를 누르세요');
 }
 function aiPageSlice(res,page){
   const all=(res&&res.all&&res.all.length)?res.all:((res&&res.list)||[]);
@@ -1817,13 +2240,15 @@ function renderAIPanel(it,res,page){
   if(st.mood===false)it.moods.forEach(m=>{rlx['mood:'+m]=1});
   if(res.variant&&res.variant.level>0){rlx.region=1;rlx.station=1}
   const tags=it.tags.map(t=>'<span class="aitag'+(rlx[t.id]?' rlx':'')+'"'+(rlx[t.id]?' title="정확히 맞는 곳이 적어 이 조건은 넓혀서 골랐습니다"':'')+'><b>'+esc(t.label)+'</b><button data-rm="'+esc(t.id)+'" aria-label="이 조건 빼기">×</button></span>').join('');
+  const qk=AI_QUICK.filter(q=>!it.moods.includes(q[0])).map(q=>'<button data-addm="'+q[0]+'" aria-label="'+esc(q[1])+' 조건 덧붙여 다시 찾기">'+esc(q[1])+'</button>').join('');
+  const quickRow=(qk?'<div class="aiquick"><span class="qk">더 구체적으로 — 조건을 덧붙이면 바로 다시 찾습니다</span>'+qk+'</div>':'');
   const widen=aiWidenNote(it,res);
   const scope=(widen.length?'넓힌 조건에서 ':'같은 조건에서 ');
   const note=(widen.length?widen.join(' · ')+' 조건을 한 단계 넓혀 골랐습니다. ':'')+(res.total>allN?scope+res.total+'곳이 맞아 상위 '+allN+'곳을 '+AI_PAGE+'곳씩 돌려 보여 드립니다.':(pages>1?scope+allN+'곳을 '+AI_PAGE+'곳씩 돌려 보여 드립니다.':''));
   if(!list.length){
     p.innerHTML='<div class="aiph"><div><span class="k">AI PICK</span><h2>조건을 조금 바꿔 볼까요</h2><div class="q">“'+esc(it.raw)+'”</div></div><button class="aix" aria-label="닫기">×</button></div>'
-      +'<div class="aitags">'+tags+'</div>'
-      +'<div class="aiempty">이 조건에 맞는 집을 찾지 못했습니다. 지역이나 예산을 조금 넓히거나, 아래 예시로 다시 시도해 보세요.</div>';
+      +'<div class="aitags">'+tags+'</div>'+quickRow
+      +'<div class="aiempty">이 조건에 맞는 집을 찾지 못했습니다. 지역이나 예산을 조금 넓히거나, 아래 조건을 덧붙여 다시 시도해 보세요.</div>';
     return;
   }
   const used=new Set();
@@ -1841,10 +2266,13 @@ function renderAIPanel(it,res,page){
   p.innerHTML='<div class="aiph"><div><span class="k">AI PICK · '+list.length+'곳</span><h2>이런 곳은 어떠세요</h2><div class="q">“'+esc(it.raw)+'” — '+esc(it.tags.map(t=>t.label).join(' · '))+'</div></div>'
     +'<div class="aiph-act">'+(pages>1?'<button class="airot" data-airot="1" aria-label="다른 추천 보기">↻ 다른 추천 보기</button>':'')+'<button class="aix" aria-label="닫기">×</button></div></div>'
     +'<div class="aitags">'+tags+(note?'<span class="ainote">'+esc(note)+'</span>':'')+(pages>1?'<span class="aipg">'+(page+1)+' / '+pages+' 묶음</span>':'')+'</div>'
+    +quickRow
     +'<div class="aicards">'+cards+'</div>'
     +'<div class="aifoot"><span class="note">카드를 누르면 사진·메뉴·예약 링크가 열리고, 지도·리스트·비서 노트도 같은 조건으로 맞춰 두었습니다.</span>'
     +rotBtn
-    +'<button data-aiview="map">지도에서 보기</button><button data-aiview="list">리스트로 보기</button><button class="dark" data-aiview="reset">조건 초기화</button></div>';
+    +'<button data-aiview="map">지도에서 보기</button><button data-aiview="list">리스트로 보기</button>'
+    +'<button class="act" data-share="1">💬 카톡으로 보내기</button><button class="act" data-saveimg="1">📷 이미지 저장</button>'
+    +'<button class="dark" data-aiview="reset">조건 초기화</button></div>';
 }
 async function aiSync(it,res){
   const area=(res&&res.variant)?res.variant:{station:it.station,dongs:it.dongs,sido:it.sido,sg:it.sg};
@@ -1908,7 +2336,8 @@ function aiRemoveTag(id){
   if(id==='region'){c.neigh='';c.dongs=[];c.sido='';c.sg='';c.station=null;c.areaLabel='전국';c.tags=c.tags.filter(t=>t.id!=='station')}
   else if(id==='station'){c.station=null}
   else if(id==='genre'){c.genres=[];c.gkws=[]}
-  else if(id==='price'){c.price={max:null,min:null,bucket:null,label:''};c.buckets=null}
+  else if(id==='price'){c.price={max:null,min:null,bucket:null,label:''};c.buckets=null;c.party=0;c.tags=c.tags.filter(t=>t.id!=='party')}
+  else if(id==='party'){c.party=0}
   else if(id==='kw'){c.kw='';c.kws=[]}
   else if(id.indexOf('mood:')===0){const m=id.slice(5);c.moods=c.moods.filter(x=>x!==m)}
   if(!c.genres.length)c.tags=c.tags.filter(t=>t.id!=='genre');
@@ -1916,23 +2345,41 @@ function aiRemoveTag(id){
   AI.intent=c;
   aiRunQuery(c.raw,{intent:c});
 }
-function aiReset(){
-  S.ai=null;AI.intent=null;AI.res=null;AI.view=null;AI.page=0;AI.lastTags='';AI.lastRaw='';AI.avoidOn=false;AI.avoid=null;AI.seenSig='';AI.seen=null;
+const AI_MOOD_TXT={quiet:'조용한',book:'예약 되는',nowait:'웨이팅 없이',value:'가성비',room:'룸',group:'회식',mood:'분위기 좋은',view:'뷰 좋은',parents:'부모님 모시고' };
+function aiAddMood(id){
+  const it=AI.intent;if(!it||it.moods.includes(id))return;
+  const m=AI_MOODS.find(x=>x.id===id);
+  const c={...it,moods:it.moods.concat([id]),genres:it.genres.slice(),gkws:(it.gkws||[]).slice(),kws:(it.kws||[]).slice(),dongs:it.dongs.slice(),price:{max:it.price.max,min:it.price.min,bucket:it.price.bucket,label:it.price.label,word:it.price.word},tags:it.tags.concat([{id:'mood:'+id,label:m?m.k:id}])};
+  c.raw=(it.raw+' '+(AI_MOOD_TXT[id]||(m?m.k:''))).replace(/\s+/g,' ').trim();
+  AI.intent=c;
+  $('#aiq').value=c.raw;
+  aiRunQuery(c.raw,{intent:c});
+}
+function aiReset(){  S.ai=null;AI.intent=null;AI.res=null;AI.view=null;AI.page=0;AI.lastTags='';AI.lastRaw='';AI.avoidOn=false;AI.avoid=null;AI.seenSig='';AI.seen=null;
   $('#aiq').value='';$('#aiPanel').classList.remove('on');
   $('#freset').onclick();
 }
 (function aiBind(){
   renderAIExamples();
+  if(window.innerWidth<=900){const q=$('#aiq');if(q)q.placeholder='예) 성수 2인 5만 이하 조용한 파스타'}
   const form=$('#aiForm');
   if(form)form.addEventListener('submit',e=>{e.preventDefault();aiRunQuery($('#aiq').value)});
   const chips=$('#aiChips');
-  if(chips)chips.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;aiRunQuery(b.dataset.ex)});
+  if(chips)chips.addEventListener('click',e=>{
+    const f=e.target.closest('[data-fill]');
+    if(f){aiFillChip(f);return}
+    const b=e.target.closest('[data-ex]');if(!b)return;aiRunQuery(b.dataset.ex);
+  });
+  const guide=$('#aiGuide');
+  if(guide)guide.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;aiRunQuery(b.dataset.ex)});
   const p=$('#aiPanel');
   if(p)p.addEventListener('click',e=>{
     if(e.target.closest('.aix')){p.classList.remove('on');return}
     if(e.target.closest('[data-airot]')){aiRotate();return}
     const rm=e.target.closest('[data-rm]');
     if(rm){aiRemoveTag(rm.dataset.rm);return}
+    const am=e.target.closest('[data-addm]');
+    if(am){aiAddMood(am.dataset.addm);return}
     const card=e.target.closest('.aicard[data-ai]');
     if(card){
       const i=+card.dataset.ai,r=(AI.view&&AI.view[i])?AI.view[i].r:null;

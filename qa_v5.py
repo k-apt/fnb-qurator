@@ -94,12 +94,18 @@ async def run(name, w, h, mobile):
         await page.goto(f"http://127.0.0.1:{SRV['port']}/index.html?v={name}{os.getpid()}", wait_until='networkidle')
         await page.wait_for_timeout(1500)
         out['brand'] = await page.evaluate("()=>({brand:(document.querySelector('.brand')||{}).innerText,title:document.title,ogsite:document.querySelector('meta[property=\"og:site_name\"]').content,ogtitle:document.querySelector('meta[property=\"og:title\"]').content})")
-        out['examples'] = await page.evaluate("()=>[...document.querySelectorAll('#aiChips [data-ex]')].map(b=>b.textContent)")
+        out['examples'] = await page.evaluate("()=>[...document.querySelectorAll('#aiChips [data-fill]')].map(b=>b.textContent)")
         out['first'] = await metrics(page)
         await page.screenshot(path=f'{SHOT}/v5-{name}-home.png', full_page=False)
 
-        # 예시 칩 클릭 → 실행되는지
-        await page.locator('#aiChips [data-ex]').nth(1).click()
+        # 조립 칩 클릭 → 입력창에 담기는지 (v5.2: 예시 문장은 가이드 줄에서 즉시 실행)
+        await page.locator('#aiChips [data-fill]').nth(1).click()
+        out['chipFill'] = await page.evaluate("()=>document.querySelector('#aiq').value")
+        if await page.is_visible('#aiGuide [data-ex]'):
+            await page.locator('#aiGuide [data-ex]').first.click()
+        else:
+            await page.fill('#aiq', '오늘 저녁 성수 2인 5만원 이하 조용한 파스타, 예약 되는 곳')
+            await page.click('#aigo')
         try:
             await page.wait_for_selector('#aiPanel .aicard', timeout=25000)
         except Exception as e:

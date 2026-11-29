@@ -7,8 +7,13 @@ iframe{border:0;background:#fff;display:block}
 </style></head><body>
 <div class="row">
   <div><div class="cap">iPhone 390 × 844</div>
-    <iframe id="m" src="index.html?qa=1" width="390" height="844"></iframe></div>
-  <div><div class="cap">iPhone 390 full (2400)</div>
-    <iframe src="index.html?qa=2" width="390" height="2400"></iframe></div>
+    <iframe id="a" width="390" height="844"></iframe></div>
+  <div><div class="cap">iPhone 390 full (2600)</div>
+    <iframe id="b" width="390" height="2600"></iframe></div>
 </div>
+<script>
+const v=Date.now();
+document.getElementById('a').src='index.html?v='+v;
+document.getElementById('b').src='index.html?v='+(v+1);
+</script>
 </body></html>

@@ -2,6 +2,16 @@
 
 전국 요식업 데이터를 통합해 만든 미식 큐레이션 웹앱. 배포: **https://fnb-curator.web.app** (Firebase Hosting, 프로젝트 `fnb-curator`, Spark 무료)
 
+
+## 0. 화면 (2026-11-29 v3)
+
+- 메인 = **포지셔닝맵(2번) + 비서 노트(3번)** 2단. 오른쪽 도크의 세 버튼이 **리스트(1)·비교(4)·코스(5)** 를 드로어로 연다(모바일은 하단 필 버튼 → 바텀시트).
+- 톤: 딥 네이비 `#162138` 헤더 풀밴드 + 딥 버건디 `#6D1D2A`, `MaruBuri`(제목) + `Pretendard`(본문) + `Instrument Serif`(숫자·라틴). 네모 테두리·라벨 박스 최소화.
+- 포지셔닝 축: 기본 `X=리뷰 모수(로그) × Y=감도·큐레이션 지수`, 프리셋 `예산 × 감도`(1인 가격 5구간), `업력 × 인기`(개업연차 × 리뷰). 사분면 분할선은 화면에 보이는 후보 풀의 중앙값.
+- 지도에는 **후보 풀**만 찍는다: 큐레이션 신호(미쉐린·블루리본·큐레이션)·감도 45+·리뷰 300+ 중 하나 이상. 전체 매장은 상단 카운터에만 표기.
+- 권역 칩: 성수·한남·을지로·강남·잠실·홍대·종로 → 해당 시군구 청크 로드 후 동(洞) 필터(`dongs`).
+- 전국 뷰: `data/national_sample.json`(권역별 감도 상위 3 + 랜덤 20, 7,985곳)이 아니라 **`featured.json` 큐레이션 600선**을 쓴다. 표본 파일은 `build/build_national.py`로 재생성 가능하며 현재 화면에서는 쓰지 않는다.
+
 ## 1. 데이터 통합 (Entity Resolution)
 
 `build/build_pts.py → build_clusters.py → build_years.py → score.py → build_chunks.py → sido_chunks.py`
@@ -55,6 +65,15 @@
 부분 재배포(빠른 경로): 바뀐 파일만 `tar czf patchN.tar.gz public/index.html public/og-banner.png`로 묶어 Cloud Shell `~/`에 업로드 → `cd ~ && tar xzf patchN.tar.gz -C site && cd site && firebase deploy --only hosting -P fnb-curator`. Cloud Shell 홈의 `~/site`(158MB 청크 포함)가 유지되므로 전체 재업로드는 필요 없다.
 
 전체 재배포: `tar czf fnb_site_full.tar.gz public firebase.json` (~40MB) → `split -b 8M -d -a 2 fnbdata.part` → Cloud Shell 업로드 메뉴로 part00~04를 하나씩 업로드 → `cat fnbdata.part* > fnbdata.tar.gz && md5sum` 대조 → `rm -rf ~/site/public/data && tar xzf fnbdata.tar.gz -C ~/site && cd ~/site && firebase deploy --only hosting -P fnb-curator`.
+
+
+## 4-2. GitHub Pages 배포 (2026-11-29 추가)
+
+- `main` 브랜치 루트가 곧 사이트다. Pages 설정: Source = `main` / `/` (legacy build).
+- 배포 대상 파일: `index.html`, `assets/`, `data/`(index·featured·stats·sido_index·s00~s18·r000~r389·national_sample), `.nojekyll`.
+- 갱신: `cp public/index.html index.html` 후 `git add index.html data && git commit && git push` → 1~2분 뒤 `https://k-apt.github.io/fnb-qurator/` 반영. 데이터가 바뀌면 `cp public/data/*.json data/`도 함께.
+- `public/`은 Firebase용 원본, 루트 `index.html`·`data/`는 Pages용 사본이다(내용 동일, `.gitignore`에 `public/` 제외).
+- QA 하네스: `/qa-mobile.html`(390px iframe 2개) — 모바일 레이아웃 육안 검수용.
 
 ## 4-1. OG 공유 배너
 

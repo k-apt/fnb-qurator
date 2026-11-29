@@ -23,7 +23,7 @@ UAS = [UA,
        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36']
 _rl = threading.Lock()
 _last = [0.0]
-MIN_GAP = 0.55  # 전역 요청 간격(초)
+MIN_GAP = float(__import__('os').environ.get('MINGAP', '0.55'))  # 전역 요청 간격(초)
 
 def pace():
     with _rl:

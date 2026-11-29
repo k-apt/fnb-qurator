@@ -100,7 +100,7 @@
 ### 5-2. 매장 사진
 - 원천: **다이닝코드** `data/diningcode_all.parquet`의 `image`(621,521곳 전수, `d12zq4w4guyljn.cloudfront.net` 300×300 webp) + **카카오맵 raw** `raw/items_food_*.jsonl`의 `img`(t1.kakaocdn.net만 사용, 네이버 blog 호스트는 리퍼러 403이라 제외).
 - 매칭: 상호 정규화 + 0.002° 격자(≈220m, 실제 매칭 거리 150m 이내) — `build/img_match.py` → `build/img_map2.py`.
-- 적용 범위: **지역 청크당 상위 200곳(총 51,502건)** + **전국 featured 600선 중 546곳**(이 중 291곳은 다이닝코드+카카오 2장 갤러리).
+- 적용 범위: **지역 청크·시도 청크당 상위 200곳(51,502+3,031건)** + **전국 featured 600선 중 546곳**(이 중 291곳은 다이닝코드+카카오 2장 갤러리).
 - 레코드 확장: 청크 배열 `[14]=썸네일`, `[15]=원본(다이닝코드 `300_300_` 접두 제거 시 원본 크기)`. featured 객체는 `img`/`ib`/`gal`.
 - UI: 비서 노트 카드 64px 썸네일, SELECTED 상세 커버(206px)·2장 갤러리, 비교 카드 상단 이미지, 코스 단계 62px 썸네일, 리스트 34px 썸네일. 모두 `loading="lazy"` + `onerror` 시 첫 글자 모노그램으로 대체(깨진 아이콘 없음).
 - 핫링크 검증: CloudFront·t1.kakaocdn은 외부 리퍼러에서 200, `public/data` 총량 167MB(이전 158MB).

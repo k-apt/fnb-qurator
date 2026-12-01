@@ -735,7 +735,7 @@ const GXC={
    sub:'대만 5,829곳 × Just OnePick · 미쉐린 별 · 흑진주 · 구글맵 교차',
    h1:'미쉐린 등재',h2:'원픽 릴스·쇼츠',h3:'시·현',lead:'대만 5,829곳. 시·현을 고르면 구·거리별로 좁혀 봅니다.'}
 };
-const GXVER='20261201d';
+const GXVER='20261201e';
 const GX_NEIGH={cn:[{k:'상하이',l1:'상하이시',l2:'상하이'},{k:'베이징',l1:'베이징시',l2:'베이징'},{k:'광저우',l1:'광둥성',l2:'광저우'},{k:'청두',l1:'쓰촨성',l2:'청두'},{k:'항저우',l1:'저장성',l2:'항저우'}],
  hk:[{k:'센트럴',l1:'홍콩섬',l2:'센트럴'},{k:'완차이',l1:'홍콩섬',l2:'완차이'},{k:'침사추이',l1:'구룡',l2:'침사추이'},{k:'몽콕',l1:'구룡',l2:'몽콕'},{k:'마카오',l1:'마카오',l2:'마카오'}],
  tw:[{k:'타이베이',l1:'타이베이시',l2:''},{k:'타이중',l1:'타이중시',l2:''},{k:'타이난',l1:'타이난시',l2:''},{k:'신베이',l1:'신베이시',l2:''},{k:'가오슝',l1:'가오슝시',l2:''}]};
@@ -1941,7 +1941,8 @@ function gxMapUrl(r){
 }
 function gxAwardText(r){
   const e=jx(r),mi=(r[10]>>8)&7,aw=(r[10]>>11)&3,t=[];
-  if(mi>=3)t.push('미쉐린 '+['','','','1★','2★','3★'][mi]);
+  const tierKnown=/[123]\s*스타/.test(String(e.aw||''));
+  if(mi>=3)t.push(tierKnown?('미쉐린 '+['','','','1★','2★','3★'][mi]):'미쉐린 스타');
   else if(mi===2)t.push('빕구르망');
   if(aw===3)t.push('흑진주 3钻');
   else if(aw===2)t.push('흑진주 2钻');
@@ -1954,9 +1955,10 @@ function gxNote(r){
   const where=gxPlace(r)||'이 동네';
   const rate=r[5]?('구글 ★'+r[5].toFixed(1)+(r[6]?'('+fmt(r[6])+')':'')):'';
   const p=r[7]?priceTxt(r):'가격 미공개';
+  const tierKnown=/[123]\s*스타/.test(String(e.aw||''));
   if(mi>=5)return `미쉐린 ★★★ — ${g}. ${where}에서도 손꼽히는 자리입니다. ${rate?rate+'.':''} 예약은 몇 달 전에 닫히는 편입니다.`;
-  if(mi===4)return `미쉐린 ★★ — ${g} ${p}. ${rate?rate+'.':''} 기념일·접대 자리에서 무리 없는 선택입니다.`;
-  if(mi===3)return `미쉐린 ★ — ${g}, ${p}. ${rate?rate+'.':''} 한 끼 제대로 해볼 만한 집입니다.`;
+  if(mi===4)return `미쉐린 ${tierKnown?'★★':'2스타'} — ${g} ${p}. ${rate?rate+'.':''} 기념일·접대 자리에서 무리 없는 선택입니다.`;
+  if(mi===3)return `미쉐린 ${tierKnown?'★':'스타 선정'} — ${g}, ${p}. ${rate?rate+'.':''} 한 끼 제대로 해볼 만한 집입니다.`;
   if(mi===2)return `빕구르망 — 합리적인 ${g} ${p}. ${rate?rate+'.':''} 가격 대비 만족도로 뽑힌 집입니다.`;
   const aw3=(r[10]>>11)&3;
   if(aw3>=3)return `흑진주 3钻 — ${g} ${p}. ${where} 최상위로 꼽히는 집입니다. ${rate?rate+'.':''}`;
@@ -1970,7 +1972,8 @@ function gxNote(r){
 }
 function gxSig(r){
   const e=jx(r),t=[],mi=(r[10]>>8)&7,aw=(r[10]>>11)&3;
-  if(mi>=3)t.push('미쉐린 '+['','','','1★','2★','3★'][mi]);
+  const tierKnown=/[123]\s*스타/.test(String(e.aw||''));
+  if(mi>=3)t.push(tierKnown?('미쉐린 '+['','','','1★','2★','3★'][mi]):'미쉐린 스타');
   else if(mi===2)t.push('빕구르망');
   if(aw===3)t.push('흑진주 3钻');else if(aw===2)t.push('흑진주 2钻');else if(aw===1)t.push((e.aw&&String(e.aw).indexOf('오픈')>=0)?'오픈라이스':'흑진주 1钻');
   if(e.g)t.push(e.g);

@@ -1953,7 +1953,7 @@ function detailHtmlJP(r){
   if(e.b) meta.push(['가격',e.b]);
   if(e.st) meta.push(['최단역',e.st]);
   if(e.g) meta.push(['업종',esc(e.g)]);
-  meta.push(['출처',[e.n>1?e.n+'곳 교차':'단일 출처'].concat(e.tu?'타베로그':[],e.mu?'미쉐린':[],e.hu?'핫페퍼':[],e.ou?'OMAKASE':[],e.pu?'포켓콘시어지':[]).filter(Boolean).join(' · ')]);
+  meta.push(['출처',[e.n>1?e.n+'곳 교차':'1곳'].concat(e.tu?'타베로그':[],e.mu?'미쉐린':[],e.hu?'핫페퍼':[],e.ou?'OMAKASE':[],e.pu?'포켓콘시어지':[]).filter(Boolean).join(' · ')]);
   return `<div class="dk">SELECTED · ${rt?'타베로그 '+rt.toFixed(2):'타베로그 미등록'}${rv?' · '+fmt(rv)+' 리뷰':''}${e.k?' · 원픽 '+e.k:''}</div>
     <div class="dn">${esc(r[0])}${jn?`<span class="jpn">${esc(jn)}</span>`:''}</div>
     <div class="dm">${[jWard(r),r[2],gName(r),priceTxt(r)].filter(Boolean).map(esc).join(' · ')}</div>

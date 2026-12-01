@@ -735,6 +735,7 @@ const GXC={
    sub:'대만 5,829곳 × Just OnePick · 미쉐린 별 · 흑진주 · 구글맵 교차',
    h1:'미쉐린 등재',h2:'원픽 릴스·쇼츠',h3:'시·현',lead:'대만 5,829곳. 시·현을 고르면 구·거리별로 좁혀 봅니다.'}
 };
+const GXVER='20261201c';
 const GX_NEIGH={cn:[{k:'상하이',l1:'상하이시',l2:'상하이'},{k:'베이징',l1:'베이징시',l2:'베이징'},{k:'광저우',l1:'광둥성',l2:'광저우'},{k:'청두',l1:'쓰촨성',l2:'청두'},{k:'항저우',l1:'저장성',l2:'항저우'}],
  hk:[{k:'센트럴',l1:'홍콩섬',l2:'센트럴'},{k:'완차이',l1:'홍콩섬',l2:'완차이'},{k:'침사추이',l1:'구룡',l2:'침사추이'},{k:'몽콕',l1:'구룡',l2:'몽콕'},{k:'마카오',l1:'마카오',l2:'마카오'}],
  tw:[{k:'타이베이',l1:'타이베이시',l2:''},{k:'타이중',l1:'타이중시',l2:''},{k:'타이난',l1:'타이난시',l2:''},{k:'신베이',l1:'신베이시',l2:''},{k:'가오슝',l1:'가오슝시',l2:''}]};
@@ -2018,9 +2019,9 @@ async function loadGXData(){
   const c=S.country;
   if(!S.gx[c]){
     const [idx,feat,places]=await Promise.all([
-      fetch('data/'+c+'/index.json').then(r=>r.json()),
-      fetch('data/'+c+'/featured.json').then(r=>r.json()),
-      fetch('data/'+c+'/places.json').then(r=>r.json())
+      fetch('data/'+c+'/index.json?v='+GXVER).then(r=>r.json()),
+      fetch('data/'+c+'/featured.json?v='+GXVER).then(r=>r.json()),
+      fetch('data/'+c+'/places.json?v='+GXVER).then(r=>r.json())
     ]);
     S.gx[c]={idx:idx,feat:feat,places:places};
   }

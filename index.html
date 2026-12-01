@@ -1593,7 +1593,7 @@ function summaryText(){
   if(S.price)p.push(plist()[S.price]);
   if(S.priceMax)p.push(['','3천엔 이하','8천엔 이하','1.5만엔 이하','3만엔 이하','3만엔~'][S.priceMax]||'');
   if(S.ai)p.push('AI 추천');
-  if(S.f.cur)p.push('큐레이션');
+  if(S.f.cur)p.push(isJP()?'수상·선정':'큐레이션');
   if(S.f.book)p.push('예약');
   if(S.f.wait)p.push('웨이팅');
   if(S.f.priced)p.push('가격확인');

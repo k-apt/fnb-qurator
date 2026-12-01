@@ -1945,7 +1945,7 @@ function detailHtmlJP(r){
   let img='';
   if(cover) img=`<span class="thumb dimg" style="display:block;height:180px;border:1px solid var(--line)"><img src="${esc(cover)}" alt="${esc(r[0])}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'"><i aria-hidden="true">${esc((r[0]||'·').slice(0,1))}</i></span>`;
   const meta=[];
-  if(e.h) meta.push(['영업시간',e.h]);
+  if(e.h) meta.push(['영업시간',esc(e.h)+(/[가-힣]/.test(e.h)?'':' <span class="jpn">원문</span>')]);
   if(e.c) meta.push(['정기휴무',e.c]);
   if(e.p) meta.push(['전화',`<a href="tel:${esc(e.p.replace(/[^0-9+]/g,''))}" style="color:var(--burgundy)">${esc(e.p)}</a>`]);
   if(e.s) meta.push(['좌석',e.s]);

@@ -233,6 +233,8 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
 .qbar{display:flex;gap:14px;padding:6px 0 5px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-top:4px}
 .qbar button{background:none;border:0;padding:3px 0;font-size:11px;color:var(--muted);cursor:pointer;border-bottom:1px solid transparent}
 .qbar button.on{color:var(--burgundy);border-bottom-color:var(--burgundy);font-weight:600}
+.qbar .qdot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:1px;transition:opacity .15s}
+.qbar button:not(.on) .qdot{opacity:.75}
 .legend{display:flex;gap:15px;padding:7px 0 0;font-size:9.5px;color:#7A7A7A;letter-spacing:.02em;flex-wrap:wrap}
 .legend b{font-weight:400}
 .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:middle}
@@ -741,10 +743,10 @@ body{background:#fff;color:#0A0A0A}
       </div>
       <div class="qbar" id="quads">
         <button class="on" data-q="all">전체</button>
-        <button data-q="gem">숨은 감도픽</button>
-        <button data-q="hot">검증된 핫플</button>
-        <button data-q="local">동네 편한집</button>
-        <button data-q="mass">대중 인기</button>
+        <button data-q="gem"><i class="qdot" style="background:#0D9488"></i>숨은 감도픽</button>
+        <button data-q="hot"><i class="qdot" style="background:#1D4ED8"></i>검증된 핫플</button>
+        <button data-q="local"><i class="qdot" style="background:#9F1239"></i>동네 편한집</button>
+        <button data-q="mass"><i class="qdot" style="background:#D97706"></i>대중 인기</button>
       </div>
       <div class="mapwrap">
         <canvas id="map" height="360"></canvas>
@@ -1086,7 +1088,17 @@ function baseFiltered(){
   if(S.q){const q=S.q.toLowerCase();a=a.filter(r=>(r[0]||'').toLowerCase().includes(q)||(r[2]||'').toLowerCase().includes(q)||(r[12]||'').toLowerCase().includes(q)||(r[13]||'').toLowerCase().includes(q)||(isFK()&&((jx(r).j||'').toLowerCase().includes(q)||(jx(r).e||'').toLowerCase().includes(q)||(jx(r).g||'').toLowerCase().includes(q)||(jx(r).st||'').toLowerCase().includes(q))))}
   return a;
 }
-function quadrant(r){const pop=r[8],sens=r[9];if(pop<50&&sens>=50)return'gem';if(pop>=50&&sens>=50)return'hot';if(pop<50&&sens<50)return'local';return'mass'}
+let _qcut=null;
+function poolNoQuad(){const q=S.quad;S.quad='all';_qcut=null;const p=mapPool();S.quad=q;return p}
+function quadCuts(){
+  if(_qcut)return _qcut;
+  const p=poolNoQuad(), xs=p.map(r=>pos(r)[0]).sort((a,b)=>a-b), ys=p.map(r=>pos(r)[1]).sort((a,b)=>a-b);
+  const med=a=>a.length?a[Math.floor(a.length/2)]:0;
+  const [[x0,x1],[y0,y1]]=domain(p), cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  _qcut={x:cl(med(xs),x0+(x1-x0)*.22,x0+(x1-x0)*.78), y:cl(med(ys),y0+(y1-y0)*.22,y0+(y1-y0)*.78)};
+  return _qcut;
+}
+function quadrant(r){const c=quadCuts(),[x,y]=pos(r);return (x>=c.x)?(y>=c.y?'hot':'mass'):(y>=c.y?'gem':'local')}
 function filtered(){
   let a=baseFiltered();
   if(!S.favOnly){
@@ -1111,6 +1123,36 @@ const ranked=()=>{const a=filtered().slice();return isFR()?a.sort((x,y)=>frScore
 
 /* ---------- positioning map ---------- */
 let pts=[];
+/* 사분면 점 색 — 블랙앤화이트 톤 위에서 서로 헷갈리지 않는 4색 */
+const QC={gem:'#0D9488',hot:'#1D4ED8',local:'#9F1239',mass:'#D97706'};
+const QK=['gem','hot','local','mass'];
+function quadLabels(){return isFR()?['숨은 감도픽','권위·감도 상위','캐주얼','가이드 최상위']:['숨은 감도픽','검증된 핫플','동네 편한집','대중 인기']}
+function hexA(h,a){const n=parseInt(h.slice(1),16);return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
+let FLAGLEG=['미쉐린·스타','블루리본·큐레이션','일반 매장'];
+const FLAGCOL=['#0A0A0A','#333333','#0A0A0A'];
+function setFlagLegend(a,b,c){FLAGLEG=[a||FLAGLEG[0],b||FLAGLEG[1],c||FLAGLEG[2]];renderLegend()}
+function renderLegend(){
+  const el=document.querySelector('.legend'); if(!el)return;
+  if(S.preset==='default'){
+    const L=quadLabels();
+    el.innerHTML=QK.map((k,i)=>`<span><i class="dot" style="background:${QC[k]}"></i><b>${esc(L[i])}</b></span>`).join('')
+      +'<span style="color:#A9A9A9">점이 클수록 리뷰 많음</span>';
+  }else{
+    el.innerHTML=FLAGLEG.map((t,i)=>`<span><i class="dot" style="background:${FLAGCOL[i]}"></i><b>${esc(t)}</b></span>`).join('');
+  }
+}
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath()}
+function drawQBadge(ctx,txt,col,x,y,al){
+  ctx.font='600 8.5px Pretendard,sans-serif';
+  const tw=ctx.measureText(txt).width,h=15,padx=6,dotw=9,w=tw+dotw+padx*2;
+  const bx=al==='left'?x:x-w;
+  rrect(ctx,bx,y,w,h,3);
+  ctx.fillStyle='rgba(255,255,255,.94)';ctx.fill();
+  ctx.strokeStyle=hexA(col,.55);ctx.lineWidth=1;ctx.stroke();
+  ctx.beginPath();ctx.arc(bx+padx+2.6,y+h/2,2.6,0,6.283);ctx.fillStyle=col;ctx.fill();
+  ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.fillStyle='#2A2A2A';ctx.fillText(txt,bx+padx+dotw,y+h/2+.3);
+}
 const lg=rc=>Math.log10(1+(rc||0));
 function pos(r){
   if(isFR()){
@@ -1162,32 +1204,41 @@ function drawMap(){
   const [[x0,x1],[y0,y1]]=domain(arr);
   const X=v=>padL+((Math.max(x0,Math.min(x1,v))-x0)/(x1-x0))*pw;
   const Y=v=>padT+ph-((Math.max(y0,Math.min(y1,v))-y0)/(y1-y0))*ph;
+  const QUADMODE=S.preset==='default';
   const [mPop,mSens]=medians(arr);
-  const mx=X(mPop),my=Y(mSens);
-  if(S.preset==='default'&&arr.length>6){
-    ctx.fillStyle='rgba(0,0,0,.07)';ctx.fillRect(padL,padT,mx-padL,my-padT);
-    ctx.fillStyle='rgba(0,0,0,.065)';ctx.fillRect(mx,padT,padL+pw-mx,my-padT);
-    ctx.fillStyle='rgba(0,0,0,.022)';ctx.fillRect(padL,my,mx-padL,padT+ph-my);
-    ctx.fillStyle='rgba(0,0,0,.05)';ctx.fillRect(mx,my,padL+pw-mx,padT+ph-my);
-  }else{ctx.fillStyle='rgba(0,0,0,.018)';ctx.fillRect(padL,padT,pw,ph)}
-  ctx.strokeStyle='rgba(229,229,229,.5)';ctx.lineWidth=1;
+  let mx=X(mPop),my=Y(mSens);
+  if(QUADMODE){const c=quadCuts();mx=X(c.x);my=Y(c.y)}
+  ctx.fillStyle='#FFFFFF';ctx.fillRect(padL,padT,pw,ph);
+  if(QUADMODE&&arr.length>6){
+    ctx.fillStyle='rgba(0,0,0,.008)';ctx.fillRect(mx,padT,padL+pw-mx,my-padT);
+  }else{ctx.fillStyle='rgba(0,0,0,.015)';ctx.fillRect(padL,padT,pw,ph)}
+  ctx.strokeStyle='#EFEFEF';ctx.lineWidth=1;
   [0.25,0.5,0.75].forEach(t=>{const gx=padL+pw*t,gy=padT+ph*t;
     ctx.beginPath();ctx.moveTo(gx,padT);ctx.lineTo(gx,padT+ph);ctx.stroke();
     ctx.beginPath();ctx.moveTo(padL,gy);ctx.lineTo(padL+pw,gy);ctx.stroke()});
-  ctx.strokeStyle='#DCDCDC';ctx.strokeRect(padL+.5,padT+.5,pw-1,ph-1);
+  if(QUADMODE&&arr.length>6&&S.quad==='all'){
+    ctx.save();ctx.setLineDash([4,3]);ctx.strokeStyle='#8F8F8F';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(Math.round(mx)+.5,padT);ctx.lineTo(Math.round(mx)+.5,padT+ph);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(padL,Math.round(my)+.5);ctx.lineTo(padL+pw,Math.round(my)+.5);ctx.stroke();
+    ctx.restore();
+  }
+  ctx.strokeStyle='#CFCFCF';ctx.strokeRect(padL+.5,padT+.5,pw-1,ph-1);
+  const qOf=r=>QUADMODE?quadrant(r):null;
   pts=[];
   arr.forEach(r=>{
     const [x,y]=pos(r);
     if(x<x0||x>x1||y<y0||y>y1)return;
     const hx=(hash(r[0])%100)/100-.5,hy=(hash(r[0]+'y')%100)/100-.5;
     const jx=S.preset==='budget'?36:(S.preset==='tenure'?7:6);
-    pts.push({r,px:X(x)+hx*jx,py:Y(y)+hy*11});
+    const cx=Math.max(padL+3,Math.min(padL+pw-3,X(x)+hx*jx)),cy=Math.max(padT+3,Math.min(padT+ph-3,Y(y)+hy*11));
+    pts.push({r,px:cx,py:cy,q:qOf(r)});
   });
   pts.forEach(o=>{
     const f=flagsOf(o.r);
-    const rad=Math.max(1.3,Math.min(4,1.2+Math.log10(1+o.r[6])*.8));
+    const rad=Math.max(1.35,Math.min(4.2,1.25+Math.log10(1+o.r[6])*.8));
     ctx.beginPath();ctx.arc(o.px,o.py,rad,0,6.283);
-    if(f.mi>=3)ctx.fillStyle='rgba(0,0,0,.88)';
+    if(o.q)ctx.fillStyle=hexA(QC[o.q],f.mi>=3?.96:((f.bb>0||f.cu>0)?.82:.68));
+    else if(f.mi>=3)ctx.fillStyle='rgba(0,0,0,.88)';
     else if(f.bb>0||f.cu>0)ctx.fillStyle='rgba(0,0,0,.6)';
     else ctx.fillStyle='rgba(0,0,0,.3)';
     ctx.fill();
@@ -1210,20 +1261,17 @@ function drawMap(){
   });
   if(S.sel){
     const o=pts.find(p=>p.r===S.sel);
-    if(o){ctx.beginPath();ctx.arc(o.px,o.py,7.5,0,6.283);ctx.strokeStyle='#0A0A0A';ctx.lineWidth=1.2;ctx.stroke();
-      ctx.beginPath();ctx.arc(o.px,o.py,2.2,0,6.283);ctx.fillStyle='#0A0A0A';ctx.fill()}
+    if(o){const col=o.q?QC[o.q]:'#0A0A0A';
+      ctx.beginPath();ctx.arc(o.px,o.py,12,0,6.283);ctx.fillStyle=hexA(col,.16);ctx.fill();
+      ctx.beginPath();ctx.arc(o.px,o.py,8,0,6.283);ctx.strokeStyle='#0A0A0A';ctx.lineWidth=2;ctx.stroke();
+      ctx.beginPath();ctx.arc(o.px,o.py,2.6,0,6.283);ctx.fillStyle=col;ctx.fill()}
   }
   ctx.font='400 9px Pretendard,sans-serif';ctx.fillStyle='#8A8A8A';
-  if(S.preset==='default'&&arr.length>6){
-    ctx.font='600 8.5px Pretendard,sans-serif';
-    const qlS=isFR()?['숨은 감도픽','권위·감도 상위','캐주얼','가이드 최상위']:['숨은 감도픽','검증된 핫플','동네 편한집','대중 인기'];
-    const ql=[[qlS[0],padL+9,padT+15,'left'],[qlS[1],padL+pw-9,padT+15,'right'],[qlS[2],padL+9,padT+ph-9,'left'],[qlS[3],padL+pw-9,padT+ph-9,'right']];
-    ql.forEach(([t,x,y,al])=>{
-      ctx.textAlign=al;const w=ctx.measureText(t).width;
-      const bx=al==='left'?x-3:x-w-3;
-      ctx.fillStyle='rgba(255,255,255,.82)';ctx.fillRect(bx,y-7,w+6,13);
-      ctx.fillStyle='rgba(120,120,120,.9)';ctx.fillText(t,x,y);
-    });
+  if(QUADMODE&&arr.length>6){
+    const qlS=quadLabels();
+    const qp=[[padL+8,padT+9,'left'],[padL+pw-8,padT+9,'right'],[padL+8,padT+ph-9-15,'left'],[padL+pw-8,padT+ph-9-15,'right']];
+    qp.forEach(([x,y,al],i)=>{if(S.quad==='all'||S.quad===QK[i])drawQBadge(ctx,qlS[i],QC[QK[i]],x,y,al)});
+    ctx.font='400 9px Pretendard,sans-serif';ctx.fillStyle='#8A8A8A';ctx.textAlign='left';
   }
   ctx.font='400 9px Pretendard,sans-serif';ctx.fillStyle='#8A8A8A';
   if(S.preset==='budget'){
@@ -1907,8 +1955,10 @@ function renderSummary(){
   if(S.f.cur)n++; if(S.f.book)n++; if(S.f.wait)n++; if(S.f.priced)n++; if(!S.f.nofr&&!isFK())n++; if(S.f.all)n++;
   const b=$('#fbadge');b.textContent=n;b.classList.toggle('hide',!n);
   $('#quads').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.q===S.quad));
+  renderLegend();
 }
 function render(){
+  _qcut=null;
   renderSummary();
   if(S.view==='home'){drawMap();renderNotes();renderDetail()}
   else if(S.view==='list')renderList();
@@ -2340,9 +2390,7 @@ function applyGXUI(){
   $('#dongLab').textContent=c.dongLab;
   $('#stationLab').textContent=c.stationLab;
   $('#preset3').textContent='평점 × 감도';
-  $('#legend1').textContent='미쉐린 스타';
-  $('#legend2').textContent='흑진주·원픽';
-  $('#legend3').textContent='일반 매장';
+  setFlagLegend('미쉐린 스타','흑진주·원픽','일반 매장');
   const ex=$('#aiGuide .agrun');
   if(ex)ex.dataset.ex=(S.country==='cn'?'상하이 2인 500위안 이하 광둥요리':S.country==='hk'?'홍콩 센트럴 2인 800HKD 이하 광둥요리':S.country==='tw'?'타이베이 다안구 2인 1,500원 이하 타이완요리':'상하이 광둥요리');
   renderAIExamplesGX();
@@ -2584,9 +2632,7 @@ function applyCountryUI(){
   $('#dongLab').textContent=jp?'동네 町':'동 洞';
   $('#stationLab').textContent=jp?'역 驛 · 타베로그 최단역':'역 驛 · 반경 720m';
   $('#preset3').textContent=jp?'평점 × 감도':'업력 × 인기';
-  $('#legend1').textContent=jp?'미쉐린 스타':'미쉐린·스타';
-  $('#legend2').textContent=jp?'타베로그 어워드·백명점':'블루리본·큐레이션';
-  $('#legend3').textContent=jp?'일반 매장':'일반 매장';
+  setFlagLegend(jp?'미쉐린 스타':'미쉐린·스타',jp?'타베로그 어워드·백명점':'블루리본·큐레이션',jp?'일반 매장':'일반 매장');
   const ex=$('#aiGuide .agrun');
   if(ex)ex.dataset.ex=jp?'도쿄 긴자 2인 2만엔 이하 스시, 예약 되는 곳':'오늘 저녁 성수 2인 5만원 이하 조용한 파스타, 예약 되는 곳';
   if(jp)renderAIExamplesJP();else renderAIExamples();
@@ -3083,9 +3129,7 @@ function applyFRUI(){
   $('#dongLab').textContent='동네·역';
   $('#stationLab').textContent='동네·역';
   $('#preset3').textContent='토크 × 감도';
-  $('#legend1').textContent='미쉐린 스타';
-  $('#legend2').textContent='고미요·르 푸딩';
-  $('#legend3').textContent='가이드 등재';
+  setFlagLegend('미쉐린 스타','고미요·르 푸딩','가이드 등재');
   const ex=$('#aiGuide .agrun');
   if(ex)ex.dataset.ex='파리 2인 60유로 이하 비스트로, 미쉐린 등재';
   renderAIExamplesFR();

@@ -3,24 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>맛.zip — 전국 미식 큐레이션</title>
-<meta name="description" content="전국 124만 요식업 데이터와 미쉐린·블루리본·캐치테이블·다이닝코드를 교차한 미식 큐레이션. 오늘 뭐 먹을지 한 문장으로 물으면 바로 골라 드립니다.">
+<title>맛.zip — 글로벌 미식 큐레이션 · 한국·일본·중화권</title>
+<meta name="description" content="한국 124만 · 일본 59,178 · 중화권 6,409곳을 미쉐린 가이드·타베로그·흑진주·블루리본·캐치테이블로 교차한 글로벌 미식 큐레이션. 어디서 무엇을 먹을지 한 문장으로 물으면 바로 골라 드립니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="맛.zip">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://k-apt.github.io/fnb-qurator/">
-<meta property="og:title" content="맛.zip — 오늘의 한 끼를, 데이터로 고릅니다">
-<meta property="og:description" content="전국 요식업 124만 곳 × 미쉐린·블루리본·큐레이션 10선·예약·웨이팅 교차 큐레이션. 자연어로 물으면 TOP 5를 골라 드립니다.">
-<meta property="og:image" content="https://k-apt.github.io/fnb-qurator/og-banner-matzip.png?v=20261129">
-<meta property="og:image:secure_url" content="https://k-apt.github.io/fnb-qurator/og-banner-matzip.png?v=20261129">
+<meta property="og:title" content="맛.zip — 세계의 한 끼를, 데이터로 고릅니다">
+<meta property="og:description" content="한국·일본·중국 본토·홍콩/마카오·대만 130만 곳 × 미쉐린·타베로그·흑진주·블루리본·캐치테이블 교차. 한 문장으로 물으면 TOP 5를 골라 드립니다.">
+<meta property="og:image" content="https://k-apt.github.io/fnb-qurator/og-banner-matzip.png?v=20261201">
+<meta property="og:image:secure_url" content="https://k-apt.github.io/fnb-qurator/og-banner-matzip.png?v=20261201">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="맛.zip — 오늘의 한 끼를, 데이터로 고릅니다">
+<meta property="og:image:alt" content="맛.zip — 세계의 한 끼를, 데이터로 고릅니다">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="맛.zip — 오늘의 한 끼를, 데이터로 고릅니다">
-<meta name="twitter:description" content="전국 요식업 124만 곳 × 미쉐린·블루리본·큐레이션 10선·예약·웨이팅 교차 큐레이션. 자연어로 물으면 TOP 5를 골라 드립니다.">
-<meta name="twitter:image" content="https://k-apt.github.io/fnb-qurator/og-banner-matzip.png?v=20261129">
+<meta name="twitter:title" content="맛.zip — 세계의 한 끼를, 데이터로 고릅니다">
+<meta name="twitter:description" content="한국·일본·중국 본토·홍콩/마카오·대만 130만 곳 × 미쉐린·타베로그·흑진주·블루리본·캐치테이블 교차. 한 문장으로 물으면 TOP 5를 골라 드립니다.">
+<meta name="twitter:image" content="https://k-apt.github.io/fnb-qurator/og-banner-matzip.png?v=20261201">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -518,7 +518,7 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><span class="bm">맛</span><span class="bz">.zip</span><small>NATIONAL TABLE</small><span class="ccy" id="ccy" role="group" aria-label="국가 선택"><button type="button" data-c="kr" class="on" aria-pressed="true">한국</button><button type="button" data-c="jp" aria-pressed="false">일본</button></span></div>
+  <div class="brand"><span class="bm">맛</span><span class="bz">.zip</span><small>GLOBAL TABLE</small><span class="ccy" id="ccy" role="group" aria-label="국가 선택"><button type="button" data-c="kr" class="on" aria-pressed="true">한국</button><button type="button" data-c="jp" aria-pressed="false">일본</button><button type="button" data-c="cn" aria-pressed="false">중국</button><button type="button" data-c="hk" aria-pressed="false">홍콩·마카오</button><button type="button" data-c="tw" aria-pressed="false">대만</button></span></div>
   <nav class="vtabs" id="vtabs" aria-label="화면 전환">
     <button data-v="home" class="on">맵+노트</button>
     <button data-v="list">리스트</button>
@@ -658,6 +658,10 @@ canvas#map{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
   <b>맛.zip 데이터 노트</b> — 카카오맵 요식업 612,056 · 네이버플레이스 846,583 · 다이닝코드 621,521 · 캐치테이블 11,889 · 테이블링 4,699 · 큐레이션 61,897 · 미쉐린 2026 244 · 블루리본 164 · 공정위 프랜차이즈 9,779 브랜드를 상호·좌표 기준으로 결합했습니다.<br>
   가격대는 캐치테이블·테이블링·네이버 결제 데이터가 있는 매장의 실측값을 쓰고, 나머지는 장르별 중앙값으로 추정합니다. 업력은 지방행정 인허가 개업일 기준입니다. 평점·리뷰는 플랫폼 공개값의 합산입니다.
   </div>
+  <div id="footGx" class="hide">
+  <b>🇨🇳🇭🇰🇹🇼 중화권 데이터 노트</b> — 미쉐린 가이드 별(중국 144 · 홍콩·마카오 102 · 대만 51) + 흑진주 2026(264) + 대만 Just OnePick 5,773 + 오픈라이스 홍콩 15를 결합해 <b>중화권 6,409곳</b>을 만들었습니다. 상호는 한국어 표기를 먼저 두고 중문·영문 원문을 함께 보여 줍니다.<br>
+  좌표·평점·리뷰·영업시간·사진은 <b>구글맵</b>에서 보강했습니다(미쉐린·흑진주·오픈라이스 636곳 중 361곳, 대만 원픽 5,773곳 중 4,945곳). 중국 본토는 구글맵 등록 정보가 적어 좌표 확보율이 낮습니다. 평점은 <b>구글 5점 만점</b>이며, 가격대는 $~$$$$ 표기입니다.
+  </div>
   <div id="footJp" class="hide">
   <b>🇯🇵 일본 데이터 노트</b> — 타베로그 22,544 · 핫페퍼 13,793 · Just OnePick 24,298 · 미쉐린 가이드 1,139 · OMAKASE 206 · 포켓콘시어지를 상호·좌표·전화번호 기준으로 결합해 <b>59,178곳</b>을 만들었습니다. 상호는 한국어를 먼저, 일본어 원문을 나타냅니다(한국어 표기가 없는 곳은 일본어만).<br>
   평점은 <b>타베로그 5점 만점</b>(등록 매장 21,266곳), 가격대는 1인 디너 기준(엔)입니다. 수상은 미쉐린 별·빕구르망·셀렉션과 타베로그 어워드·백명점을 표기합니다. 예약은 타베로그·핫페퍼·OMAKASE·포켓콘시어지 링크로 바로 이어집니다.<br>
@@ -712,6 +716,28 @@ const GENRES=['한식·분식','일식·스시','중식','양식·이탈리안',
 const PRICE=['미상','1만 이하','1~3만','3~6만','6~10만','10만+'];
 const GENRES_JP=['스시·회','일본 요리·가이세키','야키니쿠·고기','이자카야·술집','라멘·면','덴푸라·튀김·돈카츠','프렌치·이탈리안','중식','아시안·에스닉','철판·꼬치·야키토리','카페·디저트','바·와인','양식·카레·스테이크','기타'];
 const PRICE_JP=['미상','~3천엔','3~8천엔','8~15천엔','15~30천엔','3만엔~'];
+const GENRES_GX=['광둥·딤섬','사천·후난','상하이·장난','베이징·북방','차오조우·민난','화이양·장쑤','스시·일식','프렌치·이탈리안','아시안·에스닉','훠궈·양궈','고기·구이','타이완·분식','카페·디저트','해산물','채식','기타'];
+const PRICE_GX=['미상','$','$$','$$$','$$$$'];
+const GXC={
+ cn:{ko:'중국 본토',flag:'🇨🇳',zh:'中國',cc:'CN',center:[34.6,106.6],zoom:4,
+   regionLab:'성·시',dongLab:'구·동네',stationLab:'구·거리',
+   kicker:'2026 WINTER · CHINA TABLE',title:'중국 대륙의 미식을, 데이터로 고릅니다',
+   sub:'중국 본토 405곳 × 미쉐린 가이드 별 · 흑진주 2026 · 구글맵 교차',
+   h1:'미쉐린·흑진주 등재',h2:'흑진주 3钻·2钻',h3:'성·시',lead:'중국 본토 정예 405곳. 성·시를 고르면 도시·구별로 좁혀 봅니다.'},
+ hk:{ko:'홍콩·마카오',flag:'🇭🇰',zh:'香港·澳門',cc:'HK',center:[22.31,114.16],zoom:11,
+   regionLab:'권역',dongLab:'동네',stationLab:'거리',
+   kicker:'2026 WINTER · HONG KONG & MACAU',title:'홍콩과 마카오의 미식을, 데이터로 고릅니다',
+   sub:'홍콩·마카오 175곳 × 미쉐린 별 · 흑진주 2026 · 오픈라이스 · 구글맵 교차',
+   h1:'미쉐린·흑진주 등재',h2:'흑진주 3钻·2钻',h3:'권역',lead:'홍콩섬·구룡·마카오 정예 175곳. 권역을 고르면 동네별로 좁혀 봅니다.'},
+ tw:{ko:'대만',flag:'🇹🇼',zh:'臺灣',cc:'TW',center:[23.75,120.95],zoom:7,
+   regionLab:'시·현',dongLab:'구',stationLab:'거리',
+   kicker:'2026 WINTER · TAIWAN TABLE',title:'대만의 한 끼를, 데이터로 고릅니다',
+   sub:'대만 5,829곳 × Just OnePick · 미쉐린 별 · 흑진주 · 구글맵 교차',
+   h1:'미쉐린·흑진주 등재',h2:'원픽 릴스·쇼츠',h3:'시·현',lead:'대만 5,829곳. 시·현을 고르면 구·거리별로 좁혀 봅니다.'}
+};
+const GX_NEIGH={cn:[{k:'상하이',l1:'상하이시',l2:'상하이'},{k:'베이징',l1:'베이징시',l2:'베이징'},{k:'광저우',l1:'광둥성',l2:'광저우'},{k:'청두',l1:'쓰촨성',l2:'청두'},{k:'항저우',l1:'저장성',l2:'항저우'}],
+ hk:[{k:'센트럴',l1:'홍콩섬',l2:'센트럴'},{k:'완차이',l1:'홍콩섬',l2:'완차이'},{k:'침사추이',l1:'구룡',l2:'침사추이'},{k:'몽콕',l1:'구룡',l2:'몽콕'},{k:'마카오',l1:'마카오',l2:'마카오'}],
+ tw:[{k:'타이베이',l1:'타이베이시',l2:''},{k:'타이중',l1:'타이중시',l2:''},{k:'타이난',l1:'타이난시',l2:''},{k:'신베이',l1:'신베이시',l2:''},{k:'가오슝',l1:'가오슝시',l2:''}]};
 const JP_NEIGH=[
   {k:'긴자',sido:'도쿄',sg:'주오구',dongs:['銀座','긴자']},
   {k:'신주쿠',sido:'도쿄',sg:'신주쿠구',dongs:['新宿','신주쿠','西新宿','니시신주쿠','歌舞伎町','가부키초']},
@@ -750,17 +776,20 @@ const SITU=[
 const S={sido:'',sg:'',dongs:[],dongSel:[],station:null,stations:[],stAll:null,dongAll:false,q:'',genre:-1,preset:'default',quad:'all',neigh:'',situ:'',country:'kr',jpIdx:null,jpFeat:null,jpLoaded:{},
   f:{cur:false,book:false,wait:false,nofr:true,priced:false,all:false},price:0,priceMax:0,favOnly:false,view:'home',sheet:false,ai:null,
   index:null,sidoIdx:null,all:[],featured:null,sidoRaw:null,sel:null,listLimit:40,course:[],vsA:0,vsB:1,med:[3,40],
-  lmap:null,points:[],lmark:[]};
+  lmap:null,points:[],lmark:[],gx:{}};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const isJP=()=>S.country==='jp';
-const glist=()=>isJP()?GENRES_JP:GENRES;
-const plist=()=>isJP()?PRICE_JP:PRICE;
+const isGX=()=>S.country==='cn'||S.country==='hk'||S.country==='tw';
+const isFK=()=>isJP()||isGX();
+const GXD=()=>S.gx[S.country]||null;
+const glist=()=>isJP()?GENRES_JP:isGX()?GENRES_GX:GENRES;
+const plist=()=>isJP()?PRICE_JP:isGX()?PRICE_GX:PRICE;
 const gName=r=>glist()[r[1]]||'기타';
 const jx=r=>(r&&r[18])||{};
 const jJa=r=>jx(r).j||'';
 const jWard=r=>jx(r).w||'';
-const jArea=r=>isJP()?(r[2]||jWard(r)||''):(r[2]||'');
-const jPlace=r=>isJP()?(r[2]||(jx(r).st?('역 '+jx(r).st):'')||jWard(r)||''):(r[2]||'');
+const jArea=r=>isFK()?(r[2]||jWard(r)||''):(r[2]||'');
+const jPlace=r=>isFK()?(r[2]||(jx(r).st?('역 '+jx(r).st):'')||jWard(r)||''):(r[2]||'');
 const fmt=n=>n.toLocaleString('ko-KR');
 const esc=s=>(s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -770,6 +799,7 @@ const priceLabel=p=>plist()[p]||'미상';
 const priceTxt=r=>r[7]?priceLabel(r[7]):'가격 미상';
 function noteFor(r){
   if(isJP()) return jpNote(r);
+  if(isGX()) return gxNote(r);
   const f=flagsOf(r), g=gName(r), p=priceTxt(r);
   if(f.mi>=3) return `미쉐린 ${f.mi===5?'3':f.mi===4?'2':'1'}스타 — ${g} ${p}. 기념일·접대 자리에서 무리 없는 선택입니다.`;
   if(f.mi===2) return `빕구르망 — 합리적 가격의 ${g}. 예약 가능 여부를 먼저 확인하세요.`;
@@ -784,6 +814,7 @@ function noteFor(r){
 }
 function sigFor(r){
   if(isJP()) return jpSig(r);
+  if(isGX()) return gxSig(r);
   const f=flagsOf(r),t=[];
   if(f.mi>=3)t.push('미쉐린 '+['','선정','빕','1스타','2스타','3스타'][f.mi]);
   if(f.bb)t.push('블루리본 '+f.bb+'리본');
@@ -833,13 +864,13 @@ function refreshFav(){
 const R_KM=0.72;
 function distKm(la1,lo1,la2,lo2){const d1=(la2-la1)*Math.PI/180,d2=(lo2-lo1)*Math.PI/180;const x=Math.sin(d1/2)**2+Math.cos(la1*Math.PI/180)*Math.cos(la2*Math.PI/180)*Math.sin(d2/2)**2;return 2*6371*Math.asin(Math.sqrt(x))}
 const stationDist=r=>S.station?distKm(r[3],r[4],S.station.lat,S.station.lon):null;
-const subSel=()=>{const el=$('#sigungu');return el&&isJP()?el.value:''};
+const subSel=()=>{const el=$('#sigungu');return el&&isFK()?el.value:''};
 function baseFiltered(){
   let a=S.all;
   if(!S.favOnly){
     if(S.dongSel.length) a=a.filter(r=>S.dongSel.includes(r[2]||''));
-    if(isJP()&&subSel()) a=a.filter(r=>jWard(r)===subSel());
-    if(S.station) a=isJP()?a.filter(r=>jx(r).st===S.station.n):a.filter(r=>r[3]!=null&&r[4]!=null&&stationDist(r)<=R_KM);
+    if(isFK()&&subSel()) a=a.filter(r=>jWard(r)===subSel());
+    if(S.station) a=isFK()?a.filter(r=>jx(r).st===S.station.n):a.filter(r=>r[3]!=null&&r[4]!=null&&stationDist(r)<=R_KM);
   }
   if(S.genre>=0) a=a.filter(r=>r[1]===S.genre);
   if(S.f.nofr) a=a.filter(r=>!(r[10]&4));
@@ -855,19 +886,19 @@ function baseFiltered(){
     if(md.includes('nowait'))a=a.filter(r=>!((r[10]&1)||(r[10]&2)));
     if(md.includes('local'))a=a.filter(r=>r[11]&&2026-r[11]>=10);
   }
-  if(S.f.cur) a=a.filter(r=>isJP()?(((r[10]>>8)&7)>0||((r[10]>>11)&3)>0):(((r[10]>>8)&7)>0||((r[10]>>11)&3)>0||((r[10]>>13)&7)>0));
+  if(S.f.cur) a=a.filter(r=>isFK()?(((r[10]>>8)&7)>0||((r[10]>>11)&3)>0):(((r[10]>>8)&7)>0||((r[10]>>11)&3)>0||((r[10]>>13)&7)>0));
   if(S.situ==='date') a=a.filter(r=>{const f=flagsOf(r);return r[9]>=60&&(f.book||f.mi>0||f.bb>0)});
   if(S.situ==='solo') a=a.filter(r=>[0,1,2,4,7].includes(r[1])&&(!r[7]||r[7]<=2));
   if(S.situ==='nowait') a=a.filter(r=>{const f=flagsOf(r);return !f.book&&!f.wait});
   if(S.situ==='value') a=a.filter(r=>!r[7]||r[7]<=2);
-  if(S.q){const q=S.q.toLowerCase();a=a.filter(r=>(r[0]||'').toLowerCase().includes(q)||(r[2]||'').toLowerCase().includes(q)||(r[12]||'').toLowerCase().includes(q)||(r[13]||'').toLowerCase().includes(q)||(isJP()&&((jx(r).j||'').toLowerCase().includes(q)||(jx(r).g||'').toLowerCase().includes(q)||(jx(r).st||'').toLowerCase().includes(q))))}
+  if(S.q){const q=S.q.toLowerCase();a=a.filter(r=>(r[0]||'').toLowerCase().includes(q)||(r[2]||'').toLowerCase().includes(q)||(r[12]||'').toLowerCase().includes(q)||(r[13]||'').toLowerCase().includes(q)||(isFK()&&((jx(r).j||'').toLowerCase().includes(q)||(jx(r).e||'').toLowerCase().includes(q)||(jx(r).g||'').toLowerCase().includes(q)||(jx(r).st||'').toLowerCase().includes(q))))}
   return a;
 }
 function quadrant(r){const pop=r[8],sens=r[9];if(pop<50&&sens>=50)return'gem';if(pop>=50&&sens>=50)return'hot';if(pop<50&&sens<50)return'local';return'mass'}
 function filtered(){
   let a=baseFiltered();
   if(!S.favOnly){
-    if(isJP()){
+    if(isFK()){
       a=a.filter(r=>!jx(r).ev);
       if(!S.f.all) a=a.filter(r=>r[5]>0||((r[10]>>8)&7)>0||((r[10]>>11)&3)>0||(jx(r).k||0)>=2||(r[14]&&r[17]));
     }else{
@@ -879,24 +910,24 @@ function filtered(){
   return a;
 }
 function mapPool(){
-  if(isJP()) return filtered().filter(r=>r[3]!=null&&r[4]!=null&&(((r[10]>>8)&7)>0||((r[10]>>11)&3)>0||r[9]>=52||r[6]>=200));
+  if(isFK()) return filtered().filter(r=>r[3]!=null&&r[4]!=null&&(((r[10]>>8)&7)>0||((r[10]>>11)&3)>0||r[9]>=52||r[6]>=200));
   return filtered().filter(r=>{const f=flagsOf(r);return f.mi>0||f.bb>0||f.cu>0||r[9]>=45||r[6]>=300});
 }
 const jpScore=r=>r[9]+((r[10]>>8)&7)*2.4+((r[10]>>11)&3)*1.8+(r[5]>=4?4:0)+Math.min(6,Math.log10(1+r[6])*2);
-const ranked=()=>{const a=filtered().slice();return isJP()?a.sort((x,y)=>jpScore(y)-jpScore(x)||y[6]-x[6]):a.sort((a,b)=>b[9]-a[9]||b[6]-a[6])};
+const ranked=()=>{const a=filtered().slice();return isFK()?a.sort((x,y)=>jpScore(y)-jpScore(x)||y[6]-x[6]):a.sort((a,b)=>b[9]-a[9]||b[6]-a[6])};
 
 /* ---------- positioning map ---------- */
 let pts=[];
 const lg=rc=>Math.log10(1+(rc||0));
 function pos(r){
-  if(isJP()&&S.preset==='tenure') return [Math.max(3,Math.min(4.8,r[5]||3)),r[9]];
+  if(isFK()&&S.preset==='tenure') return [Math.max(3,Math.min(4.8,r[5]||3)),r[9]];
   if(S.preset==='budget') return [Math.max(1,Math.min(5,r[7]||1)),r[9]];
   if(S.preset==='tenure') return [r[11]?Math.max(0,Math.min(40,2026-r[11])):40,lg(r[6])];
   return [lg(r[6]),r[9]];
 }
 function domain(arr){
   const A=arr&&arr.length?arr:[];
-  if(isJP()&&S.preset==='tenure') return [[3,4.8],[Math.max(20,Math.min(60,Math.floor((Math.min(...A.map(r=>r[9]),100))/10)*10)),100]];
+  if(isFK()&&S.preset==='tenure') return [[3,4.8],[Math.max(20,Math.min(60,Math.floor((Math.min(...A.map(r=>r[9]),100))/10)*10)),100]];
   if(S.preset==='budget') return [[0.5,5.5],[0,Math.max(10,Math.min(100,Math.ceil((Math.max(...A.map(r=>r[9]),1))/10)*10))]];
   if(S.preset==='tenure'){const mx=Math.max(...A.map(r=>r[6]),10);return [[0,40],[0,Math.max(2,lg(mx))]]}
   const xs=A.map(r=>lg(r[6])).sort((a,b)=>a-b),ys=A.map(r=>r[9]).sort((a,b)=>a-b);
@@ -957,7 +988,7 @@ function drawMap(){
     else ctx.fillStyle='rgba(22,33,56,.3)';
     ctx.fill();
   });
-  const cand=arr.filter(r=>{if(isJP())return ((r[10]>>8)&7)>=3||((r[10]>>11)&3)>=2;const f=flagsOf(r);return f.mi>=3||f.bb>=3}).sort((a,b)=>isJP()?jpScore(b)-jpScore(a):b[9]-a[9]).slice(0,wide?6:4);
+  const cand=arr.filter(r=>{if(isFK())return ((r[10]>>8)&7)>=3||((r[10]>>11)&3)>=2;const f=flagsOf(r);return f.mi>=3||f.bb>=3}).sort((a,b)=>isFK()?jpScore(b)-jpScore(a):b[9]-a[9]).slice(0,wide?6:4);
   if(S.sel&&!cand.includes(S.sel))cand.unshift(S.sel);
   const placed=[];ctx.textBaseline='middle';
   cand.forEach(r=>{
@@ -991,9 +1022,9 @@ function drawMap(){
   }
   ctx.font='400 9px Pretendard,sans-serif';ctx.fillStyle='#9A917F';
   if(S.preset==='budget'){
-    (isJP()?['~3천','3~8천','8~15천','15~30천','3만↑']:['1만↓','1~3','3~6','6~10','10만+']).forEach((t,i)=>{ctx.textAlign='center';ctx.fillText(t,X(i+1),padT+ph+13)});
+    (isJP()?['~3천','3~8천','8~15천','15~30천','3만↑']:isGX()?['$','$$','$$$','$$$$','']:['1만↓','1~3','3~6','6~10','10만+']).forEach((t,i)=>{ctx.textAlign='center';ctx.fillText(t,X(i+1),padT+ph+13)});
   }else if(S.preset==='tenure'){
-    (isJP()?[3.0,3.5,4.0,4.5]:[0,10,20,30,40]).forEach(v=>{ctx.textAlign='center';ctx.fillText(isJP()?v.toFixed(1):(v===40?'40년+':String(v)),X(v),padT+ph+13)});
+    (isFK()?[3.0,3.5,4.0,4.5]:[0,10,20,30,40]).forEach(v=>{ctx.textAlign='center';ctx.fillText(isFK()?v.toFixed(1):(v===40?'40년+':String(v)),X(v),padT+ph+13)});
   }
   ctx.textAlign='left';
 }
@@ -1001,6 +1032,7 @@ function drawMap(){
 /* ---------- detail ---------- */
 function outLinks(r){
   if(isJP()) return jpLinks(r,true);
+  if(isGX()) return gxLinks(r,true);
   const nm=r[0],dong=r[2]||'',ct=rCt(r);
   const naver='https://map.naver.com/p/search/'+encodeURIComponent(nm+(dong?' '+dong:''));
   const kakao='https://map.kakao.com/link/to/'+encodeURIComponent(nm)+','+r[3]+','+r[4];
@@ -1012,6 +1044,7 @@ function outLinks(r){
 }
 function linksFor(r){
   if(isJP()) return jpLinks(r,false);
+  if(isGX()) return gxLinks(r,false);
   const nm=r[0], lat=r[3], lon=r[4], dong=r[2]||'';
   const naver='https://map.naver.com/p/search/'+encodeURIComponent(nm+(dong?' '+dong:''));
   const kakao='https://map.kakao.com/link/to/'+encodeURIComponent(nm)+','+lat+','+lon;
@@ -1030,6 +1063,7 @@ function linksFor(r){
 function detailHtml(r){
   if(!r) return `<div class="dk">지도에서 한 점을 고르거나, 비서 노트에서 집을 고르세요</div><div class="dm">가로·세로축은 세부 필터 › 맵 축에서 바꿉니다.</div>`;
   if(isJP()) return detailHtmlJP(r);
+  if(isGX()) return detailHtmlGX(r);
   const sig=sigFor(r), ns=nearestStation(r);
   const stTxt=ns?(ns.s.n+'역 '+(ns.d<1?Math.max(10,Math.round(ns.d*1000/10)*10)+'m':ns.d.toFixed(1)+'km')):'';
   const cover=rCover(r);
@@ -1069,7 +1103,7 @@ function renderNotes(){
   if(!list.length){box.innerHTML='<div class="empty">이 조건에 맞는 집이 없습니다.<br>조건을 조금 넓혀 보세요.</div>';return}
   box.innerHTML=list.map((r)=>{
     const mi=flagsOf(r).mi,bb=flagsOf(r).bb,aw=(r[10]>>11)&3;
-    const tag=(isJP()?(mi>=3||aw>=2):(mi>=3||bb>=3))?'<i>◆ </i>':'';
+    const tag=(isFK()?(mi>=3||aw>=2):(mi>=3||bb>=3))?'<i>◆ </i>':'';
     return `<div class="ncard ${S.sel===r?'on':''}" role="button" tabindex="0" data-i="${S.all.indexOf(r)}">
       ${thumb(rImg(r),'',r[0])}
       <div class="nmain">
@@ -1085,10 +1119,10 @@ function renderList(){
   const arr=ranked();
   $('#listSub').textContent=summaryText()+' · '+fmt(arr.length)+'곳 · 감도 순';
   const rows=arr.slice(0,S.listLimit);
-  $('#listBody').innerHTML=`<div class="lrow h"><div></div><div>상호</div><div>${isJP()?'동네':'동'}</div><div class="hide2">장르</div><div>평점</div><div class="hide3">리뷰</div><div></div></div>`+
+  $('#listBody').innerHTML=`<div class="lrow h"><div></div><div>상호</div><div>${isFK()?'동네':'동'}</div><div class="hide2">장르</div><div>평점</div><div class="hide3">리뷰</div><div></div></div>`+
     (rows.map(r=>`<div class="lrow" data-i="${S.all.indexOf(r)}">
       ${thumb(rImg(r),'',r[0])}
-      <div class="lname"><span class="rn">${esc(r[0])}${isJP()&&jJa(r)?`<span class="jpn">${esc(jJa(r))}</span>`:''}</span><span class="rs">${esc(sigText(r).split(' · ')[0]||'')}</span></div>
+      <div class="lname"><span class="rn">${esc(r[0])}${isFK()&&jJa(r)?`<span class="jpn">${esc(gxAlt(r))}</span>`:''}</span><span class="rs">${esc(sigText(r).split(' · ')[0]||'')}</span></div>
       <div>${esc(jPlace(r)||'—')}</div><div class="hide2">${gName(r)}</div>
       <div class="rr">${r[5]?r[5].toFixed(1):'—'}</div><div class="hide3">${r[6]?fmt(r[6]):'—'}</div>
       <button class="fav ${isFav(r)?'on':''}" data-k="${esc(kKey(r))}" data-fav="1" aria-label="찜">♥</button>
@@ -1100,15 +1134,15 @@ function renderList(){
 function ensureMap(){
   if(S.lmap||!window.L)return S.lmap;
   const el=$('#lmap'); if(!el)return null;
-  S.lmap=L.map(el,{scrollWheelZoom:true,zoomControl:true}).setView(isJP()?[36.2,138.0]:[36.5,127.8],isJP()?5:6);
+  S.lmap=L.map(el,{scrollWheelZoom:true,zoomControl:true}).setView(...mapCenter(),mapZoom());
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
     attribution:'&copy; OpenStreetMap contributors',maxZoom:19}).addTo(S.lmap);
   setTimeout(()=>{if(S.lmap)S.lmap.invalidateSize()},220);
   return S.lmap;
 }
-function colorOf(r){if(isJP()){const mi=(r[10]>>8)&7,aw=(r[10]>>11)&3;if(mi>=3)return'#6D1D2A';if(mi>=2||aw>=2)return'#8A2B3A';return'#162138'}const f=flagsOf(r);if(f.mi>=3)return'#6D1D2A';if(f.bb>0||f.cu>0)return'#8A2B3A';return'#162138'}
+function colorOf(r){if(isFK()){const mi=(r[10]>>8)&7,aw=(r[10]>>11)&3;if(mi>=3)return'#6D1D2A';if(mi>=2||aw>=2)return'#8A2B3A';return'#162138'}const f=flagsOf(r);if(f.mi>=3)return'#6D1D2A';if(f.bb>0||f.cu>0)return'#8A2B3A';return'#162138'}
 function renderMapView(){
-  const arr=filtered().slice().sort((a,b)=>isJP()?jpScore(b)-jpScore(a):b[9]-a[9]||b[6]-a[6]);
+  const arr=filtered().slice().sort((a,b)=>isFK()?jpScore(b)-jpScore(a):b[9]-a[9]||b[6]-a[6]);
   $('#lmapSub').textContent=summaryText()+' · '+fmt(arr.length)+'곳 중 '+fmt(Math.min(600,mapPool().length))+'곳 표시';
   if(!window.L){$('#lmap').innerHTML='<div class="empty">지도 라이브러리를 불러오지 못했습니다.<br>네트워크를 확인한 뒤 새로고침해 주세요.</div>';return}
   const map=ensureMap(); if(!map)return;
@@ -1130,7 +1164,7 @@ function renderMapView(){
 function fitMap(list){
   if(!S.lmap)return;
   const ptsL=(list&&list.length?list:[]).filter(r=>r[3]!=null&&r[4]!=null);
-  if(!ptsL.length){S.lmap.setView(isJP()?[36.2,138.0]:[36.5,127.8],isJP()?5:6);return}
+  if(!ptsL.length){S.lmap.setView(...mapCenter(),mapZoom());return}
   if(ptsL.length===1){S.lmap.setView([ptsL[0][3],ptsL[0][4]],15);return}
   const b=L.latLngBounds(ptsL.map(r=>[r[3],r[4]]));
   S.lmap.fitBounds(b,{padding:[32,32],maxZoom:15});
@@ -1142,7 +1176,7 @@ function bar(label,val,txt){
   return `<div class="met"><div class="meth"><span>${label}</span><b>${txt}</b></div><div class="track"><div class="fill" style="width:${pct.toFixed(1)}%"></div></div></div>`;
 }
 function cmpCard(r,side){
-  const years=isJP()?null:(r[11]?2026-r[11]:null);
+  const years=isFK()?null:(r[11]?2026-r[11]:null);
   const priceScore=r[7]?[0,100,80,60,40,20][Math.min(5,r[7])]:40;
   const ratingScore=r[5]?((r[5]-3)/2)*100:0;
   const revScore=Math.min(100,(Math.log10(1+r[6])/4)*100);
@@ -1181,7 +1215,7 @@ function renderVS(){
 function hav(a,b){if(a[3]==null||b[3]==null||a[4]==null||b[4]==null)return 0;const R=6371,d1=(b[4]-a[4])*Math.PI/180,d2=(b[3]-a[3])*Math.PI/180;const x=Math.sin(d1/2)**2+Math.cos(a[3]*Math.PI/180)*Math.cos(b[3]*Math.PI/180)*Math.sin(d2/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
 function distTxt(km){return km<0.15?Math.max(20,Math.round(km*1000/10)*10)+'m':Math.max(1,Math.round(km*13))+'분'}
 function buildCourse(arr){
-  if(isJP()){buildCourseJP(arr);return}
+  if(isFK()){buildCourseJP(arr);return}
   if(arr.length<3){S.course=[];return}
   const first=arr.find(r=>[0,1,4,5,6].includes(r[1]))||arr[0];
   const near=(base,max)=>arr.filter(r=>r!==base&&hav(base,r)<=max).sort((a,b)=>b[9]-a[9]);
@@ -1212,11 +1246,11 @@ function renderCourse(){
 }
 
 /* ---------- sharing ---------- */
-function mapLink(r){return isJP()?jpMapUrl(r):'https://map.kakao.com/link/map/'+encodeURIComponent(r[0])+','+r[3]+','+r[4]}
+function mapLink(r){if(isGX())return gxMapUrl(r);return isJP()?jpMapUrl(r):'https://map.kakao.com/link/map/'+encodeURIComponent(r[0])+','+r[3]+','+r[4]}
 function lineFor(r,label){
   const rt=r[5]?' · ★'+r[5].toFixed(isJP()?2:1):'';
   const dn=r[2]||'';
-  const jn=isJP()&&jJa(r)?' ('+jJa(r)+')':'';
+  const jn=isFK()&&jJa(r)?' ('+gxAlt(r)+')':'';
   return `${label}${r[0]}${jn} (${dn}${rt})\n${noteFor(r)}\n${mapLink(r)}`;
 }
 function shareBlock(){
@@ -1283,7 +1317,7 @@ function posterModel(scope){
   if(scope==='detail'&&S.sel){
     const r=S.sel;
     return {fileTag:'pick',kicker:'AI PICK · 한 곳',title:r[0],
-      sub:(isJP()?[jJa(r),jWard(r),r[2],gName(r),priceTxt(r),r[5]?'★ '+r[5].toFixed(2):'']:[r[13]||r[2]||'',gName(r),priceTxt(r),r[5]?'★ '+r[5].toFixed(1):'',r[6]?'리뷰 '+fmt(r[6]):'']).filter(Boolean).join(' · '),
+      sub:(isFK()?[gxAlt(r),jWard(r),r[2],gName(r),priceTxt(r),r[5]?'★ '+r[5].toFixed(2):'']:[r[13]||r[2]||'',gName(r),priceTxt(r),r[5]?'★ '+r[5].toFixed(1):'',r[6]?'리뷰 '+fmt(r[6]):'']).filter(Boolean).join(' · '),
       note:noteFor(r),photo:rCover(r),rows:[],date:dateTxt,sigs:sigFor(r),
       memo:'방문 전 예약·웨이팅·영업시간을 확인하세요. 지도에서 “'+r[0]+'”을 검색하면 바로 길찾기가 됩니다.'};
   }
@@ -1533,7 +1567,7 @@ function sharePayload(scope){
   const url=(location.origin&&location.origin!=='null'?location.origin:location.href)+location.pathname;
   if(scope==='detail'&&S.sel){
     const r=S.sel;
-    const jline=isJP()?[jJa(r),jWard(r),r[2],gName(r),priceTxt(r),r[5]?'★'+r[5].toFixed(2):'']:[r[13]||r[2]||'',gName(r),priceTxt(r)];
+    const jline=isFK()?[gxAlt(r),jWard(r),r[2],gName(r),priceTxt(r),r[5]?'★'+r[5].toFixed(2):'']:[r[13]||r[2]||'',gName(r),priceTxt(r)];
     return {title:'[맛.zip] '+r[0],url:url,text:'[맛.zip] '+r[0]+'\n'+jline.filter(Boolean).join(' · ')+'\n'+noteFor(r)+'\n'+mapLink(r)+'\n'+url};
   }
   if(scope==='ai'&&AI.intent&&AI.res){
@@ -1571,7 +1605,7 @@ function toast(msg){
 function scopeLabel(){
   const sido=$('#sido').value,sg=$('#sigungu').value;
   if(S.favOnly)return '찜한 집';
-  if(!sido)return isJP()?'일본 '+fmt(S.all.length)+'곳 상위':'전국 큐레이션 '+fmt(S.all.length)+'선';
+  if(!sido)return isFK()?((isGX()?GXC[S.country].ko:'일본')+' '+fmt(S.all.length)+'곳 상위'):'전국 큐레이션 '+fmt(S.all.length)+'선';
   let s=sido+(sg?' '+sg:' 전체');
   if(S.dongSel.length)s+=' · '+S.dongSel.slice(0,2).join('·')+(S.dongSel.length>2?' 외 '+(S.dongSel.length-2):'');
   if(S.station)s+=' · '+S.station.n;
@@ -1585,15 +1619,15 @@ function summaryText(){
     if(S.neigh)p.push(S.neigh);
     if(sido)p.push(sido+(sg?' '+sg:' 전체'));
     if(S.dongSel.length&&S.dongSel[0]!==S.neigh)p.push(S.dongSel[0]+(S.dongSel.length>1?' 외 '+(S.dongSel.length-1):''));
-    if(S.station)p.push(S.station.n+(isJP()?'':'역 720m'));
-    if(!sido&&!S.neigh)p.push(isJP()?'일본 대표':'전국');
+    if(S.station)p.push(S.station.n+(isFK()?'':'역 720m'));
+    if(!sido&&!S.neigh)p.push(isFK()?(isGX()?GXC[S.country].ko+' 대표':'일본 대표'):'전국');
   }
   if(S.situ){const s=SITU.find(x=>x.id===S.situ);p.push(s?s.k:S.situ)}
   if(S.genre>=0)p.push(glist()[S.genre]);
   if(S.price)p.push(plist()[S.price]);
   if(S.priceMax)p.push(['','3천엔 이하','8천엔 이하','1.5만엔 이하','3만엔 이하','3만엔~'][S.priceMax]||'');
   if(S.ai)p.push('AI 추천');
-  if(S.f.cur)p.push(isJP()?'수상·선정':'큐레이션');
+  if(S.f.cur)p.push(isFK()?'수상·선정':'큐레이션');
   if(S.f.book)p.push('예약');
   if(S.f.wait)p.push('웨이팅');
   if(S.f.priced)p.push('가격확인');
@@ -1605,15 +1639,15 @@ function renderSummary(){
   const arr=filtered();
   $('#summary').innerHTML=`${esc(summaryText())} <b>${fmt(arr.length)}</b>곳`;
   $('#mapCount').innerHTML=`<b style="font-family:var(--lat);font-size:15px;color:var(--burgundy);font-weight:400">${fmt(arr.length)}</b>곳 후보<br>전체 ${fmt(S.all.length)}곳 중`;
-  $('#mapTitle').textContent=S.preset==='budget'?'가격 × 감도':S.preset==='tenure'?(isJP()?'타베로그 평점 × 감도':'업력 × 인기'):'대중성 × 감도';
-  $('#axX').textContent=S.preset==='budget'?'← 1인 가격대 (왼쪽이 저렴)':S.preset==='tenure'?(isJP()?'← 타베로그 3.0 · 4.8 →':'← 개업 연차 (왼쪽이 신규)'):'← 리뷰 적음 · 대중성 · 많음 →';
-  $('#axY').textContent=S.preset==='budget'?'↑ 감도·큐레이션':S.preset==='tenure'?(isJP()?'↑ 감도·큐레이션':'↑ 리뷰·인기'):'↑ 감도·큐레이션';
+  $('#mapTitle').textContent=S.preset==='budget'?'가격 × 감도':S.preset==='tenure'?(isFK()?((isJP()?'타베로그':'구글')+' 평점 × 감도'):'업력 × 인기'):'대중성 × 감도';
+  $('#axX').textContent=S.preset==='budget'?'← 1인 가격대 (왼쪽이 저렴)':S.preset==='tenure'?(isFK()?'← 평점 3.0 · 4.8 →':'← 개업 연차 (왼쪽이 신규)'):'← 리뷰 적음 · 대중성 · 많음 →';
+  $('#axY').textContent=S.preset==='budget'?'↑ 감도·큐레이션':S.preset==='tenure'?(isFK()?'↑ 감도·큐레이션':'↑ 리뷰·인기'):'↑ 감도·큐레이션';
   $('#topScope').textContent=scopeLabel()+(S.situ?' · '+S.situ:'');
   let n=0;
   const s0=$('#sido')?$('#sido').value:'';
   if(S.preset!=='default')n++;
   if(S.genre>=0)n++; if(S.price)n++; if(s0)n++; if(S.dongSel.length)n++; if(S.station)n++;
-  if(S.f.cur)n++; if(S.f.book)n++; if(S.f.wait)n++; if(S.f.priced)n++; if(!S.f.nofr&&!isJP())n++; if(S.f.all)n++;
+  if(S.f.cur)n++; if(S.f.book)n++; if(S.f.wait)n++; if(S.f.priced)n++; if(!S.f.nofr&&!isFK())n++; if(S.f.all)n++;
   const b=$('#fbadge');b.textContent=n;b.classList.toggle('hide',!n);
   $('#quads').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.q===S.quad));
 }
@@ -1637,9 +1671,9 @@ function setView(v){
 
 /* ---------- neighbour strip ---------- */
 function renderNeigh(){
-  const box=$('#neigh'),NL=isJP()?JP_NEIGH:NEIGH;
+  const box=$('#neigh'),NL=isGX()?GX_NEIGH[S.country]:isJP()?JP_NEIGH:NEIGH;
   let h='<span class="lab">권역</span>'+NL.map(n=>`<button class="chip ${S.neigh===n.k?'on':''}" data-k="${n.k}">${n.k}</button>`).join('');
-  h+=`<button class="chip" data-all="1" style="color:#8A8272">${isJP()?'일본 전체':'전국'}</button>`;
+  h+=`<button class="chip" data-all="1" style="color:#8A8272">${isJP()?'일본 전체':isGX()?GXC[S.country].ko+' 전체':'전국'}</button>`;
   h+='<span class="sep"></span><span class="lab">상황</span>';
   h+=SITU.map(s=>`<button class="chip situ ${S.situ===s.id?'on':''}" data-situ="${s.id}" title="${esc(s.hint)}">${s.k}</button>`).join('');
   h+='<span class="sep"></span>';
@@ -1650,6 +1684,17 @@ function renderNeigh(){
 /* ---------- region loading ---------- */
 function fillSigungu(){
   const sido=$('#sido').value,sg=$('#sigungu');
+  if(isGX()){
+    sg.innerHTML='<option value="">'+(subLabelAll())+'</option>';
+    const D=GXD();
+    if(sido&&D){
+      const R=D.idx.regions.find(x=>x.ko===sido);
+      if(R)R.regions.slice().sort((a,b)=>b.n-a.n).forEach(r=>{
+        const o=document.createElement('option');o.value=r.ko;o.textContent=r.ko+(r.zh&&r.zh!==r.ko?' ('+r.zh+')':'')+' · '+fmt(r.n);sg.appendChild(o);
+      });
+    }
+    return;
+  }
   if(isJP()){
     sg.innerHTML='<option value="">시·구 전체</option>';
     if(sido&&S.jpIdx){
@@ -1670,6 +1715,7 @@ function fillSigungu(){
 }
 async function loadRegion(keepDong){
   if(isJP()) return loadRegionJP(keepDong);
+  if(isGX()) return loadRegionGX(keepDong);
   const sido=$('#sido').value,sg=$('#sigungu').value;
   if(!sido){S.all=S.featured||[];S.sel=null;if(!keepDong){S.dongSel=[];S.station=null;S.neighDongs=null}renderStrips();render();return}
   showLoad(true);
@@ -1706,12 +1752,12 @@ function buildDongStrip(){
   if(!$('#sido')||!$('#sido').value){box.innerHTML='<span class="lab">'+(isJP()?'도도부현을 고르면 동네 목록이 나옵니다':'시·군·구를 고르면 동 목록이 나옵니다')+'</span>';return}
   if(!S.all.length){box.innerHTML='<span class="lab">해당 없음</span>';return}
   const SIDO=new Set(['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주']);
-  const cnt=new Map(), minN=isJP()?3:5;
-  S.all.forEach(r=>{const d=(r[2]||'').trim();if(!d)return;if(isJP()){cnt.set(d,(cnt.get(d)||0)+1);return}if(d.indexOf(' ')<0&&!SIDO.has(d))cnt.set(d,(cnt.get(d)||0)+1)});
+  const cnt=new Map(), minN=isFK()?3:5;
+  S.all.forEach(r=>{const d=(r[2]||'').trim();if(!d)return;if(isFK()){cnt.set(d,(cnt.get(d)||0)+1);return}if(d.indexOf(' ')<0&&!SIDO.has(d))cnt.set(d,(cnt.get(d)||0)+1)});
   for(const [d,c] of [...cnt]){if(c<minN)cnt.delete(d)}
   if(cnt.size<2){box.innerHTML='<span class="lab">동 정보 없음</span>';return}
   const items=[...cnt.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
-  const sel=new Set(S.dongSel),limit=S.dongAll?items.length:(isJP()?24:30);
+  const sel=new Set(S.dongSel),limit=S.dongAll?items.length:(isFK()?24:30);
   let parts=items.slice(0,limit),seen=new Set(parts.map(p=>p[0]));
   items.forEach(p=>{if(sel.has(p[0])&&!seen.has(p[0]))parts.push(p)});
   let html='<button class="chip '+(!sel.size?'on':'')+'" data-d="">전체</button>';
@@ -1723,7 +1769,7 @@ function stationCounts(list){
   return list.map(s=>{let n=0;for(let i=0;i<S.all.length;i++){const r=S.all[i];if(distKm(r[3],r[4],s.lat,s.lon)<=R_KM)n++}return{n:s.n,lat:s.lat,lon:s.lon,l:s.l,r:s.r,c:n}}).filter(s=>s.c>=2).sort((a,b)=>b.c-a.c);
 }
 function buildStationStrip(){
-  if(isJP())return buildStationStripJP();
+  if(isJP()||isGX())return buildStationStripJP();
   const box=$('#stations');
   if(!S.stAll||!S.all.length||!$('#sido').value){box.innerHTML='<span class="lab">시·군·구 선택 시 표시</span>';S.stations=[];return}
   let la0=99,la1=-99,lo0=999,lo1=-999;
@@ -1764,7 +1810,7 @@ $('#q').oninput=e=>{S.ai=null;S.q=e.target.value.trim();S.listLimit=40;$('#qclea
 $('#qclear').onclick=()=>{S.q='';$('#q').value='';$('#qclear').classList.add('hide');render()};
 $('#freset').onclick=()=>{
   S.ai=null;S.q='';$('#q').value='';$('#qclear').classList.add('hide');S.genre=-1;S.preset='default';S.quad='all';S.dongSel=[];S.station=null;S.neigh='';S.neighDongs=null;S.dongAll=false;S.situ='';S.favOnly=false;
-  S.f={cur:false,book:false,wait:false,nofr:!isJP(),priced:false,all:isJP()};
+  S.f={cur:false,book:false,wait:false,nofr:!isFK(),priced:false,all:isFK()};
   $('#sido').value='';fillSigungu();S.price=0;S.priceMax=0;
   renderNeigh();syncToggles();loadRegion();
 };
@@ -1772,7 +1818,7 @@ $('#neigh').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   S.ai=null;
   if(b.dataset.k){
-    const n=(isJP()?JP_NEIGH:NEIGH).find(x=>x.k===b.dataset.k),on=S.neigh===n.k;
+    const n=(isGX()?GX_NEIGH[S.country]:isJP()?JP_NEIGH:NEIGH).find(x=>x.k===b.dataset.k),on=S.neigh===n.k;
     S.neigh=on?'':n.k;S.station=null;S.dongSel=[];S.situ='';S.favOnly=false;
     if(on){renderNeigh();render();return}
     $('#sido').value=n.sido;fillSigungu();$('#sigungu').value=n.sg;S.neighDongs=n.dongs.slice();
@@ -1881,6 +1927,210 @@ $('#notelist').addEventListener('keydown',e=>{
   });
   cv.addEventListener('mouseleave',()=>tip.classList.remove('on'));
 })();
+
+/* ================= Greater China mode (cn / hk / tw) ================= */
+function mapCenter(){if(isGX())return GXC[S.country].center;return isJP()?[36.2,138.0]:[36.5,127.8]}
+function mapZoom(){if(isGX())return GXC[S.country].zoom;return isJP()?5:6}
+const gxAlt=r=>{const e=jx(r);return e.j||e.e||''};
+function subLabelAll(){return isGX()?('전체'):'시·군·구 전체'}
+function gxMapUrl(r){
+  const q=[r[0],gxAlt(r),r[13],(GXC[S.country]||{}).zh||''].filter(Boolean).join(' ');
+  return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q||r[0]||'restaurant');
+}
+function gxAwardText(r){
+  const e=jx(r),mi=(r[10]>>8)&7,aw=(r[10]>>11)&3,t=[];
+  if(mi>=3)t.push('미쉐린 '+['','','','1★','2★','3★'][mi]);
+  else if(mi===2)t.push('빕구르망');
+  if(aw===3)t.push('흑진주 3钻');
+  else if(aw===2)t.push('흑진주 2钻');
+  else if(aw===1)t.push((e.aw&&String(e.aw).indexOf('오픈')>=0)?'오픈라이스':'흑진주 1钻');
+  return t.join(' · ');
+}
+function gxNote(r){
+  const e=jx(r),g=gName(r),mi=(r[10]>>8)&7;
+  const aw=gxAwardText(r);
+  const where=[jWard(r),r[2]].filter(Boolean).join(' ')||'이 동네';
+  const rate=r[5]?('구글 ★'+r[5].toFixed(1)+(r[6]?'('+fmt(r[6])+')':'')):'';
+  const p=r[7]?priceTxt(r):'가격 미공개';
+  if(mi>=5)return `미쉐린 ★★★ — ${g}. ${where}에서도 손꼽히는 자리입니다. ${rate?rate+'.':''} 예약은 몇 달 전에 닫히는 편입니다.`;
+  if(mi===4)return `미쉐린 ★★ — ${g} ${p}. ${rate?rate+'.':''} 기념일·접대 자리에서 무리 없는 선택입니다.`;
+  if(mi===3)return `미쉐린 ★ — ${g}, ${p}. ${rate?rate+'.':''} 한 끼 제대로 해볼 만한 집입니다.`;
+  if(mi===2)return `빕구르망 — 합리적인 ${g} ${p}. ${rate?rate+'.':''} 가격 대비 만족도로 뽑힌 집입니다.`;
+  const aw3=(r[10]>>11)&3;
+  if(aw3>=3)return `흑진주 3钻 — ${g} ${p}. ${where} 최상위로 꼽히는 집입니다. ${rate?rate+'.':''}`;
+  if(aw3===2)return `흑진주 2钻 — ${g} ${p}. ${rate?rate+'.':''} 상위권에서도 앞자리입니다.`;
+  if(aw3===1)return `${aw||'흑진주'} — ${g}, ${p}. ${rate?rate+'.':''} 한 번은 가볼 만한 집입니다.`;
+  if(r[5]>=4.6)return `${where} ${g} · ${rate} · ${p}. 구글에서 상위 평가를 받는 집입니다.`;
+  if(r[5]>=4.2)return `${where} ${g} · ${rate} · ${p}. 현지에서 꾸준히 평가받는 집.`;
+  if(r[6]>=500)return `${where} ${g} · 리뷰 ${fmt(r[6])}건. 대중 검증이 끝난 집입니다.`;
+  if(r[17])return `${where} ${g}${p!=='가격 미공개'?' · '+p:''}. ${e.rp||'온라인'}에서 예약을 받습니다.`;
+  return `${where} ${g}${r[7]?' · '+p:''}${rate?' · '+rate:''}.`;
+}
+function gxSig(r){
+  const e=jx(r),t=[],mi=(r[10]>>8)&7,aw=(r[10]>>11)&3;
+  if(mi>=3)t.push('미쉐린 '+['','','','1★','2★','3★'][mi]);
+  else if(mi===2)t.push('빕구르망');
+  if(aw===3)t.push('흑진주 3钻');else if(aw===2)t.push('흑진주 2钻');else if(aw===1)t.push((e.aw&&String(e.aw).indexOf('오픈')>=0)?'오픈라이스':'흑진주 1钻');
+  if(e.g)t.push(e.g);
+  if(r[5])t.push('★'+r[5].toFixed(1));
+  if((e.n||1)>=2)t.push('출처 '+e.n);
+  return t.slice(0,5);
+}
+function gxLinks(r,compact){
+  const e=jx(r);
+  let h='<div class="cta">';
+  h+=`<a href="${esc(gxMapUrl(r))}" target="_blank" rel="noopener">구글맵</a>`;
+  if(e.gm)h+=`<a href="${esc(e.gm)}" target="_blank" rel="noopener">구글 장소</a>`;
+  if(e.u)h+=`<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(String(e.aw||'').indexOf('미쉐린')>=0?'미쉐린':'원문')}</a>`;
+  if(e.web)h+=`<a href="${esc(e.web)}" target="_blank" rel="noopener">홈페이지</a>`;
+  if(!compact){
+    h+=`<button class="fav ${isFav(r)?'on':''}" data-k="${esc(kKey(r))}" data-fav="1" aria-pressed="${isFav(r)?'true':'false'}">찜</button>`;
+    h+=`<button data-copy="1">복사</button>`;
+    h+=`<button data-share="1">💬 카톡</button>`;
+    h+=`<button data-saveimg="1">📷 이미지</button>`;
+  }
+  return h+'</div>';
+}
+function detailHtmlGX(r){
+  const e=jx(r),sig=gxSig(r),zn=gxAlt(r),cover=rCover(r),mi=(r[10]>>8)&7,aw=(r[10]>>11)&3;
+  let img='';
+  if(cover)img=`<span class="thumb dimg" style="display:block;height:180px;border:1px solid var(--line)"><img src="${esc(cover)}" alt="${esc(r[0])}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'"><i aria-hidden="true">${esc((r[0]||'·').slice(0,1))}</i></span>`;
+  const meta=[];
+  if(e.h)meta.push(['영업시간',esc(e.h).replace(/ \/ /g,'<br>')+' <span class="jpn">현지시간</span>']);
+  if(e.p)meta.push(['전화',`<a href="tel:${esc(String(e.p).replace(/[^0-9+]/g,''))}" style="color:var(--burgundy)">${esc(e.p)}</a>`]);
+  if(e.web)meta.push(['홈페이지',`<a href="${esc(e.web)}" target="_blank" rel="noopener" style="color:var(--burgundy)">바로가기</a>`]);
+  if(e.g)meta.push(['업종',esc(e.g)]);
+  if(e.aw)meta.push(['수상',esc(e.aw)]);
+  meta.push(['평가',(r[5]?'구글 ★'+r[5].toFixed(1):'평점 없음')+(r[6]?' · 리뷰 '+fmt(r[6])+'건':'')]);
+  return `<div class="dk">SELECTED · ${esc((GXC[S.country]||{}).ko||'')}${mi?' · '+esc(gxAwardText(r)):''}${r[6]?' · 리뷰 '+fmt(r[6]):''}</div>
+    <div class="dn">${esc(r[0])}${zn?`<span class="jpn">${esc(zn)}</span>`:''}</div>
+    <div class="dm">${[jWard(r),r[2],gName(r),priceTxt(r)].filter(Boolean).map(esc).join(' · ')}</div>
+    ${(e.wj||e.t)?`<div class="djp">${[e.wj,e.t,e.g].filter(Boolean).map(esc).join(' · ')}</div>`:''}
+    <div class="dnote">${gxNote(r)}</div>
+    ${img}
+    ${sig.length?`<div class="dsig">${sig.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
+    ${r[13]?`<div class="dmenu"><b>주소</b> ${esc(r[13])}</div>`:''}
+    <dl class="dmeta">${meta.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    ${gxLinks(r,false)}`;
+}
+async function loadGXData(){
+  const c=S.country;
+  if(!S.gx[c]){
+    const [idx,feat,places]=await Promise.all([
+      fetch('data/'+c+'/index.json').then(r=>r.json()),
+      fetch('data/'+c+'/featured.json').then(r=>r.json()),
+      fetch('data/'+c+'/places.json').then(r=>r.json())
+    ]);
+    S.gx[c]={idx:idx,feat:feat,places:places};
+  }
+  return S.gx[c];
+}
+async function loadRegionGX(keepDong){
+  showLoad(true);
+  try{
+    const D=await loadGXData();
+    const lv1=$('#sido').value,lv2=($('#sigungu')||{}).value||'';
+    let raw=D.places;
+    if(lv1)raw=raw.filter(r=>jx(r).l1===lv1);
+    if(lv1&&lv2)raw=raw.filter(r=>jx(r).l2===lv2);
+    if(!lv1)raw=D.feat||raw;
+    S.all=raw;S.sel=null;S.listLimit=40;S.course=[];
+    if(!keepDong){S.dongSel=[];S.station=null;S.neighDongs=null}
+    renderStrips();render();
+  }catch(e){console.error('loadRegionGX',e);S.all=[];renderStrips();render()}
+  showLoad(false);
+}
+function applyGXUI(){
+  const c=GXC[S.country],D=GXD();
+  $('#footKr').classList.add('hide');
+  $('#footJp').classList.add('hide');
+  if($('#footGx'))$('#footGx').classList.remove('hide');
+  document.title='맛.zip — '+c.ko+' 미식 큐레이션';
+  $('#regionLab').textContent=c.regionLab;
+  $('#dongLab').textContent=c.dongLab;
+  $('#stationLab').textContent=c.stationLab;
+  $('#preset3').textContent='평점 × 감도';
+  $('#legend1').textContent='미쉐린 스타';
+  $('#legend2').textContent='흑진주·원픽';
+  $('#legend3').textContent='일반 매장';
+  const ex=$('#aiGuide .agrun');
+  if(ex)ex.dataset.ex=(S.country==='cn'?'상하이 2인 500위안 이하 광둥요리':S.country==='hk'?'홍콩 센트럴 2인 800HKD 이하 광둥요리':S.country==='tw'?'타이베이 다안구 2인 1,500원 이하 타이완요리':'상하이 광둥요리');
+  renderAIExamplesGX();
+  $('#toggles').innerHTML='<button class="chip tog" data-f="cur">수상·선정</button><button class="chip tog" data-f="all">전체 매장 포함</button>';
+  $('#heroKicker').textContent=c.kicker;
+  $('#heroTitle').textContent=c.title;
+  $('#heroSub').textContent=c.sub;
+  $('#hTotalLbl').textContent='통합 매장';
+  $('#hMultiLbl').textContent=c.h1;
+  $('#hCurLbl').textContent=c.h2;
+  $('#hRegionLbl').textContent=c.h3;
+  if(D){
+    $('#hTotal').textContent=fmt(D.idx.total);
+    $('#hMulti').textContent=fmt(D.idx.michelin||0);
+    $('#hCur').textContent=fmt(S.country==='tw'?(D.idx.onepick||0):(D.idx.blackpearl||0));
+    $('#hRegion').textContent=fmt(D.idx.regions.length);
+    $('#topCount').textContent=c.ko+' '+fmt(D.idx.total)+'곳';
+  }
+  syncToggles();
+}
+function renderAIExamplesGX(){
+  const box=$('#aiChips');if(!box)return;
+  const c=S.country;
+  const regs=c==='cn'?['상하이','베이징','광저우','청두','항저우']:c==='hk'?['센트럴','완차이','침사추이','마카오','몽콕']:['타이베이','타이중','타이난','신베이','가오슝'];
+  const gens=c==='tw'?['타이완요리','소고기국수','훠궈','카페','해산물']:['광둥요리','딤섬','훠궈','사천요리','카페'];
+  box.innerHTML='<span class="ailab">+ 조건</span>'+regs.map(t=>`<button type="button" class="f" data-fill="${t}">${t}</button>`).join('')
+    +'<span class="aiseg"></span>'+gens.map(t=>`<button type="button" class="f" data-fill="${t}">${t}</button>`).join('')
+    +'<span class="aiseg"></span>'+['2인 8만원','예약','조용한','기념일'].map(t=>`<button type="button" class="f" data-fill="${t}">${t}</button>`).join('');
+  const q=$('#aiq');if(q)q.placeholder=(GXC[c]||{}).ko+' 어디서 무엇을 먹을지 한 문장으로';
+}
+const GX_GENRE_KW=[['딤섬',0],['광둥',0],['点心',0],['點心',0],['粤菜',0],['사천',1],['마라',1],['쓰촨',1],['훠궈',9],['火锅',9],['상하이',2],['본방',2],['베이징덕',3],['베이징',3],['차오저우',4],['潮',4],['스시',6],['일식',6],['寿司',6],['프렌치',7],['이탈리안',7],['파스타',7],['아시안',8],['태국',8],['베트남',8],['고기',10],['구이',10],['燒肉',10],['타이완',11],['牛肉麵',11],['牛肉面',11],['小吃',11],['국수',11],['카페',12],['디저트',12],['커피',12],['咖啡',12],['해산물',13],['海鮮',13],['海鲜',13],['채식',14],['素',14]];
+function aiRunGX(raw){
+  const q=(raw||'').trim();
+  const panel=$('#aiPanel');panel.classList.add('on');
+  if(!q){toast('먹고 싶은 걸 한 문장으로 적어 주세요');$('#aiq').focus();return}
+  const D=GXD();
+  if(!D){panel.innerHTML='<div class="aiempty">데이터를 불러오는 중입니다. 잠시 후 다시 시도해 주세요.</div>';return}
+  const lo=q.toLowerCase();
+  const it={raw:q,tags:[],genres:[],regions:[],maxBucket:0,book:false};
+  GX_GENRE_KW.forEach(([k,g])=>{if(lo.includes(k.toLowerCase())&&!it.genres.includes(g)){it.genres.push(g);it.tags.push({id:'genre',label:k})}});
+  D.idx.regions.forEach(R=>{
+    if(lo.includes(String(R.ko).toLowerCase())||(R.zh&&lo.includes(String(R.zh).toLowerCase()))){it.regions.push(R.ko);it.tags.push({id:'region',label:R.ko})}
+    (R.regions||[]).forEach(S2=>{if(S2.ko&&lo.includes(String(S2.ko).toLowerCase())){it.regions.push(R.ko);it.subs=(it.subs||[]).concat([S2.ko]);it.tags.push({id:'region',label:S2.ko})}});
+  });
+  if(/예약/.test(q)){it.book=true;it.tags.push({id:'mood',label:'예약'})}
+  if(/(조용|한적|데이트|기념일)/.test(q)){it.tags.push({id:'mood',label:'조용한'})}
+  const pm=q.match(/(\d+)\s*(만원|원|위안|元|홍콩달러|HKD|대만달러|NT)/);
+  if(pm){const v=+pm[1];it.maxBucket=v<=20000?1:v<=60000?2:v<=150000?3:4;it.tags.push({id:'price',label:pm[0]})}
+  let pool=D.places;
+  if(it.regions.length)pool=pool.filter(r=>it.regions.includes(jx(r).l1));
+  if(it.subs&&it.subs.length)pool=pool.filter(r=>it.subs.includes(jx(r).l2));
+  let out=pool.filter(r=>{
+    if(it.genres.length&&!it.genres.includes(r[1]))return false;
+    if(it.maxBucket&&(!r[7]||r[7]>it.maxBucket))return false;
+    if(it.book&&!r[17])return false;
+    return true;
+  });
+  if(out.length<5&&it.genres.length)out=pool.slice();
+  out=out.slice().sort((a,b)=>jpScore(b)-jpScore(a)).slice(0,30);
+  AI.gx={it:it,res:out};
+  if(!out.length){
+    panel.innerHTML=`<div class="aiph"><div><span class="k">AI PICK · ${esc((GXC[S.country]||{}).ko||'')}</span><h2>조건을 조금 바꿔 볼까요</h2><div class="q">“${esc(q)}”</div></div><button class="aix" aria-label="닫기">×</button></div><div class="aiempty">이 조건에 맞는 집을 찾지 못했습니다. 지역이나 음식을 조금 넓혀 다시 시도해 보세요.</div>`;
+    return;
+  }
+  const cards=out.slice(0,5).map((r,i)=>`<button class="aicard" data-gx="${i}" aria-label="${esc(r[0])} 상세 보기">
+      ${thumb(rImg(r),'',r[0])}
+      <div class="aiin"><div class="nm"><i class="rank">${String(i+1).padStart(2,'0')}</i>${esc(r[0])}${gxAlt(r)?`<span class="jpn">${esc(gxAlt(r))}</span>`:''}</div>
+      <div class="mt">${esc([jWard(r),r[2],gName(r),priceTxt(r)].filter(Boolean).join(' · '))}${r[5]?' · ★'+r[5].toFixed(1):''}</div>
+      <div class="rs">${esc(gxNote(r))}</div>
+      <div class="sc">감도 ${r[9]}</div></div></button>`).join('');
+  panel.innerHTML=`<div class="aiph"><div><span class="k">AI PICK · ${esc((GXC[S.country]||{}).ko||'')} TOP ${Math.min(5,out.length)}</span><h2>이런 곳은 어떠세요</h2><div class="q">“${esc(q)}” — ${esc(it.tags.map(t=>t.label).join(' · ')||'추천')}</div></div>
+    <div class="aiph-act"><button class="aix" aria-label="닫기">×</button></div></div>
+    <div class="aicards">${cards}</div>
+    <div class="aifoot"><span class="note">카드를 누르면 지도·리스트·비서 노트가 같은 조건으로 맞춰집니다.</span>
+    <button data-aiview="map">지도에서 보기</button><button data-aiview="list">리스트로 보기</button>
+    <button class="dark" data-aiview="reset">조건 초기화</button></div>`;
+  toast(out.length+'곳을 골랐습니다');
+}
 
 /* ================= Japan mode ================= */
 function jpMapUrl(r){
@@ -2027,10 +2277,12 @@ function buildStationStripJP(){
   box.innerHTML=html;
 }
 function applyCountryUI(){
+  if(isGX()){applyGXUI();return}
   const jp=isJP();
   $('#footKr').classList.toggle('hide',jp);
   $('#footJp').classList.toggle('hide',!jp);
-  document.title=jp?'맛.zip — 일본 미식 큐레이션 (47도도부현)':'맛.zip — 전국 미식 큐레이션';
+  if($('#footGx'))$('#footGx').classList.add('hide');
+  document.title=jp?'맛.zip — 일본 미식 큐레이션 (47도도부현)':'맛.zip — 글로벌 미식 큐레이션 · 한국·일본·중화권';
   $('#regionLab').textContent=jp?'도도부현·구':'지역';
   $('#dongLab').textContent=jp?'동네 町':'동 洞';
   $('#stationLab').textContent=jp?'역 驛 · 타베로그 최단역':'역 驛 · 반경 720m';
@@ -2060,9 +2312,9 @@ function applyCountryUI(){
       $('#topCount').textContent='일본 '+fmt(S.jpIdx.total)+'곳';
     }
   }else{
-    $('#heroKicker').textContent='2026 WINTER · TABLE NOTE';
-    $('#heroTitle').textContent='오늘의 한 끼를, 데이터로 고릅니다';
-    $('#heroSub').textContent='전국 요식업 124만 곳 × 미쉐린·블루리본·큐레이션·예약·웨이팅 교차';
+    $('#heroKicker').textContent='2026 WINTER · WORLD TABLE';
+    $('#heroTitle').textContent='세계의 한 끼를, 데이터로 고릅니다';
+    $('#heroSub').textContent='한국 124만 · 일본 59,178 · 중화권 6,409곳 × 미쉐린·타베로그·흑진주·블루리본 교차';
     $('#hTotalLbl').textContent='통합 매장';
     $('#hMultiLbl').textContent='2개 이상 출처 교차';
     $('#hCurLbl').textContent='미쉐린 등재';
@@ -2078,6 +2330,15 @@ function applyCountryUI(){
 }
 function fillSidoOptions(){
   const sel=$('#sido');
+  if(isGX()){
+    const c=GXC[S.country];
+    sel.innerHTML='<option value="">'+c.ko+' 전체</option>';
+    const D=GXD();
+    if(D)D.idx.regions.slice().sort((a,b)=>b.n-a.n).forEach(R=>{
+      const o=document.createElement('option');o.value=R.ko;o.textContent=R.ko+(R.zh&&R.zh!==R.ko?' ('+R.zh+')':'')+' · '+fmt(R.n);sel.appendChild(o);
+    });
+    return;
+  }
   sel.innerHTML='<option value="">'+(isJP()?'전체':'전국')+'</option>';
   if(isJP()){
     if(!S.jpIdx)return;
@@ -2099,10 +2360,11 @@ async function setCountry(c){
   S.ai=null;AI.intent=null;AI.res=null;AI.view=null;$('#aiPanel').classList.remove('on');$('#aiq').value='';
   S.sido='';S.sg='';S.dongSel=[];S.station=null;S.neigh='';S.neighDongs=null;S.situ='';S.favOnly=false;
   S.genre=-1;S.price=0;S.priceMax=0;S.preset='default';S.quad='all';S.q='';S.sel=null;S.listLimit=40;S.course=[];S.dongAll=false;
-  S.f={cur:false,book:false,wait:false,nofr:!isJP(),priced:false,all:isJP()};
+  S.f={cur:false,book:false,wait:false,nofr:!isFK(),priced:false,all:isFK()};
   $('#q').value='';$('#qclear').classList.add('hide');
-  document.documentElement.lang=c==='jp'?'ja':'ko';
+  document.documentElement.lang=c==='jp'?'ja':(c==='cn'?'zh-Hans':c==='hk'?'zh-Hant':c==='tw'?'zh-Hant':'ko');
   if(c==='jp'){showLoad(true);await loadJPData();showLoad(false)}
+  if(c==='cn'||c==='hk'||c==='tw'){showLoad(true);await loadGXData();showLoad(false)}
   applyCountryUI();
   fillSidoOptions();
   fillSigungu();
@@ -2402,6 +2664,7 @@ async function boot(){
     applyCountryUI();
     renderNeigh();renderStrips();render();
     if(location.hash==='#jp'){setCountry('jp')}
+    else if(location.hash==='#cn'||location.hash==='#hk'||location.hash==='#tw'){setCountry(location.hash.slice(1))}
     else if(location.hash==='#map')setView('map');
   }catch(e){console.error(e);$('#notelist').innerHTML='<div class="empty">데이터를 불러오지 못했습니다. 새로고침해 주세요.</div>'}
 }
@@ -2453,7 +2716,7 @@ const AI_QUICK=[['quiet','+ 조용한'],['book','+ 예약 가능'],['nowait','+ 
 const AI_BUCKET_LO=[0,0,10000,30000,60000,100000];
 const AI_BUCKET_REP=[0,8000,20000,45000,80000,150000];
 const AI_PAGE=5,AI_POOL_MAX=40;
-const AI={gaz:null,gazP:null,stMap:null,cache:{},intent:null,res:null,busy:false,seq:0,page:0,pages:1,view:null,avoid:null,avoidOn:false,avoidPen:9,lastTags:'',lastRaw:'',seenSig:'',seen:null};
+const AI={gaz:null,gazP:null,stMap:null,cache:{},intent:null,res:null,busy:false,seq:0,page:0,pages:1,view:null,avoid:null,avoidOn:false,avoidPen:9,lastTags:'',lastRaw:'',seenSig:'',seen:null,gx:null};
 const aiNorm=s=>(s==null?'':String(s)).replace(/[\u200b\u200c\u200d]/g,'').replace(/\s+/g,' ').trim();
 const aiMoneyTxt=v=>v>=10000&&v%10000===0?(v/10000)+'만원':(v>=1000&&v%1000===0&&v<10000?(v/1000)+'천원':fmt(v)+'원');
 function aiBucketOf(v){for(let i=5;i>=1;i--){if(v>=AI_BUCKET_LO[i])return i}return 1}
@@ -2917,7 +3180,7 @@ async function aiSync(it,res){
   $('#sido').value=area.sido||'';
   fillSigungu();
   $('#sigungu').value=area.sg||'';
-  if(it.neigh&&!it.station){const n=(isJP()?JP_NEIGH:NEIGH).find(x=>x.k===it.neigh);if(n)S.neighDongs=n.dongs.slice()}
+  if(it.neigh&&!it.station){const n=(isGX()?GX_NEIGH[S.country]:isJP()?JP_NEIGH:NEIGH).find(x=>x.k===it.neigh);if(n)S.neighDongs=n.dongs.slice()}
   const stg=(res&&res.stage)||{};
   S.ai={buckets:(stg.price!==false&&it.buckets&&it.buckets.length)?it.buckets:null,
         moods:(stg.mood!==false)?it.moods.slice():[],label:it.label};
@@ -2999,15 +3262,15 @@ function aiReset(){  S.ai=null;AI.intent=null;AI.res=null;AI.view=null;AI.page=0
   renderAIExamples();
   if(window.innerWidth<=900){const q=$('#aiq');if(q)q.placeholder='예) 성수 2인 5만 이하 조용한 파스타'}
   const form=$('#aiForm');
-  if(form)form.addEventListener('submit',e=>{e.preventDefault();isJP()?aiRunJP($('#aiq').value):aiRunQuery($('#aiq').value)});
+  if(form)form.addEventListener('submit',e=>{e.preventDefault();isJP()?aiRunJP($('#aiq').value):isGX()?aiRunGX($('#aiq').value):aiRunQuery($('#aiq').value)});
   const chips=$('#aiChips');
   if(chips)chips.addEventListener('click',e=>{
     const f=e.target.closest('[data-fill]');
     if(f){aiFillChip(f);return}
-    const b=e.target.closest('[data-ex]');if(!b)return;isJP()?aiRunJP(b.dataset.ex):aiRunQuery(b.dataset.ex);
+    const b=e.target.closest('[data-ex]');if(!b)return;isJP()?aiRunJP(b.dataset.ex):isGX()?aiRunGX(b.dataset.ex):aiRunQuery(b.dataset.ex);
   });
   const guide=$('#aiGuide');
-  if(guide)guide.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;isJP()?aiRunJP(b.dataset.ex):aiRunQuery(b.dataset.ex)});
+  if(guide)guide.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;isJP()?aiRunJP(b.dataset.ex):isGX()?aiRunGX(b.dataset.ex):aiRunQuery(b.dataset.ex)});
   const p=$('#aiPanel');
   if(p)p.addEventListener('click',e=>{
     if(e.target.closest('.aix')){p.classList.remove('on');return}
@@ -3016,6 +3279,15 @@ function aiReset(){  S.ai=null;AI.intent=null;AI.res=null;AI.view=null;AI.page=0
     if(rm){aiRemoveTag(rm.dataset.rm);return}
     const am=e.target.closest('[data-addm]');
     if(am){aiAddMood(am.dataset.addm);return}
+    const gcard=e.target.closest('.aicard[data-gx]');
+    if(gcard){
+      const i=+gcard.dataset.gx,r=(AI.gx&&AI.gx.res)?AI.gx.res[i]:null;
+      if(!r)return;
+      if(S.view!=='home')setView('home');
+      select(r,'note');
+      const el=$('#detail');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
     const jcard=e.target.closest('.aicard[data-jp]');
     if(jcard){
       const i=+jcard.dataset.jp,r=(AI.jp&&AI.jp.res)?AI.jp.res[i]:null;

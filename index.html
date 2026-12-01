@@ -2711,8 +2711,10 @@ function fillSidoOptions(){
     });
   }
 }
+let _countrySeq=0;
 async function setCountry(c){
   if(S.country===c)return;
+  const seq=++_countrySeq;
   S.country=c;
   $$('#ccy button').forEach(b=>{const on=b.dataset.c===c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
   S.ai=null;AI.intent=null;AI.res=null;AI.view=null;$('#aiPanel').classList.remove('on');$('#aiq').value='';
@@ -2721,9 +2723,11 @@ async function setCountry(c){
   S.f={cur:false,book:false,wait:false,nofr:!isFK(),priced:false,all:isFK()};
   $('#q').value='';$('#qclear').classList.add('hide');
   document.documentElement.lang=c==='jp'?'ja':(c==='cn'?'zh-Hans':c==='hk'||c==='tw'?'zh-Hant':c==='fr'?'fr':'ko');
+  applyCountryUI();fillSidoOptions();fillSigungu();renderNeigh();renderStrips();
   if(c==='jp'){showLoad(true);await loadJPData();showLoad(false)}
   if(c==='fr'){showLoad(true);await loadFRData();showLoad(false)}
   if(c==='cn'||c==='hk'||c==='tw'){showLoad(true);await loadGXData();showLoad(false)}
+  if(seq!==_countrySeq)return;
   applyCountryUI();
   fillSidoOptions();
   fillSigungu();

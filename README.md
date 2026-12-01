@@ -2,6 +2,18 @@
 
 전국 요식업 데이터를 통합해 만든 미식 큐레이션 웹앱. 라이브: **https://k-apt.github.io/fnb-qurator/** (GitHub Pages) · Firebase Hosting 프로젝트 `fnb-curator`(Spark 무료)도 같은 `public/` 사본을 쓴다.
 
+## 0-0. 2026-12-02 통합 배포 (일본 보완판 · 프랑스 · B/W 리뉴얼)
+
+- **6개 권역**: 한국 1,243,020 · 일본 **75,864** · 중국 405 · 홍콩·마카오 175 · 대만 5,829 · 프랑스 **8,099** = **통합 1,333,392곳**. 스위처 `한국/일본/중국/홍콩·마카오/대만/프랑스`, 해시 `#kr #jp #cn #hk #tw #fr`.
+- **일본**: `japan_fnb_db/data2/japan_fnb_master_v2.parquet`(75,864 × 87)를 `work/build_web_v2.py`로 웹 반출. 기존 59,178행은 v1 레코드(사진·링크·영업시간)를 재사용하고 평점·감도를 v2로 갱신, 추가 16,686행은 주소 파싱·장르 매핑 후 신규 레코드화. 레코드 extra에 큐레이션 `cu/ct/cn`(TERIYAKI·Retty·SAVOR JAPAN·SARAH·백명점) 추가, 상세에 큐레이션 메타·원문 링크 표기.
+- **프랑스**: `france_fnb_db/collect/build_web.py` → `data/fr/index.json`(18레지옹·2,949 도시·구) + `data/fr/{idf,paca,...}.json` + `featured.json`. 레코드는 프랑스어 상호 우선 + 한국어 병기, 미쉐린·고미요(토크/20점)·르 푸딩 뱃지, 가격 4구간(€).
+- **지도 탭 수정(전 권역)**: `setView(...mapCenter(), mapZoom())`가 배열을 전개해 `setView(lat, lng, zoom)`으로 잘못 호출되던 버그를 `setView(mapCenter(), mapZoom())`로 교정. Leaflet 로드 전 진입 시 재시도, `ResizeObserver`+`invalidateSize`, 타일 4회 오류 시 CARTO 폴백, 핀 null 좌표 가드 추가. QA: 6권역 모두 타일 18/18 로드·핀 표시(한국 596 · 일본 600 · 중국 133 · 홍콩 174 · 대만 400 · 프랑스 59).
+- **코스 1·2·3차 역할 분리**: `courseRoles()`로 권역별 업종 코드 세트를 두고 1차(식사) → 2차(이자카야·바·야키토리·와인바) → 3차(바·카페·디저트·야식) 순서로 고른다. 예) 도쿄: 덴(가이세키) → 산초쿠야 타카(이자카야) → 봇테가(바).
+- **UI/BW**: 화이트 바탕 + 블랙 헤더·CTA, `Playfair Display`/`Cormorant Garamond` + `Noto Serif KR` 제목 + `Pretendard` 본문. 배너 `og-banner-bw-v3.png`(1200×630, 픽셀 검수 PASS). `og:image`/`twitter:image`/`og:image:secure_url` 모두 이 파일 절대 URL.
+- **로고 클릭 → 홈**: 워드마크(`#brandHome`) 클릭 시 필터·선택·뷰 초기화 후 기본 맵+노트 화면.
+- **배포**: GitHub Pages(`k-apt.github.io/fnb-qurator/`) + Firebase Hosting REST API(`fnb-curator.web.app`, `build/fbdeploy2.py`: gzip(mtime=0) 해시 → populateFiles → 업로드 → status FINALIZED → live release).
+- **중화권 사진 보완**: gmaps raw의 photo_urls 회수로 대만 1,725→2,324 · 홍콩 119→139, 공식 홈페이지 og:image로 대만 +146 · 중국 +10. 중국 본토는 구글 POI 사진 0·미쉐린 WAF 차단·흑진주 URL 부재로 10/405.
+
 ## 0-B. 중화권 3권역 모드 — 중국 본토 / 홍콩·마카오 / 대만 (2026-12-01)
 
 상단 브랜드 옆 국가 스위처(**한국 / 일본 / 중국 / 홍콩·마카오 / 대만**)로 같은 화면을 권역별로 전환한다. 해시로도 진입: `#cn` `#hk` `#tw`.

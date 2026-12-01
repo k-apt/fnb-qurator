@@ -1,0 +1,23 @@
+{
+ "cn": {
+  "before": 0,
+  "after": 0,
+  "added": 0,
+  "no_raw_photo": 405,
+  "featured_added": 0
+ },
+ "tw": {
+  "before": 1725,
+  "after": 2324,
+  "added": 599,
+  "no_raw_photo": 3505,
+  "featured_added": 45
+ },
+ "hk": {
+  "before": 119,
+  "after": 139,
+  "added": 20,
+  "no_raw_photo": 35,
+  "featured_added": 21
+ }
+}

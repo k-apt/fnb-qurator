@@ -717,23 +717,23 @@ const PRICE=['미상','1만 이하','1~3만','3~6만','6~10만','10만+'];
 const GENRES_JP=['스시·회','일본 요리·가이세키','야키니쿠·고기','이자카야·술집','라멘·면','덴푸라·튀김·돈카츠','프렌치·이탈리안','중식','아시안·에스닉','철판·꼬치·야키토리','카페·디저트','바·와인','양식·카레·스테이크','기타'];
 const PRICE_JP=['미상','~3천엔','3~8천엔','8~15천엔','15~30천엔','3만엔~'];
 const GENRES_GX=['광둥·딤섬','사천·후난','상하이·장난','베이징·북방','차오조우·민난','화이양·장쑤','스시·일식','프렌치·이탈리안','아시안·에스닉','훠궈·양궈','고기·구이','타이완·분식','카페·디저트','해산물','채식','기타'];
-const PRICE_GX=['미상','$','$$','$$$','$$$$'];
+const PRICE_GX=['미상','$','$$','$$$','$$$$','$$$$+'];
 const GXC={
  cn:{ko:'중국 본토',flag:'🇨🇳',zh:'中國',cc:'CN',center:[34.6,106.6],zoom:4,
    regionLab:'성·시',dongLab:'구·동네',stationLab:'구·거리',
    kicker:'2026 WINTER · CHINA TABLE',title:'중국 대륙의 미식을, 데이터로 고릅니다',
    sub:'중국 본토 405곳 × 미쉐린 가이드 별 · 흑진주 2026 · 구글맵 교차',
-   h1:'미쉐린·흑진주 등재',h2:'흑진주 3钻·2钻',h3:'성·시',lead:'중국 본토 정예 405곳. 성·시를 고르면 도시·구별로 좁혀 봅니다.'},
+   h1:'미쉐린 등재',h2:'흑진주 등재',h3:'성·시',lead:'중국 본토 정예 405곳. 성·시를 고르면 도시·구별로 좁혀 봅니다.'},
  hk:{ko:'홍콩·마카오',flag:'🇭🇰',zh:'香港·澳門',cc:'HK',center:[22.31,114.16],zoom:11,
    regionLab:'권역',dongLab:'동네',stationLab:'거리',
    kicker:'2026 WINTER · HONG KONG & MACAU',title:'홍콩과 마카오의 미식을, 데이터로 고릅니다',
    sub:'홍콩·마카오 175곳 × 미쉐린 별 · 흑진주 2026 · 오픈라이스 · 구글맵 교차',
-   h1:'미쉐린·흑진주 등재',h2:'흑진주 3钻·2钻',h3:'권역',lead:'홍콩섬·구룡·마카오 정예 175곳. 권역을 고르면 동네별로 좁혀 봅니다.'},
+   h1:'미쉐린 등재',h2:'흑진주·오픈라이스',h3:'권역',lead:'홍콩섬·구룡·마카오 정예 175곳. 권역을 고르면 동네별로 좁혀 봅니다.'},
  tw:{ko:'대만',flag:'🇹🇼',zh:'臺灣',cc:'TW',center:[23.75,120.95],zoom:7,
    regionLab:'시·현',dongLab:'구',stationLab:'거리',
    kicker:'2026 WINTER · TAIWAN TABLE',title:'대만의 한 끼를, 데이터로 고릅니다',
    sub:'대만 5,829곳 × Just OnePick · 미쉐린 별 · 흑진주 · 구글맵 교차',
-   h1:'미쉐린·흑진주 등재',h2:'원픽 릴스·쇼츠',h3:'시·현',lead:'대만 5,829곳. 시·현을 고르면 구·거리별로 좁혀 봅니다.'}
+   h1:'미쉐린 등재',h2:'원픽 릴스·쇼츠',h3:'시·현',lead:'대만 5,829곳. 시·현을 고르면 구·거리별로 좁혀 봅니다.'}
 };
 const GX_NEIGH={cn:[{k:'상하이',l1:'상하이시',l2:'상하이'},{k:'베이징',l1:'베이징시',l2:'베이징'},{k:'광저우',l1:'광둥성',l2:'광저우'},{k:'청두',l1:'쓰촨성',l2:'청두'},{k:'항저우',l1:'저장성',l2:'항저우'}],
  hk:[{k:'센트럴',l1:'홍콩섬',l2:'센트럴'},{k:'완차이',l1:'홍콩섬',l2:'완차이'},{k:'침사추이',l1:'구룡',l2:'침사추이'},{k:'몽콕',l1:'구룡',l2:'몽콕'},{k:'마카오',l1:'마카오',l2:'마카오'}],
@@ -1932,6 +1932,7 @@ $('#notelist').addEventListener('keydown',e=>{
 function mapCenter(){if(isGX())return GXC[S.country].center;return isJP()?[36.2,138.0]:[36.5,127.8]}
 function mapZoom(){if(isGX())return GXC[S.country].zoom;return isJP()?5:6}
 const gxAlt=r=>{const e=jx(r);return e.j||e.e||''};
+function gxPlace(r){const a=jWard(r),b=r[2]||'';return (b&&b!==a)?(a?a+' '+b:b):(a||b||'')}
 function subLabelAll(){return isGX()?('전체'):'시·군·구 전체'}
 function gxMapUrl(r){
   const q=[r[0],gxAlt(r),r[13],(GXC[S.country]||{}).zh||''].filter(Boolean).join(' ');
@@ -1949,7 +1950,7 @@ function gxAwardText(r){
 function gxNote(r){
   const e=jx(r),g=gName(r),mi=(r[10]>>8)&7;
   const aw=gxAwardText(r);
-  const where=[jWard(r),r[2]].filter(Boolean).join(' ')||'이 동네';
+  const where=gxPlace(r)||'이 동네';
   const rate=r[5]?('구글 ★'+r[5].toFixed(1)+(r[6]?'('+fmt(r[6])+')':'')):'';
   const p=r[7]?priceTxt(r):'가격 미공개';
   if(mi>=5)return `미쉐린 ★★★ — ${g}. ${where}에서도 손꼽히는 자리입니다. ${rate?rate+'.':''} 예약은 몇 달 전에 닫히는 편입니다.`;
@@ -2004,7 +2005,7 @@ function detailHtmlGX(r){
   meta.push(['평가',(r[5]?'구글 ★'+r[5].toFixed(1):'평점 없음')+(r[6]?' · 리뷰 '+fmt(r[6])+'건':'')]);
   return `<div class="dk">SELECTED · ${esc((GXC[S.country]||{}).ko||'')}${mi?' · '+esc(gxAwardText(r)):''}${r[6]?' · 리뷰 '+fmt(r[6]):''}</div>
     <div class="dn">${esc(r[0])}${zn?`<span class="jpn">${esc(zn)}</span>`:''}</div>
-    <div class="dm">${[jWard(r),r[2],gName(r),priceTxt(r)].filter(Boolean).map(esc).join(' · ')}</div>
+    <div class="dm">${[gxPlace(r),gName(r),priceTxt(r)].filter(Boolean).map(esc).join(' · ')}</div>
     ${(e.wj||e.t)?`<div class="djp">${[e.wj,e.t,e.g].filter(Boolean).map(esc).join(' · ')}</div>`:''}
     <div class="dnote">${gxNote(r)}</div>
     ${img}
@@ -2120,7 +2121,7 @@ function aiRunGX(raw){
   const cards=out.slice(0,5).map((r,i)=>`<button class="aicard" data-gx="${i}" aria-label="${esc(r[0])} 상세 보기">
       ${thumb(rImg(r),'',r[0])}
       <div class="aiin"><div class="nm"><i class="rank">${String(i+1).padStart(2,'0')}</i>${esc(r[0])}${gxAlt(r)?`<span class="jpn">${esc(gxAlt(r))}</span>`:''}</div>
-      <div class="mt">${esc([jWard(r),r[2],gName(r),priceTxt(r)].filter(Boolean).join(' · '))}${r[5]?' · ★'+r[5].toFixed(1):''}</div>
+      <div class="mt">${esc([gxPlace(r),gName(r),priceTxt(r)].filter(Boolean).join(' · '))}${r[5]?' · ★'+r[5].toFixed(1):''}</div>
       <div class="rs">${esc(gxNote(r))}</div>
       <div class="sc">감도 ${r[9]}</div></div></button>`).join('');
   panel.innerHTML=`<div class="aiph"><div><span class="k">AI PICK · ${esc((GXC[S.country]||{}).ko||'')} TOP ${Math.min(5,out.length)}</span><h2>이런 곳은 어떠세요</h2><div class="q">“${esc(q)}” — ${esc(it.tags.map(t=>t.label).join(' · ')||'추천')}</div></div>

@@ -52,9 +52,10 @@ a{color:inherit}
 
 /* ---------- header ---------- */
 .topbar{background:var(--navy);color:#FFFFFF;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"brand tabs count";align-items:center;gap:18px;padding:12px 28px;position:relative;z-index:30}
-.brand{grid-area:brand;line-height:1;display:flex;align-items:baseline;gap:3px;white-space:nowrap;cursor:pointer;user-select:none}
-.brand:hover .bm{color:#fff}
-.brand:focus-visible{outline:1px solid #FFFFFF;outline-offset:4px}
+.brand{grid-area:brand;line-height:1;display:flex;align-items:baseline;gap:3px;white-space:nowrap;user-select:none}
+.brand-logo{display:inline-flex;align-items:baseline;gap:3px;cursor:pointer;padding:2px 0;-webkit-tap-highlight-color:transparent}
+.brand-logo:hover .bm{color:#fff}
+.brand-logo:focus-visible{outline:1px solid #FFFFFF;outline-offset:4px}
 .brand .bm{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:.01em;color:#FFFFFF}
 .brand .bz{font-family:var(--lat);font-size:20px;letter-spacing:.02em;color:#FFFFFF;margin-left:-2px}
 .brand small{font-family:var(--sans);font-size:9px;letter-spacing:.24em;color:#999999;font-weight:500;margin-left:2px}
@@ -679,7 +680,7 @@ body{background:#fff;color:#0A0A0A}
 </head>
 <body>
 <header class="topbar">
-  <div class="brand" id="brandHome" role="button" tabindex="0" title="홈으로" aria-label="맛.zip 홈으로"><span class="bm">맛</span><span class="bz">.zip</span><small>GLOBAL TABLE</small><span class="ccy" id="ccy" role="group" aria-label="국가 선택"><button type="button" data-c="kr" class="on" aria-pressed="true">한국</button><button type="button" data-c="jp" aria-pressed="false">일본</button><button type="button" data-c="cn" aria-pressed="false">중국</button><button type="button" data-c="hk" aria-pressed="false">홍콩·마카오</button><button type="button" data-c="tw" aria-pressed="false">대만</button><button type="button" data-c="fr" aria-pressed="false">프랑스</button></span></div>
+  <div class="brand"><span class="brand-logo" id="brandHome" role="button" tabindex="0" title="최초 홈으로" aria-label="맛.zip 홈으로"><span class="bm">맛</span><span class="bz">.zip</span><small>GLOBAL TABLE</small></span><span class="ccy" id="ccy" role="group" aria-label="국가 선택"><button type="button" data-c="kr" class="on" aria-pressed="true">한국</button><button type="button" data-c="jp" aria-pressed="false">일본</button><button type="button" data-c="cn" aria-pressed="false">중국</button><button type="button" data-c="hk" aria-pressed="false">홍콩·마카오</button><button type="button" data-c="tw" aria-pressed="false">대만</button><button type="button" data-c="fr" aria-pressed="false">프랑스</button></span></div>
   <nav class="vtabs" id="vtabs" aria-label="화면 전환">
     <button data-v="home" class="on">맵+노트</button>
     <button data-v="list">리스트</button>
@@ -2125,7 +2126,7 @@ $('#fbtn').onclick=()=>S.sheet?closeSheet():openSheet();
 $('#fx').onclick=closeSheet;$('#fapply').onclick=closeSheet;$('#scrim').onclick=closeSheet;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sheet)closeSheet()});
 $$('#vtabs button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
-$('#ccy').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b)setCountry(b.dataset.c)});
+$('#ccy').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button[data-c]');if(b)setCountry(b.dataset.c)});
 $('#sido').onchange=()=>{S.ai=null;S.dongSel=[];S.station=null;S.neigh='';S.neighDongs=null;S.neighSubs=null;S.favOnly=false;renderNeigh();fillSigungu();loadRegion()};
 $('#sigungu').onchange=()=>{S.ai=null;S.dongSel=[];S.station=null;S.neigh='';S.neighDongs=null;S.favOnly=false;renderNeigh();loadRegion()};
 $('#q').oninput=e=>{S.ai=null;S.q=e.target.value.trim();S.listLimit=40;$('#qclear').classList.toggle('hide',!S.q);render()};
@@ -2136,10 +2137,14 @@ $('#freset').onclick=()=>{
   $('#sido').value='';fillSigungu();S.price=0;S.priceMax=0;
   renderNeigh();syncToggles();loadRegion();
 };
-function goHome(){
-  const p=$('#aiPanel');if(p)p.classList.remove('on');
-  $('#freset').onclick();
+async function goHome(){
   closeSheet();
+  if(location.hash && history.replaceState) history.replaceState(null,'',location.pathname+location.search);
+  const p=$('#aiPanel');if(p)p.classList.remove('on');$('#aiq').value='';
+  if(S.country!=='kr'){await setCountry('kr')}
+  else{$('#freset').onclick()}
+  S.sel=null;S.quad='all';S.preset='default';S.ai=null;AI.intent=null;AI.res=null;AI.view=null;
+  $$('#quads button').forEach(b=>b.classList.toggle('on',b.dataset.q==='all'));
   setView('home');
   window.scrollTo({top:0,behavior:'instant'});
 }

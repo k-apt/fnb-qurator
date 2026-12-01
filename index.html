@@ -2424,7 +2424,7 @@ function renderAIExamplesGX(){
   box.innerHTML='<span class="ailab">+ 조건</span>'+regs.map(t=>`<button type="button" class="f" data-fill="${t}">${t}</button>`).join('')
     +'<span class="aiseg"></span>'+gens.map(t=>`<button type="button" class="f" data-fill="${t}">${t}</button>`).join('')
     +'<span class="aiseg"></span>'+['2인 8만원','예약','조용한','기념일'].map(t=>`<button type="button" class="f" data-fill="${t}">${t}</button>`).join('');
-  const q=$('#aiq');if(q)q.placeholder=(GXC[c]||{}).ko+' 어디서 무엇을 먹을지 한 문장으로';
+  const q=$('#aiq');if(q){const exMap={cn:'예) 상하이 2인 500위안 이하 본방요리, 예약 되는 곳',hk:'예) 홍콩 센트럴 2인 딤섬, 미쉐린 등재',tw:'예) 타이베이 2인 2천대만달러 이하 우육면, 예약 되는 곳'};q.placeholder=exMap[c]||((GXC[c]||{}).ko+' 어디서 무엇을 먹을지 한 문장으로');}
 }
 const GX_GENRE_KW=[['딤섬',0],['광둥',0],['点心',0],['點心',0],['粤菜',0],['사천',1],['마라',1],['쓰촨',1],['훠궈',9],['火锅',9],['상하이',2],['본방',2],['베이징덕',3],['베이징',3],['차오저우',4],['潮',4],['스시',6],['일식',6],['寿司',6],['프렌치',7],['이탈리안',7],['파스타',7],['아시안',8],['태국',8],['베트남',8],['고기',10],['구이',10],['燒肉',10],['타이완',11],['牛肉麵',11],['牛肉面',11],['小吃',11],['국수',11],['카페',12],['디저트',12],['커피',12],['咖啡',12],['해산물',13],['海鮮',13],['海鲜',13],['채식',14],['素',14]];
 function aiRunGX(raw){
@@ -3810,6 +3810,7 @@ function renderAIExamples(){
     h+=g.items.map(it=>'<button type="button" class="f" data-fill="'+esc(it[0])+'" data-kind="'+it[1]+'" aria-label="'+esc(g.seg+' '+it[0])+' 입력창에 담기">'+esc(it[0])+'</button>').join('');
   });
   box.innerHTML=h;
+  const q=$('#aiq');if(q)q.placeholder=window.innerWidth<=900?'예) 성수 2인 5만 이하 조용한 파스타':'예) 성수 저녁 2인 5만원 이하 조용한 파스타, 예약 되는 곳';
 }
 let aiHintT=null;
 function aiHint(msg){

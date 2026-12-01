@@ -1942,11 +1942,12 @@ function gxMapUrl(r){
 function gxAwardText(r){
   const e=jx(r),mi=(r[10]>>8)&7,aw=(r[10]>>11)&3,t=[];
   const tierKnown=/[123]\s*스타/.test(String(e.aw||''));
-  if(mi>=3)t.push(tierKnown?('미쉐린 '+['','','','1★','2★','3★'][mi]):'미쉐린 스타');
+  if(mi>=3)t.push(tierKnown?('미쉐린 '+['','','','1★','2★','3★'][mi]):'미쉐린 등재');
   else if(mi===2)t.push('빕구르망');
   if(aw===3)t.push('흑진주 3钻');
   else if(aw===2)t.push('흑진주 2钻');
   else if(aw===1)t.push((e.aw&&String(e.aw).indexOf('오픈')>=0)?'오픈라이스':'흑진주 1钻');
+  if(!t.length&&e.aw&&String(e.aw).indexOf('원픽')>=0)t.push('원픽');
   return t.join(' · ');
 }
 function gxNote(r){
@@ -1958,7 +1959,7 @@ function gxNote(r){
   const tierKnown=/[123]\s*스타/.test(String(e.aw||''));
   if(mi>=5)return `미쉐린 ★★★ — ${g}. ${where}에서도 손꼽히는 자리입니다. ${rate?rate+'.':''} 예약은 몇 달 전에 닫히는 편입니다.`;
   if(mi===4)return `미쉐린 ${tierKnown?'★★':'2스타'} — ${g} ${p}. ${rate?rate+'.':''} 기념일·접대 자리에서 무리 없는 선택입니다.`;
-  if(mi===3)return `미쉐린 ${tierKnown?'★':'스타 선정'} — ${g}, ${p}. ${rate?rate+'.':''} 한 끼 제대로 해볼 만한 집입니다.`;
+  if(mi===3)return `미쉐린 ${tierKnown?'★':'등재'} — ${g}, ${p}. ${rate?rate+'.':''} 한 끼 제대로 해볼 만한 집입니다.`;
   if(mi===2)return `빕구르망 — 합리적인 ${g} ${p}. ${rate?rate+'.':''} 가격 대비 만족도로 뽑힌 집입니다.`;
   const aw3=(r[10]>>11)&3;
   if(aw3>=3)return `흑진주 3钻 — ${g} ${p}. ${where} 최상위로 꼽히는 집입니다. ${rate?rate+'.':''}`;
@@ -1973,9 +1974,10 @@ function gxNote(r){
 function gxSig(r){
   const e=jx(r),t=[],mi=(r[10]>>8)&7,aw=(r[10]>>11)&3;
   const tierKnown=/[123]\s*스타/.test(String(e.aw||''));
-  if(mi>=3)t.push(tierKnown?('미쉐린 '+['','','','1★','2★','3★'][mi]):'미쉐린 스타');
+  if(mi>=3)t.push(tierKnown?('미쉐린 '+['','','','1★','2★','3★'][mi]):'미쉐린 등재');
   else if(mi===2)t.push('빕구르망');
   if(aw===3)t.push('흑진주 3钻');else if(aw===2)t.push('흑진주 2钻');else if(aw===1)t.push((e.aw&&String(e.aw).indexOf('오픈')>=0)?'오픈라이스':'흑진주 1钻');
+  if(!mi&&!aw&&e.aw&&String(e.aw).indexOf('원픽')>=0)t.push('원픽');
   if(e.g)t.push(e.g);
   if(r[5])t.push('★'+r[5].toFixed(1));
   if((e.n||1)>=2)t.push('출처 '+e.n);

@@ -760,6 +760,7 @@ const jx=r=>(r&&r[18])||{};
 const jJa=r=>jx(r).j||'';
 const jWard=r=>jx(r).w||'';
 const jArea=r=>isJP()?(r[2]||jWard(r)||''):(r[2]||'');
+const jPlace=r=>isJP()?(r[2]||(jx(r).st?('역 '+jx(r).st):'')||jWard(r)||''):(r[2]||'');
 const fmt=n=>n.toLocaleString('ko-KR');
 const esc=s=>(s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1073,7 +1074,7 @@ function renderNotes(){
       ${thumb(rImg(r),'',r[0])}
       <div class="nmain">
         <div class="nl1"><span class="nname">${esc(r[0])}</span><span class="nrate">${r[5]?r[5].toFixed(1):'—'}${r[6]?`<small>${fmt(r[6])}</small>`:''}</span></div>
-        <span class="nl2">${tag}${esc(r[2]||'')} · ${esc(noteFor(r))}</span>
+        <span class="nl2">${tag}${esc(jPlace(r))} · ${esc(noteFor(r))}</span>
       </div>
       <button class="fav ${isFav(r)?'on':''}" data-k="${esc(kKey(r))}" data-fav="1" aria-label="찜">♥</button>
     </div>`}).join('');
@@ -1088,7 +1089,7 @@ function renderList(){
     (rows.map(r=>`<div class="lrow" data-i="${S.all.indexOf(r)}">
       ${thumb(rImg(r),'',r[0])}
       <div class="lname"><span class="rn">${esc(r[0])}${isJP()&&jJa(r)?`<span class="jpn">${esc(jJa(r))}</span>`:''}</span><span class="rs">${esc(sigText(r).split(' · ')[0]||'')}</span></div>
-      <div>${esc(r[2]||'—')}</div><div class="hide2">${gName(r)}</div>
+      <div>${esc(jPlace(r)||'—')}</div><div class="hide2">${gName(r)}</div>
       <div class="rr">${r[5]?r[5].toFixed(1):'—'}</div><div class="hide3">${r[6]?fmt(r[6]):'—'}</div>
       <button class="fav ${isFav(r)?'on':''}" data-k="${esc(kKey(r))}" data-fav="1" aria-label="찜">♥</button>
     </div>`).join('')||'<div class="empty">결과가 없습니다.</div>')+
@@ -1108,7 +1109,7 @@ function ensureMap(){
 function colorOf(r){if(isJP()){const mi=(r[10]>>8)&7,aw=(r[10]>>11)&3;if(mi>=3)return'#6D1D2A';if(mi>=2||aw>=2)return'#8A2B3A';return'#162138'}const f=flagsOf(r);if(f.mi>=3)return'#6D1D2A';if(f.bb>0||f.cu>0)return'#8A2B3A';return'#162138'}
 function renderMapView(){
   const arr=filtered().slice().sort((a,b)=>isJP()?jpScore(b)-jpScore(a):b[9]-a[9]||b[6]-a[6]);
-  $('#lmapSub').textContent=summaryText()+' · '+fmt(arr.length)+'곳 중 '+fmt(Math.min(600,arr.length))+'곳 표시';
+  $('#lmapSub').textContent=summaryText()+' · '+fmt(arr.length)+'곳 중 '+fmt(Math.min(600,mapPool().length))+'곳 표시';
   if(!window.L){$('#lmap').innerHTML='<div class="empty">지도 라이브러리를 불러오지 못했습니다.<br>네트워크를 확인한 뒤 새로고침해 주세요.</div>';return}
   const map=ensureMap(); if(!map)return;
   S.lmark.forEach(m=>map.removeLayer(m));S.lmark=[];
@@ -1956,7 +1957,7 @@ function detailHtmlJP(r){
   meta.push(['출처',[e.n>1?e.n+'곳 교차':'1곳'].concat(e.tu?'타베로그':[],e.mu?'미쉐린':[],e.hu?'핫페퍼':[],e.ou?'OMAKASE':[],e.pu?'포켓콘시어지':[]).filter(Boolean).join(' · ')]);
   return `<div class="dk">SELECTED · ${rt?'타베로그 '+rt.toFixed(2):'타베로그 미등록'}${rv?' · '+fmt(rv)+' 리뷰':''}${e.k?' · 원픽 '+e.k:''}</div>
     <div class="dn">${esc(r[0])}${jn?`<span class="jpn">${esc(jn)}</span>`:''}</div>
-    <div class="dm">${[jWard(r),r[2],gName(r),priceTxt(r)].filter(Boolean).map(esc).join(' · ')}</div>
+    <div class="dm">${[jWard(r),r[2],jx(r).st?('역 '+jx(r).st):'',gName(r),priceTxt(r)].filter(Boolean).map(esc).join(' · ')}</div>
     ${(e.wj||e.t)?`<div class="djp">${[e.wj,e.t,e.g].filter(Boolean).map(esc).join(' · ')}</div>`:''}
     <div class="dnote">${jpNote(r)}</div>
     ${img}
